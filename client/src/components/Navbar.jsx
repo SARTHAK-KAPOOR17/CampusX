@@ -10,6 +10,8 @@ import {
   Store,
   PlusCircle,
   Package,
+  Heart,
+  Bell,
 } from 'lucide-react';
 import { useAuthStore } from '../store';
 import { VerifiedBadge } from './VerifiedBadge';
@@ -72,13 +74,29 @@ export const Navbar = () => {
             </Link>
 
             {isAuthenticated && (
-              <Link
-                to="/my-listings"
-                className="text-xs sm:text-sm text-slate-200 hover:text-white hover:bg-slate-800 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
-              >
-                <Package className="w-4 h-4 text-amber-400" />
-                <span className="hidden lg:inline">My Listings</span>
-              </Link>
+              <>
+                <Link
+                  to="/my-listings"
+                  className="text-xs sm:text-sm text-slate-200 hover:text-white hover:bg-slate-800 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
+                >
+                  <Package className="w-4 h-4 text-amber-400" />
+                  <span className="hidden lg:inline">My Listings</span>
+                </Link>
+                <Link
+                  to="/wishlist"
+                  className="text-xs sm:text-sm text-slate-200 hover:text-white hover:bg-slate-800 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
+                >
+                  <Heart className="w-4 h-4 text-rose-400 fill-rose-500" />
+                  <span className="hidden lg:inline">Wishlist</span>
+                </Link>
+                <Link
+                  to="/notifications"
+                  className="text-xs sm:text-sm text-slate-200 hover:text-white hover:bg-slate-800 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
+                >
+                  <Bell className="w-4 h-4 text-blue-400" />
+                  <span className="hidden lg:inline">Notifications</span>
+                </Link>
+              </>
             )}
           </div>
         </div>

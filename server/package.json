@@ -10,6 +10,7 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",
     "seed": "node prisma/seed.js",
+    "seed:demo": "node prisma/seedDemo.js",
     "migrate:avatars": "node prisma/migrateAvatars.js",
     "fix:college-emails": "node prisma/fixCollegeEmails.js",
     "seed:bench": "node prisma/seedBench.js",

@@ -4,9 +4,48 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CampusX | AI-Powered University Marketplace</title>
+    <meta name="theme-color" content="#ffffff" id="meta-theme-color" />
+    <meta name="description" content="CampusX - Trusted peer-to-peer university student marketplace. Buy, sell, and trade course books, electronics, and dorm gear safely on campus." />
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="CampusX | University Student Marketplace" />
+    <meta property="og:description" content="Buy and sell textbooks, electronics, cycles, and dorm essentials with verified students on campus." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CampusX" />
+    <meta property="og:url" content="https://campusx.app" />
+    <meta property="og:image" content="https://campusx.app/og-image.png" />
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@campusx" />
+    <meta name="twitter:title" content="CampusX | University Student Marketplace" />
+    <meta name="twitter:description" content="Buy and sell textbooks, electronics, cycles, and dorm essentials with verified students on campus." />
+    <meta name="twitter:image" content="https://campusx.app/og-image.png" />
+
+    <title>CampusX | Peer-to-Peer Student Marketplace</title>
+
+    <!-- Anti-flash inline theme loader -->
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem('campusx-theme');
+          var isDark = stored === 'dark' || (!stored || stored === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            var meta = document.getElementById('meta-theme-color');
+            if (meta) meta.setAttribute('content', '#0f172a');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.classList.remove('dark');
+            var meta = document.getElementById('meta-theme-color');
+            if (meta) meta.setAttribute('content', '#ffffff');
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-slate-900 text-slate-100 antialiased min-h-screen">
+  <body class="bg-cx-bg text-cx-text antialiased min-h-screen">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

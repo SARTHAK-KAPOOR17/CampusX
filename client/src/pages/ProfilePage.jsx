@@ -10,6 +10,12 @@ import {
   BookOpen,
   GraduationCap,
   Lock,
+  User,
+  Shield,
+  Mail,
+  Key,
+  Loader2,
+  ArrowRight,
 } from 'lucide-react';
 import { usersApi, authApi, resolveAssetUrl } from '../services/api';
 import { useAuthStore } from '../store';
@@ -206,8 +212,27 @@ export const ProfilePage = () => {
 
   const currentAvatarUrl = previewUrl || resolveAssetUrl(user?.profilePictureUrl);
 
+  // Compute profile completeness
+  const computeCompleteness = () => {
+    if (!user) return 0;
+    const fields = [
+      user.name,
+      user.profilePictureUrl,
+      user.course,
+      user.branch,
+      user.year,
+      user.bio,
+      user.collegeEmail,
+      user.isVerifiedStudent,
+    ];
+    const filled = fields.filter(Boolean).length;
+    return Math.round((filled / fields.length) * 100);
+  };
+
+  const completeness = computeCompleteness();
+
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-6 sm:p-8 shadow-xl space-y-8">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-slate-700/60">
@@ -218,22 +243,10 @@ export const ProfilePage = () => {
               {user?.authProvider === 'GOOGLE' && (
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/25 text-xs font-semibold">
                   <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
-                    <path
-                      fill="#4285F4"
-                      d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                    />
-                    <path
-                      fill="#34A853"
-                      d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                    />
-                    <path
-                      fill="#FBBC05"
-                      d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-                    />
-                    <path
-                      fill="#EA4335"
-                      d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-                    />
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                   </svg>
                   Signed in with Google
                 </span>
@@ -255,279 +268,466 @@ export const ProfilePage = () => {
           )}
         </div>
 
-        {/* Avatar Upload Section */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 p-5 rounded-xl bg-slate-900/60 border border-slate-700/60">
-          <div className="relative shrink-0">
-            {currentAvatarUrl ? (
-              <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-slate-600 shadow-lg">
-                <SmartImage
-                  src={currentAvatarUrl}
-                  alt={user?.name || 'Profile avatar'}
-                  loading="eager"
-                  className="w-20 h-20 object-cover"
-                  onUrlExpired={previewUrl ? null : refreshProfileAvatar}
-                />
-              </div>
-            ) : (
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-bold text-2xl">
-                {user?.name?.charAt(0)?.toUpperCase() || 'U'}
-              </div>
-            )}
-          </div>
-
-          <div className="flex-1 space-y-2.5">
-            <div>
+        {/* Profile Completeness & Verification Status */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Left: Avatar Uploader */}
+          <div className="lg:col-span-1">
+            <div className="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6 space-y-4">
               <h2 className="text-sm font-semibold text-white">Profile Picture</h2>
-              <p className="text-xs text-slate-400">
-                JPEG, PNG, or WebP up to 5MB. Verified by file signature and EXIF-stripped.
-              </p>
+
+              <div className="flex flex-col items-center gap-4">
+                <div className="relative shrink-0">
+                  {currentAvatarUrl ? (
+                    <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-slate-600 shadow-lg">
+                      <SmartImage
+                        src={currentAvatarUrl}
+                        alt={user?.name || 'Profile avatar'}
+                        loading="eager"
+                        className="w-24 h-24 object-cover"
+                        onUrlExpired={previewUrl ? null : refreshProfileAvatar}
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-bold text-3xl">
+                      {user?.name?.charAt(0)?.toUpperCase() || 'U'}
+                    </div>
+                  )}
+
+                  {selectedFile && (
+                    <div className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-emerald-500 border-2 border-slate-900 flex items-center justify-center">
+                      <CheckCircle2 className="w-4 h-4 text-white" />
+                    </div>
+                  )}
+                </div>
+
+                <div className="text-center space-y-1 w-full">
+                  <p className="text-xs text-slate-400">
+                    JPEG, PNG, or WebP up to 5MB. Verified by file signature and EXIF-stripped.
+                  </p>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-600 transition w-full sm:w-auto">
+                      <Camera className="w-4 h-4 text-blue-400" />
+                      <span>Choose Image</span>
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={handleFileChange}
+                        className="hidden"
+                        disabled={avatarLoading}
+                      />
+                    </label>
+
+                    {selectedFile && (
+                      <button
+                        type="button"
+                        onClick={handleAvatarUpload}
+                        disabled={avatarLoading}
+                        className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-xs font-semibold text-white transition w-full sm:w-auto"
+                      >
+                        {avatarLoading ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin mr-1" />
+                            Uploading...
+                          </>
+                        ) : (
+                          'Upload Avatar'
+                        )}
+                      </button>
+                    )}
+                  </div>
+
+                  {avatarError && (
+                    <p className="text-xs text-rose-400 flex items-center justify-center gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      {avatarError}
+                    </p>
+                  )}
+                </div>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <label className="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-600 transition">
-                <Camera className="w-4 h-4 text-blue-400" />
-                <span>Choose Image</span>
-                <input
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={handleFileChange}
-                  className="hidden"
-                />
-              </label>
+            {/* Verification Status Card */}
+            <div className="mt-4 bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6 space-y-4">
+              <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+                <Shield className="w-4 h-4" />
+                Verification Status
+              </h2>
 
-              {selectedFile && (
-                <button
-                  type="button"
-                  onClick={handleAvatarUpload}
-                  disabled={avatarLoading}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-xs font-semibold text-white transition"
-                >
-                  {avatarLoading ? 'Uploading...' : 'Upload Avatar'}
-                </button>
+              {user?.isVerifiedStudent ? (
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+                      <UserCheck className="w-5 h-5 text-emerald-400" />
+                    </div>
+                    <div>
+                      <p className="font-medium text-emerald-300">Verified Student</p>
+                      <p className="text-xs text-slate-400">{user.collegeEmail}</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-slate-400">
+                    Your university email has been verified. You can create listings and access all marketplace features.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
+                    <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center">
+                      <AlertCircle className="w-5 h-5 text-amber-400" />
+                    </div>
+                    <div>
+                      <p className="font-medium text-amber-300">Not Verified</p>
+                      <p className="text-xs text-slate-400">Verify your university email to unlock selling</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-slate-400">
+                    Student verification is required to create listings and access campus chat features.
+                  </p>
+                  <Link
+                    to="/verify"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition w-full text-center"
+                  >
+                    Verify Now
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               )}
             </div>
+          </div>
 
-            {avatarError && (
-              <p className="text-xs text-rose-400 flex items-center gap-1.5">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                {avatarError}
-              </p>
+          {/* Right: Profile Form & Settings */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Feedback Banners */}
+            {formError && (
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+                <span>{formError}</span>
+              </div>
             )}
+
+            {saveMessage && (
+              <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm">
+                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
+                <span>{saveMessage}</span>
+              </div>
+            )}
+
+            {/* Personal & Academic Info */}
+            <form onSubmit={handleSaveProfile} className="space-y-6" noValidate>
+              <div className="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6 space-y-6">
+                <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+                  <User className="w-4 h-4" />
+                  Personal Information
+                </h2>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="sm:col-span-2">
+                    <label
+                      htmlFor="profile-name"
+                      className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                    >
+                      Full Name
+                    </label>
+                    <input
+                      id="profile-name"
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="profile-course"
+                      className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                    >
+                      Course / Degree
+                    </label>
+                    <div className="relative">
+                      <GraduationCap className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        id="profile-course"
+                        type="text"
+                        value={course}
+                        onChange={(e) => setCourse(e.target.value)}
+                        placeholder="e.g., B.Tech, M.S., MBA"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="profile-branch"
+                      className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                    >
+                      Branch / Major
+                    </label>
+                    <div className="relative">
+                      <BookOpen className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        id="profile-branch"
+                        type="text"
+                        value={branch}
+                        onChange={(e) => setBranch(e.target.value)}
+                        placeholder="e.g., Computer Science"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="profile-year"
+                      className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                    >
+                      Academic Year (1–6)
+                    </label>
+                    <select
+                      id="profile-year"
+                      value={year}
+                      onChange={(e) => setYear(e.target.value)}
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option value="">Not specified</option>
+                      {[1, 2, 3, 4, 5, 6].map((y) => (
+                        <option key={y} value={String(y)}>
+                          Year {y}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label
+                      htmlFor="profile-bio"
+                      className="block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                    >
+                      Bio
+                    </label>
+                    <span
+                      className={`text-xs font-mono ${
+                        bio.length > 300 ? 'text-rose-400' : 'text-slate-400'
+                      }`}
+                    >
+                      {bio.length}/300
+                    </span>
+                  </div>
+                  <textarea
+                    id="profile-bio"
+                    rows={3}
+                    maxLength={300}
+                    value={bio}
+                    onChange={(e) => setBio(e.target.value)}
+                    placeholder="Tell fellow students what you study or trade on campus..."
+                    className="w-full px-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-sm transition shadow-lg shadow-blue-600/20 w-full sm:w-auto"
+              >
+                <Save className="w-4 h-4" />
+                {saving ? 'Saving...' : 'Save Profile'}
+              </button>
+            </form>
+
+            {/* Sign-in Method & Security */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Sign-in Method */}
+              <div className="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6 space-y-4">
+                <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+                  <Mail className="w-4 h-4" />
+                  Sign-in Method
+                </h2>
+
+                {user?.authProvider === 'GOOGLE' ? (
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-slate-800/70 border border-slate-700">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
+                          <svg className="w-5 h-5" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                          </svg>
+                        </div>
+                        <div>
+                          <p className="font-medium text-white">Google Account</p>
+                          <p className="text-xs text-slate-400">{user.email}</p>
+                        </div>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-medium">Active</span>
+                    </div>
+
+                    {!user?.hasPassword && (
+                      <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2">
+                        <p className="text-xs text-amber-300">
+                          <strong>No password set.</strong> Add a password to also log in with your email address.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => document.getElementById('new-password')?.focus()}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition"
+                        >
+                          <Key className="w-3.5 h-3.5" />
+                          Set a Password
+                        </button>
+                      </div>
+                    )}
+
+                    {user?.hasPassword && (
+                      <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                        <p className="text-xs text-emerald-300 flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          Password authentication enabled
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-slate-800/70 border border-slate-700">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center">
+                          <Mail className="w-5 h-5 text-indigo-400" />
+                        </div>
+                        <div>
+                          <p className="font-medium text-white">Email & Password</p>
+                          <p className="text-xs text-slate-400">{user.email}</p>
+                        </div>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-medium">Active</span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Set Password Form (for Google users without password) */}
+                {!user?.hasPassword && user?.authProvider === 'GOOGLE' && (
+                  <div id="set-password-form" className="mt-4 pt-4 border-t border-slate-700/60 space-y-4">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Set a New Password</h3>
+
+                    {passwordSuccess && (
+                      <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+                        <span>{passwordSuccess}</span>
+                      </div>
+                    )}
+
+                    {passwordError && (
+                      <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+                        <span>{passwordError}</span>
+                      </div>
+                    )}
+
+                    <form onSubmit={handleSetPassword} className="space-y-4 max-w-md">
+                      <div>
+                        <label
+                          htmlFor="new-password"
+                          className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                        >
+                          New Password
+                        </label>
+                        <input
+                          id="new-password"
+                          type="password"
+                          value={newPassword}
+                          onChange={(e) => setNewPassword(e.target.value)}
+                          placeholder="At least 8 chars, 1 uppercase, 1 symbol"
+                          className="w-full px-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="confirm-new-password"
+                          className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                        >
+                          Confirm Password
+                        </label>
+                        <input
+                          id="confirm-new-password"
+                          type="password"
+                          value={confirmNewPassword}
+                          onChange={(e) => setConfirmNewPassword(e.target.value)}
+                          placeholder="Re-enter your password"
+                          className="w-full px-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={settingPassword}
+                        className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-sm transition shadow-lg shadow-blue-600/20 w-full"
+                      >
+                        {settingPassword ? 'Setting password...' : 'Set Password'}
+                      </button>
+                    </form>
+                  </div>
+                )}
+              </div>
+
+              {/* Security */}
+              <div className="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6 space-y-4">
+                <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+                  <Lock className="w-4 h-4" />
+                  Security
+                </h2>
+
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between p-3 rounded-xl bg-slate-800/70 border border-slate-700">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-slate-700/50 flex items-center justify-center">
+                        <Shield className="w-5 h-5 text-slate-400" />
+                      </div>
+                      <div>
+                        <p className="font-medium text-white">Session Management</p>
+                        <p className="text-xs text-slate-400">Log out of all other devices</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const { logoutAll } = await import('../store/authStore');
+                        await logoutAll();
+                        window.location.href = '/login';
+                      }}
+                      className="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-xs font-semibold transition"
+                    >
+                      Log Out All Devices
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-between p-3 rounded-xl bg-slate-800/70 border border-slate-700">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-slate-700/50 flex items-center justify-center">
+                        <Key className="w-5 h-5 text-slate-400" />
+                      </div>
+                      <div>
+                        <p className="font-medium text-white">Two-Factor Authentication</p>
+                        <p className="text-xs text-slate-400">Coming soon</p>
+                      </div>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-slate-700 text-slate-400 text-xs font-medium">Unavailable</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-
-        {/* Feedback Banners */}
-        {formError && (
-          <div
-            role="alert"
-            className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"
-          >
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
-            <span>{formError}</span>
-          </div>
-        )}
-
-        {saveMessage && (
-          <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm">
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
-            <span>{saveMessage}</span>
-          </div>
-        )}
-
-        {/* Profile Form */}
-        <form onSubmit={handleSaveProfile} className="space-y-5" noValidate>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="sm:col-span-2">
-              <label
-                htmlFor="profile-name"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
-              >
-                Full Name
-              </label>
-              <input
-                id="profile-name"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="profile-course"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
-              >
-                Course / Degree
-              </label>
-              <div className="relative">
-                <GraduationCap className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  id="profile-course"
-                  type="text"
-                  value={course}
-                  onChange={(e) => setCourse(e.target.value)}
-                  placeholder="e.g., B.Tech, M.S., MBA"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="profile-branch"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
-              >
-                Branch / Major
-              </label>
-              <div className="relative">
-                <BookOpen className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  id="profile-branch"
-                  type="text"
-                  value={branch}
-                  onChange={(e) => setBranch(e.target.value)}
-                  placeholder="e.g., Computer Science"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="profile-year"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
-              >
-                Academic Year (1–6)
-              </label>
-              <select
-                id="profile-year"
-                value={year}
-                onChange={(e) => setYear(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              >
-                <option value="">Not specified</option>
-                {[1, 2, 3, 4, 5, 6].map((y) => (
-                  <option key={y} value={String(y)}>
-                    Year {y}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label
-                htmlFor="profile-bio"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-300"
-              >
-                Bio
-              </label>
-              <span
-                className={`text-xs font-mono ${
-                  bio.length > 300 ? 'text-rose-400' : 'text-slate-400'
-                }`}
-              >
-                {bio.length}/300
-              </span>
-            </div>
-            <textarea
-              id="profile-bio"
-              rows={3}
-              maxLength={300}
-              value={bio}
-              onChange={(e) => setBio(e.target.value)}
-              placeholder="Tell fellow students what you study or trade on campus..."
-              className="w-full px-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-sm transition shadow-lg shadow-blue-600/20"
-          >
-            <Save className="w-4 h-4" />
-            {saving ? 'Saving...' : 'Save Profile'}
-          </button>
-        </form>
       </div>
-
-      {/* Set Password Card for Accounts Without a Password */}
-      {!user?.hasPassword && (
-        <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-6 sm:p-8 shadow-xl space-y-5">
-          <div className="flex items-start gap-3 pb-4 border-b border-slate-700/60">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center shrink-0">
-              <Lock className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-white">Set a Password</h2>
-              <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-                Set a password to also log in with your email address in addition to Google Sign-In.
-              </p>
-            </div>
-          </div>
-
-          {passwordSuccess && (
-            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
-              <span>{passwordSuccess}</span>
-            </div>
-          )}
-
-          {passwordError && (
-            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
-              <span>{passwordError}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleSetPassword} className="space-y-4 max-w-md">
-            <div>
-              <label
-                htmlFor="new-password"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
-              >
-                New Password
-              </label>
-              <input
-                id="new-password"
-                type="password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="At least 8 chars, 1 uppercase, 1 symbol"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="confirm-new-password"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
-              >
-                Confirm Password
-              </label>
-              <input
-                id="confirm-new-password"
-                type="password"
-                value={confirmNewPassword}
-                onChange={(e) => setConfirmNewPassword(e.target.value)}
-                placeholder="Re-enter your password"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={settingPassword}
-              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-sm transition shadow-lg shadow-blue-600/20"
-            >
-              {settingPassword ? 'Setting password...' : 'Set Password'}
-            </button>
-          </form>
-        </div>
-      )}
     </div>
   );
 };
+
+export default ProfilePage;
