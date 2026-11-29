@@ -10,6 +10,7 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",
     "seed": "node prisma/seed.js",
+    "seed:demo": "node prisma/seedDemo.js",
     "migrate:avatars": "node prisma/migrateAvatars.js",
     "fix:college-emails": "node prisma/fixCollegeEmails.js",
     "seed:bench": "node prisma/seedBench.js",
@@ -47,7 +48,7 @@
   "devDependencies": {
     "cross-env": "^7.0.3",
     "jest": "^29.7.0",
-    "nodemon": "^3.1.9",
+    "nodemon": "3.1.11",
     "prisma": "^5.22.0",
     "supertest": "^7.0.0"
   },

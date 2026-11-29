@@ -29,7 +29,8 @@
 | **Day 5** | **Product Images & Cloud Storage (+ Day 5B Verification Restriction)** | ✅ Done | S3-compatible storage abstraction (`MinIO` / AWS S3 / R2), `sharp` optimization pipeline (magic bytes, EXIF/GPS strip, 3 WebP variants + blur placeholder), `ProductImage` & `avatarKey` migration, presigned/CDN URLs, multi-image uploader, gallery & lightbox UI, and `@chitkara.edu.in` strict student email enforcement. |
 | **Day 6** | **Search Engine, Filters, Sorting & Redis Caching** | ✅ Done | PostgreSQL `tsvector` (`A`/`B`/`C`) + `pg_trgm` GIN search & typo fallback, multi-facet filters, stable `id` tie-broken sorting, Redis (`ioredis`) fail-open cache (`SCAN`, stampede lock, versioned invalidation), Redis-backed rate limiting, 60s auth cache with immediate invalidation, autocomplete & `search:popular` tracking, responsive Client search/filter UI. |
 | **Day 7B** | **Google Sign-In & UI Animation System** | ✅ Done | Google Identity Services ID-token auth, account linking security, `@chitkara.edu.in` auto-student verification, Framer Motion (`LazyMotion` + `domAnimation`), route transitions, staggered grid, card hover lift, sliding tab underline (`layoutId`), modal springs, notification bell badge pop & animated dropdown, wishlist heart pop & fill transition, first-load stagger, count-up stats, `prefers-reduced-motion`. |
-| **Day 7** | **AI Service: Auto-Categorization & Tagging** | ⏳ Planned | FastAPI text processing, zero-shot/embedding-based category prediction, auto-tagging of item condition and academic course codes. |
+| **Day 8** | **UI-2: Marketplace, Product Page, Account Pages** | ✅ Done | Hero banner, category tiles, listing cards (wishlist heart, condition chips, price, seller badge), Flipkart-style filters (sidebar/drawer), breadcrumbs, image gallery with lightbox, sticky buy box, seller card with ratings, safety tips, similar items, dashboard with profile completeness & tabs, profile page with avatar uploader & verification gate, wishlist page (greyed sold items), notifications page (All/Unread tabs), my listings (status filter tabs, confirm delete), sell page (stepper form, live preview, drag-drop uploader), toast notifications, OG meta tags, accessibility pass. |
+| **Day 8B** | **AI Service: Auto-Categorization & Tagging** | ⏳ Planned | FastAPI text processing, zero-shot/embedding-based category prediction, auto-tagging of item condition and academic course codes. |
 | **Day 8** | **AI Service: Price Recommendation Engine** | ⏳ Planned | Pricing algorithms analyzing historical campus transactions, MSRP depreciation models, fair-market price badges. |
 | **Day 9** | **Real-Time Buyer-Seller Messaging** | ⏳ Planned | WebSocket / Socket.io architecture, instant direct messaging, chat history persistence, unread badge counts. |
 | **Day 10** | **In-App & Email Notifications** | ⏳ Planned | Event-based notifications for new messages, price drops on saved items, offer updates, and university email alerts. |
@@ -516,6 +517,7 @@ CampusX utilizes `framer-motion` for fluid, professional micro-interactions whil
 
 Full high-resolution screenshots of all major frontend features are documented in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md):
 
+### Day 1-7 Features
 - **Campus Marketplace**: [`docs/screenshots/01-marketplace-grid.png`](docs/screenshots/01-marketplace-grid.png)
 - **Wishlist Heart Pop**: [`docs/screenshots/02-wishlist-heart-pop.png`](docs/screenshots/02-wishlist-heart-pop.png)
 - **Notification Bell Dropdown**: [`docs/screenshots/03-notification-bell-dropdown.png`](docs/screenshots/03-notification-bell-dropdown.png)
@@ -524,6 +526,17 @@ Full high-resolution screenshots of all major frontend features are documented i
 - **Dashboard Stats & Underline**: [`docs/screenshots/06-dashboard-animated-stats.png`](docs/screenshots/06-dashboard-animated-stats.png)
 - **Dashboard Saved Wishlist**: [`docs/screenshots/07-dashboard-saved-wishlist.png`](docs/screenshots/07-dashboard-saved-wishlist.png)
 - **User Profile & Verification**: [`docs/screenshots/08-user-profile.png`](docs/screenshots/08-user-profile.png)
+
+### UI-2 Features (Day 8)
+- **Marketplace Hero & Filters (Light/Dark)**: [`docs/screenshots/ui-2/marketplace-light-1440px.png`](docs/screenshots/ui-2/marketplace-light-1440px.png) / [`docs/screenshots/ui-2/marketplace-dark-390px.png`](docs/screenshots/ui-2/marketplace-dark-390px.png)
+- **Product Detail Gallery & Buy Box (Light/Dark)**: [`docs/screenshots/ui-2/product-light-1440px.png`](docs/screenshots/ui-2/product-light-1440px.png) / [`docs/screenshots/ui-2/product-dark-390px.png`](docs/screenshots/ui-2/product-dark-390px.png)
+- **Dashboard Overview & Tabs (Light/Dark)**: [`docs/screenshots/ui-2/dashboard-light-1440px.png`](docs/screenshots/ui-2/dashboard-light-1440px.png) / [`docs/screenshots/ui-2/dashboard-dark-390px.png`](docs/screenshots/ui-2/dashboard-dark-390px.png)
+- **Profile Page & Verification Gate (Light/Dark)**: [`docs/screenshots/ui-2/profile-light-1440px.png`](docs/screenshots/ui-2/profile-light-1440px.png) / [`docs/screenshots/ui-2/profile-dark-390px.png`](docs/screenshots/ui-2/profile-dark-390px.png)
+- **Wishlist with Greyed Items (Light/Dark)**: [`docs/screenshots/ui-2/wishlist-light-1440px.png`](docs/screenshots/ui-2/wishlist-light-1440px.png) / [`docs/screenshots/ui-2/wishlist-dark-390px.png`](docs/screenshots/ui-2/wishlist-dark-390px.png)
+- **Notifications All/Unread Tabs (Light/Dark)**: [`docs/screenshots/ui-2/notifications-light-1440px.png`](docs/screenshots/ui-2/notifications-light-1440px.png) / [`docs/screenshots/ui-2/notifications-dark-390px.png`](docs/screenshots/ui-2/notifications-dark-390px.png)
+- **My Listings Status Filters (Light/Dark)**: [`docs/screenshots/ui-2/mylistings-light-1440px.png`](docs/screenshots/ui-2/mylistings-light-1440px.png) / [`docs/screenshots/ui-2/mylistings-dark-390px.png`](docs/screenshots/ui-2/mylistings-dark-390px.png)
+- **Sell Page Stepper Form (Light/Dark)**: [`docs/screenshots/ui-2/sell-light-1440px.png`](docs/screenshots/ui-2/sell-light-1440px.png) / [`docs/screenshots/ui-2/sell-dark-390px.png`](docs/screenshots/ui-2/sell-dark-390px.png)
+- **Login Page (Light/Dark)**: [`docs/screenshots/ui-2/login-light-1440px.png`](docs/screenshots/ui-2/login-light-1440px.png) / [`docs/screenshots/ui-2/login-dark-390px.png`](docs/screenshots/ui-2/login-dark-390px.png)
 
 ---
 

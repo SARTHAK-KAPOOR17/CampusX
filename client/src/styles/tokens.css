@@ -1,0 +1,75 @@
+/* client/src/styles/tokens.css */
+:root {
+  /* Surface & Background */
+  --cx-bg: 248 250 252;             /* slate-50 #f8fafc */
+  --cx-surface: 255 255 255;        /* white #ffffff */
+  --cx-surface-raised: 241 245 249; /* slate-100 #f1f5f9 */
+  --cx-border: 226 232 240;         /* slate-200 #e2e8f0 */
+  --cx-border-subtle: 241 245 249;  /* slate-100 #f1f5f9 */
+
+  /* Text & Typography */
+  --cx-text: 15 23 42;              /* slate-900 #0f172a */
+  --cx-text-muted: 100 116 139;     /* slate-500 #64748b */
+
+  /* Brand Primary (Blue 600) */
+  --cx-primary: 37 99 235;          /* #2563eb */
+  --cx-primary-hover: 29 78 216;    /* #1d4ed8 */
+  --cx-primary-contrast: 255 255 255;
+
+  /* Accents */
+  --cx-accent-success: 16 185 129;  /* emerald-500 #10b981 */
+  --cx-accent-danger: 239 68 68;    /* rose-500 #ef4444 */
+  --cx-accent-warning: 245 158 11;  /* amber-500 #f59e0b */
+  --cx-ring: 37 99 235;             /* blue-600 */
+
+  /* Shadows (Soft layered for light theme) */
+  --cx-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --cx-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+  --cx-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Surface & Background */
+  --cx-bg: 15 23 42;                /* slate-900 #0f172a */
+  --cx-surface: 30 41 59;           /* slate-800 #1e293b */
+  --cx-surface-raised: 51 65 85;    /* slate-700 #334155 */
+  --cx-border: 51 65 85;            /* slate-700 #334155 */
+  --cx-border-subtle: 30 41 59;     /* slate-800 #1e293b */
+
+  /* Text & Typography */
+  --cx-text: 248 250 252;           /* slate-50 #f8fafc */
+  --cx-text-muted: 148 163 184;     /* slate-400 #94a3b8 */
+
+  /* Brand Primary (Blue 500) */
+  --cx-primary: 59 130 246;         /* #3b82f6 */
+  --cx-primary-hover: 37 99 235;    /* #2563eb */
+  --cx-primary-contrast: 255 255 255;
+
+  /* Accents */
+  --cx-accent-success: 52 211 153;  /* emerald-400 #34d399 */
+  --cx-accent-danger: 244 63 94;    /* rose-500 #f43f5e */
+  --cx-accent-warning: 251 191 36;  /* amber-400 #fbbf24 */
+  --cx-ring: 96 165 250;            /* blue-400 */
+
+  /* Shadows (Subtle border-focused in dark theme) */
+  --cx-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --cx-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --cx-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+
+  color-scheme: dark;
+}
+
+/* Tabular figures for numerical consistency */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Transitions on theme switch - text and bg only (200ms) */
+.theme-transition,
+.theme-transition * {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+}

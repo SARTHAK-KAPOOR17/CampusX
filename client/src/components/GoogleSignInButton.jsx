@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store';
 import { authApi } from '../services/api';
+import { useTheme } from '../context/ThemeContext';
 
 const GIS_SCRIPT_SRC = 'https://accounts.google.com/gsi/client';
 
@@ -31,11 +32,12 @@ const loadGisScript = () => {
   return gisScriptLoadingPromise;
 };
 
-export const GoogleSignInButton = ({ redirectTo = '/dashboard' }) => {
+export const GoogleSignInButton = ({ redirectTo = '/dashboard', onAvailabilityChange }) => {
   const containerRef = useRef(null);
   const [enabled, setEnabled] = useState(false);
   const [loadError, setLoadError] = useState(null);
   const { googleLogin, isLoading } = useAuthStore();
+  const { googleButtonTheme } = useTheme();
   const navigate = useNavigate();
 
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -49,20 +51,21 @@ export const GoogleSignInButton = ({ redirectTo = '/dashboard' }) => {
       .then((res) => {
         if (!mounted) return;
         const serverGoogleEnabled = Boolean(res?.data?.googleEnabled);
-        if (serverGoogleEnabled && clientId) {
-          setEnabled(true);
-        } else {
-          setEnabled(false);
-        }
+        const isAvailable = Boolean(serverGoogleEnabled && clientId);
+        setEnabled(isAvailable);
+        onAvailabilityChange?.(isAvailable);
       })
       .catch(() => {
-        if (mounted) setEnabled(false);
+        if (mounted) {
+          setEnabled(false);
+          onAvailabilityChange?.(false);
+        }
       });
 
     return () => {
       mounted = false;
     };
-  }, [clientId]);
+  }, [clientId, onAvailabilityChange]);
 
   useEffect(() => {
     if (!enabled || !clientId || !containerRef.current) return;
@@ -89,7 +92,7 @@ export const GoogleSignInButton = ({ redirectTo = '/dashboard' }) => {
         // Clear container and render official GIS button
         containerRef.current.innerHTML = '';
         google.accounts.id.renderButton(containerRef.current, {
-          theme: 'filled_black',
+          theme: googleButtonTheme,
           size: 'large',
           text: 'continue_with',
           shape: 'rectangular',
@@ -106,7 +109,7 @@ export const GoogleSignInButton = ({ redirectTo = '/dashboard' }) => {
     return () => {
       cancelled = true;
     };
-  }, [enabled, clientId, googleLogin, navigate, redirectTo]);
+  }, [enabled, clientId, googleLogin, googleButtonTheme, navigate, redirectTo]);
 
   if (!enabled) {
     return null;

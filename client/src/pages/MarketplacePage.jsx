@@ -1,6 +1,6 @@
 // client/src/pages/MarketplacePage.jsx
-import React, { useState, useEffect, useCallback } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import {
   PackageOpen,
   PlusCircle,
@@ -12,6 +12,18 @@ import {
   X,
   ArrowUpDown,
   Heart,
+  Search,
+  TrendingUp,
+  Users,
+  Eye,
+  RotateCcw,
+  BookOpen,
+  Laptop,
+  Home,
+  Bike,
+  Shirt,
+  Gamepad2,
+  MoreHorizontal,
 } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 import { categoriesApi, productsApi } from '../services/api';
@@ -20,6 +32,11 @@ import { ConditionBadge, ListingStatusBadge } from '../components/ListingBadges'
 import { VerifiedBadge } from '../components/VerifiedBadge';
 import { SmartImage } from '../components/SmartImage';
 import { SearchBarAutocomplete } from '../components/SearchBarAutocomplete';
+import { Price, formatIndianPrice } from '../components/ui/Price';
+import { Skeleton } from '../components/ui/Skeleton';
+import { EmptyState } from '../components/ui/EmptyState';
+import { ToastProvider, useToast } from '../components/ui/Toast';
+import { Pagination } from '../components/ui/Pagination';
 import { staggerContainer, staggerItem, tapFeedback, MOTION_SPRINGS } from '../lib/motion';
 
 const CONDITIONS = [
@@ -30,8 +47,20 @@ const CONDITIONS = [
   { value: 'USED', label: 'Used' },
 ];
 
+const CATEGORY_ICONS = {
+  'Textbooks': BookOpen,
+  'Electronics': Laptop,
+  'Furniture': Home,
+  'Cycles & Bikes': Bike,
+  'Clothing': Shirt,
+  'Gaming': Gamepad2,
+  'default': PackageOpen,
+};
+
 export const MarketplacePage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const { toast } = useToast();
 
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
@@ -45,10 +74,29 @@ export const MarketplacePage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [mobileSortOpen, setMobileSortOpen] = useState(false);
   const { has: isInWishlist, toggle: toggleWishlistInStore } = useWishlistStore();
+  const [stats, setStats] = useState({ totalListings: 0, totalUsers: 0, totalViews: 0 });
+  const [statsLoaded, setStatsLoaded] = useState(false);
 
-  const handleToggleWishlist = (product) => {
-    toggleWishlistInStore(product);
+  const handleToggleWishlist = (product, e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const authStore = window.__authStore?.getState?.();
+    if (!authStore?.user) {
+      toast({
+        title: 'Log in to save items',
+        description: 'Create an account or sign in to add items to your wishlist.',
+        variant: 'info',
+        action: { label: 'Log in', onClick: () => navigate('/login') },
+      });
+      return;
+    }
+    const wasAdded = toggleWishlistInStore(product);
+    toast({
+      title: wasAdded ? 'Saved to wishlist' : 'Removed from wishlist',
+      variant: wasAdded ? 'success' : 'info',
+    });
   };
 
   // Extract state from URL search params (shareable & back-button friendly)
@@ -78,8 +126,26 @@ export const MarketplacePage = () => {
   useEffect(() => {
     categoriesApi
       .list()
-      .then((res) => setCategories(res?.data?.categories || []))
+      .then((res) => {
+        const cats = res?.data?.categories || [];
+        setCategories(cats);
+      })
       .catch(() => {});
+  }, []);
+
+  // Fetch marketplace stats for hero
+  useEffect(() => {
+    productsApi.list({ limit: 1 })
+      .then((res) => {
+        const pagination = res?.data?.pagination || {};
+        setStats({
+          totalListings: pagination.total || 0,
+          totalUsers: 0,
+          totalViews: 0,
+        });
+        setStatsLoaded(true);
+      })
+      .catch(() => setStatsLoaded(true));
   }, []);
 
   const updateParams = useCallback(
@@ -279,7 +345,7 @@ export const MarketplacePage = () => {
             className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition ${
               !category && !categoryId
                 ? 'bg-blue-600 text-white'
-                : 'text-slate-300 hover:bg-slate-700/60'
+                : 'text-slate-300 hover:bg-slate-700/60 dark:hover:bg-slate-600/60'
             }`}
           >
             All Categories
@@ -292,7 +358,7 @@ export const MarketplacePage = () => {
                 type="button"
                 onClick={() => updateParams({ category: cat.slug, categoryId: '' })}
                 className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-                  active ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-700/60'
+                  active ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-700/60 dark:hover:bg-slate-600/60'
                 }`}
               >
                 {cat.name}
@@ -409,347 +475,524 @@ export const MarketplacePage = () => {
     </div>
   );
 
+  // Category tiles for hero
+  const topCategories = categories.slice(0, 6);
+  const getCategoryIcon = (name) => {
+    const Icon = CATEGORY_ICONS[name] || CATEGORY_ICONS.default;
+    return <Icon className="w-5 h-5" />;
+  };
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-extrabold text-white flex items-center gap-2.5">
-            <ShoppingBag className="w-7 h-7 text-blue-400" />
-            Campus Marketplace
-          </h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Search verified student listings across campus categories
-          </p>
-        </div>
-
-        <Link
-          to="/sell"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition shadow-lg shadow-blue-600/20 self-start sm:self-center"
-        >
-          <PlusCircle className="w-4 h-4" />
-          Sell an Item
-        </Link>
-      </div>
-
-      {/* Search & Controls Bar */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
-        <div className="flex-1">
-          <SearchBarAutocomplete
-            initialValue={q}
-            onSubmitSearch={handleSearchSubmit}
-            onSelectCategory={(slug) => updateParams({ category: slug, categoryId: '' })}
-          />
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setMobileFiltersOpen(true)}
-            className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition"
-          >
-            <SlidersHorizontal className="w-4 h-4 text-blue-400" />
-            Filters
-            {activeChips.length > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px]">
-                {activeChips.length}
-              </span>
-            )}
-          </button>
-
-          <div className="flex items-center gap-2 bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2">
-            <ArrowUpDown className="w-4 h-4 text-slate-400 shrink-0" />
-            <select
-              aria-label="Sort listings"
-              value={sort}
-              onChange={(e) => updateParams({ sort: e.target.value })}
-              className="bg-transparent text-xs sm:text-sm font-medium text-slate-100 focus:outline-none cursor-pointer"
-            >
-              {q.trim() && (
-                <option value="relevance" className="bg-slate-900">
-                  Best Match
-                </option>
-              )}
-              <option value="newest" className="bg-slate-900">
-                Newest
-              </option>
-              <option value="price_asc" className="bg-slate-900">
-                Price: Low to High
-              </option>
-              <option value="price_desc" className="bg-slate-900">
-                Price: High to Low
-              </option>
-              <option value="popularity" className="bg-slate-900">
-                Most Popular
-              </option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Layout: Desktop Filter Sidebar + Results */}
-      <div className="flex flex-col lg:flex-row gap-6 items-start">
-        <aside className="hidden lg:block w-64 shrink-0 bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-5 shadow-xl sticky top-24">
-          {filterPanelContent}
-        </aside>
-
-        {/* Mobile Slide-Over Filter Drawer */}
-        <AnimatePresence>
-          {mobileFiltersOpen && (
-            <div className="fixed inset-0 z-50 lg:hidden flex">
-              <m.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"
-                onClick={() => setMobileFiltersOpen(false)}
-              />
-              <m.div
-                initial={{ x: '100%' }}
-                animate={{ x: 0 }}
-                exit={{ x: '100%' }}
-                transition={MOTION_SPRINGS.modal}
-                className="relative ml-auto w-80 max-w-full bg-slate-900 border-l border-slate-700 h-full overflow-y-auto p-6 shadow-2xl space-y-6"
-              >
-                <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                  <span className="font-bold text-white">Filter Listings</span>
-                  <button
-                    type="button"
-                    onClick={() => setMobileFiltersOpen(false)}
-                    aria-label="Close filters"
-                    className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-                {filterPanelContent}
-              </m.div>
+    <ToastProvider>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        {/* Hero Banner */}
+        <section className="relative rounded-2xl bg-gradient-to-br from-slate-800/80 via-slate-900 to-slate-950 border border-slate-700/60 overflow-hidden shadow-xl">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-500/10 via-transparent to-transparent" />
+          <div className="relative p-6 sm:p-8 lg:p-10">
+            <div className="max-w-3xl">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                Buy and sell on campus
+              </h1>
+              <p className="mt-2 text-sm sm:text-base text-slate-300">
+                Discover verified student listings across textbooks, electronics, furniture, and more.
+              </p>
             </div>
-          )}
-        </AnimatePresence>
 
-        {/* Right Results Column */}
-        <div className="flex-1 min-w-0 w-full space-y-5">
-          {/* Result Count + Active Chips */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs sm:text-sm text-slate-300 font-medium">
-              {loading ? (
-                'Searching marketplace...'
-              ) : (
-                <>
-                  <span className="font-bold text-white">{pagination.total}</span>{' '}
-                  {pagination.total === 1 ? 'listing' : 'listings'} found
-                  {q ? (
-                    <span className="text-slate-400"> for &ldquo;{q}&rdquo;</span>
-                  ) : null}
-                </>
-              )}
-            </p>
+            {/* Big Search Bar */}
+            <div className="mt-6 sm:mt-8">
+              <SearchBarAutocomplete
+                initialValue={q}
+                onSubmitSearch={handleSearchSubmit}
+                onSelectCategory={(slug) => updateParams({ category: slug, categoryId: '' })}
+                className="max-w-2xl"
+              />
+            </div>
 
-            {activeChips.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2">
-                {activeChips.map((chip) => (
-                  <button
-                    key={chip.key}
-                    type="button"
-                    onClick={chip.clear}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-xs font-medium text-blue-200 transition"
+            {/* Quick Stats - only if real data */}
+            {statsLoaded && stats.totalListings > 0 && (
+              <div className="mt-6 flex flex-wrap items-center gap-6 text-sm">
+                <div className="flex items-center gap-2 text-slate-300">
+                  <PackageOpen className="w-4 h-4 text-blue-400" />
+                  <span className="font-semibold text-white">{stats.totalListings.toLocaleString()}</span>
+                  <span className="text-slate-400">active listings</span>
+                </div>
+                <div className="flex items-center gap-2 text-slate-300">
+                  <Users className="w-4 h-4 text-emerald-400" />
+                  <span className="font-semibold text-white">Verified students</span>
+                </div>
+                <div className="flex items-center gap-2 text-slate-300">
+                  <Eye className="w-4 h-4 text-amber-400" />
+                  <span className="font-semibold text-white">Campus marketplace</span>
+                </div>
+              </div>
+            )}
+
+            {/* Category Tile Row */}
+            {categories.length > 0 && (
+              <div className="mt-6 overflow-x-auto pb-2">
+                <div className="flex items-center gap-3 min-w-max">
+                  {topCategories.map((cat) => (
+                    <Link
+                      key={cat.id}
+                      to={`/marketplace?category=${cat.slug}`}
+                      className="flex flex-col items-center gap-1.5 px-4 py-3 rounded-xl bg-slate-800/60 hover:bg-slate-700/60 border border-slate-700/50 transition shrink-0 group"
+                      style={{ minWidth: '80px' }}
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-slate-900/80 flex items-center justify-center text-blue-400 group-hover:text-blue-300 transition border border-slate-700">
+                        {getCategoryIcon(cat.name)}
+                      </div>
+                      <span className="text-xs font-medium text-slate-200 truncate text-center" style={{ maxWidth: '80px' }}>
+                        {cat.name}
+                      </span>
+                    </Link>
+                  ))}
+                  <Link
+                    to="/marketplace"
+                    className="flex flex-col items-center gap-1.5 px-4 py-3 rounded-xl bg-slate-800/60 hover:bg-slate-700/60 border border-slate-700/50 transition shrink-0"
+                    style={{ minWidth: '80px' }}
                   >
-                    <span>{chip.label}</span>
-                    <X className="w-3 h-3" />
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  onClick={clearAllFilters}
-                  className="text-xs font-semibold text-slate-400 hover:text-white underline px-1"
-                >
-                  Clear all
-                </button>
+                    <div className="w-10 h-10 rounded-xl bg-slate-900/80 flex items-center justify-center text-slate-400 border border-slate-700">
+                      <MoreHorizontal className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-medium text-slate-300 text-center">All</span>
+                  </Link>
+                </div>
               </div>
             )}
           </div>
+        </section>
 
-          {error && (
-            <div
-              role="alert"
-              className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"
+        {/* Search & Controls Bar (compact version for results area) */}
+        <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+          <div className="flex-1">
+            <SearchBarAutocomplete
+              initialValue={q}
+              onSubmitSearch={handleSearchSubmit}
+              onSelectCategory={(slug) => updateParams({ category: slug, categoryId: '' })}
+            />
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen(true)}
+              className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition"
             >
-              {error}
-            </div>
-          )}
+              <SlidersHorizontal className="w-4 h-4 text-blue-400" />
+              Filters
+              {activeChips.length > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px]">
+                  {activeChips.length}
+                </span>
+              )}
+            </button>
 
-          {/* Grid / Skeletons / Empty State */}
-          {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-              {[1, 2, 3, 4, 5, 6].map((n) => (
-                <div
-                  key={n}
-                  className="h-80 rounded-2xl border border-slate-700/60 skeleton-shimmer"
-                />
-              ))}
+            <button
+              type="button"
+              onClick={() => setMobileSortOpen(true)}
+              className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition"
+            >
+              <ArrowUpDown className="w-4 h-4 text-blue-400" />
+              Sort
+            </button>
+
+            <div className="hidden lg:flex items-center gap-2 bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-2">
+              <ArrowUpDown className="w-4 h-4 text-slate-400 shrink-0" />
+              <select
+                aria-label="Sort listings"
+                value={sort}
+                onChange={(e) => updateParams({ sort: e.target.value })}
+                className="bg-transparent text-xs sm:text-sm font-medium text-slate-100 focus:outline-none cursor-pointer"
+              >
+                {q.trim() && (
+                  <option value="relevance" className="bg-slate-900">
+                    Best Match
+                  </option>
+                )}
+                <option value="newest" className="bg-slate-900">
+                  Newest
+                </option>
+                <option value="price_asc" className="bg-slate-900">
+                  Price: Low to High
+                </option>
+                <option value="price_desc" className="bg-slate-900">
+                  Price: High to Low
+                </option>
+                <option value="popularity" className="bg-slate-900">
+                  Most Popular
+                </option>
+              </select>
             </div>
-          ) : products.length === 0 ? (
-            <div className="py-16 px-6 rounded-2xl bg-slate-800/50 border border-slate-700/60 text-center space-y-4">
-              <PackageOpen className="w-12 h-12 text-slate-500 mx-auto" />
-              <h2 className="text-lg font-bold text-white">No matching listings found</h2>
-              <p className="text-sm text-slate-400 max-w-md mx-auto">
-                Try loosening your price range, clearing condition filters, or searching with fewer keywords.
+          </div>
+        </div>
+
+        {/* Main Layout: Desktop Filter Sidebar + Results */}
+        <div className="flex flex-col lg:flex-row gap-6 items-start">
+          <aside className="hidden lg:block w-64 shrink-0 bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-5 shadow-xl sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto">
+            {filterPanelContent}
+          </aside>
+
+          {/* Mobile Slide-Over Filter Drawer */}
+          <AnimatePresence>
+            {mobileFiltersOpen && (
+              <div className="fixed inset-0 z-50 lg:hidden flex">
+                <m.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"
+                  onClick={() => setMobileFiltersOpen(false)}
+                />
+                <m.div
+                  initial={{ x: '100%' }}
+                  animate={{ x: 0 }}
+                  exit={{ x: '100%' }}
+                  transition={MOTION_SPRINGS.modal}
+                  className="relative ml-auto w-80 max-w-full bg-slate-900 border-l border-slate-700 h-full overflow-y-auto p-6 shadow-2xl space-y-6"
+                >
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+                    <span className="font-bold text-white">Filter Listings</span>
+                    <button
+                      type="button"
+                      onClick={() => setMobileFiltersOpen(false)}
+                      aria-label="Close filters"
+                      className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                  {filterPanelContent}
+                  <div className="pt-4 border-t border-slate-800">
+                    <button
+                      type="button"
+                      onClick={() => setMobileFiltersOpen(false)}
+                      className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition"
+                    >
+                      Apply Filters ({activeChips.length})
+                    </button>
+                  </div>
+                </m.div>
+              </div>
+            )}
+          </AnimatePresence>
+
+          {/* Mobile Sort Sheet */}
+          <AnimatePresence>
+            {mobileSortOpen && (
+              <div className="fixed inset-0 z-50 lg:hidden flex">
+                <m.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"
+                  onClick={() => setMobileSortOpen(false)}
+                />
+                <m.div
+                  initial={{ y: '100%' }}
+                  animate={{ y: 0 }}
+                  exit={{ y: '100%' }}
+                  transition={MOTION_SPRINGS.modal}
+                  className="relative ml-auto w-full max-w-sm bg-slate-900 border-t border-slate-700 rounded-t-2xl p-6 shadow-2xl"
+                >
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+                    <span className="font-bold text-white">Sort Listings</span>
+                    <button
+                      type="button"
+                      onClick={() => setMobileSortOpen(false)}
+                      aria-label="Close sort"
+                      className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <div className="space-y-2">
+                    {q.trim() && (
+                      <button
+                        type="button"
+                        onClick={() => { updateParams({ sort: 'relevance' }); setMobileSortOpen(false); }}
+                        className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${sort === 'relevance' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-700/60'}`}
+                      >
+                        Best Match
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => { updateParams({ sort: 'newest' }); setMobileSortOpen(false); }}
+                      className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${sort === 'newest' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-700/60'}`}
+                    >
+                      Newest
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { updateParams({ sort: 'price_asc' }); setMobileSortOpen(false); }}
+                      className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${sort === 'price_asc' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-700/60'}`}
+                    >
+                      Price: Low to High
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { updateParams({ sort: 'price_desc' }); setMobileSortOpen(false); }}
+                      className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${sort === 'price_desc' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-700/60'}`}
+                    >
+                      Price: High to Low
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { updateParams({ sort: 'popularity' }); setMobileSortOpen(false); }}
+                      className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${sort === 'popularity' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-700/60'}`}
+                    >
+                      Most Popular
+                    </button>
+                  </div>
+                </m.div>
+              </div>
+            )}
+          </AnimatePresence>
+
+          {/* Right Results Column */}
+          <div className="flex-1 min-w-0 w-full space-y-5">
+            {/* Result Count + Active Chips */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs sm:text-sm text-slate-300 font-medium">
+                {loading ? (
+                  'Searching marketplace...'
+                ) : (
+                  <>
+                    <span className="font-bold text-white">{pagination.total}</span>{' '}
+                    {pagination.total === 1 ? 'listing' : 'listings'} found
+                    {q ? (
+                      <span className="text-slate-400"> for &ldquo;{q}&rdquo;</span>
+                    ) : null}
+                  </>
+                )}
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                {activeChips.length > 0 && (
+
+              {activeChips.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2">
+                  {activeChips.map((chip) => (
+                    <button
+                      key={chip.key}
+                      type="button"
+                      onClick={chip.clear}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-xs font-medium text-blue-200 transition"
+                    >
+                      <span>{chip.label}</span>
+                      <X className="w-3 h-3" />
+                    </button>
+                  ))}
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition"
+                    className="text-xs font-semibold text-slate-400 hover:text-white underline px-1"
                   >
-                    Clear All Filters
-                  </button>
-                )}
-                <Link
-                  to="/sell"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-semibold transition"
-                >
-                  <PlusCircle className="w-4 h-4" />
-                  Create Listing
-                </Link>
-              </div>
-            </div>
-          ) : (
-            <>
-              <m.div
-                variants={staggerContainer(0.04)}
-                initial="initial"
-                animate="animate"
-                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"
-              >
-                {products.map((product, idx) => (
-                  <m.div
-                    key={product.id}
-                    variants={idx < 12 ? staggerItem : undefined}
-                    whileHover={{ y: -4 }}
-                    transition={{ duration: 0.15 }}
-                    className="h-full flex flex-col"
-                  >
-                    <Link
-                      to={`/products/${product.id}`}
-                      className="group bg-slate-800/80 hover:bg-slate-800 rounded-2xl border border-slate-700/80 hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/10 overflow-hidden transition flex flex-col justify-between shadow-lg h-full"
-                    >
-                      <div>
-                        <div className="aspect-[4/3] w-full bg-gradient-to-br from-slate-700/50 via-slate-800 to-slate-900 relative border-b border-slate-700/60 overflow-hidden">
-                          <SmartImage
-                            src={product.primaryImage?.thumbUrl}
-                            blurDataUrl={product.primaryImage?.blurDataUrl}
-                            alt={product.title}
-                            loading="lazy"
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            onUrlExpired={fetchProducts}
-                          />
-
-                          {/* Wishlist Heart Pop Button */}
-                          <button
-                            type="button"
-                            aria-label="Save to wishlist"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              handleToggleWishlist(product);
-                            }}
-                            className="absolute top-3 left-3 z-10 w-8 h-8 rounded-full bg-slate-950/70 hover:bg-slate-900 border border-slate-700/60 flex items-center justify-center transition"
-                          >
-                            <m.div
-                              animate={
-                                isInWishlist(product.id)
-                                  ? { scale: [0.8, 1.25, 1] }
-                                  : { scale: 1 }
-                              }
-                              transition={{ duration: 0.25, ease: 'easeOut' }}
-                            >
-                              <Heart
-                                className={`w-4 h-4 transition-colors duration-200 ${
-                                  isInWishlist(product.id)
-                                    ? 'fill-rose-500 text-rose-500'
-                                    : 'text-slate-300 hover:text-white'
-                                }`}
-                              />
-                            </m.div>
-                          </button>
-
-                          {product.status === 'RESERVED' && (
-                            <div className="absolute top-3 right-3 z-10">
-                              <ListingStatusBadge status="RESERVED" />
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="p-4 space-y-2.5">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-md">
-                              <Tag className="w-3 h-3" />
-                              {product.category?.name || 'General'}
-                            </span>
-                            <ConditionBadge condition={product.condition} />
-                          </div>
-
-                          <h3 className="font-bold text-white text-base line-clamp-2 group-hover:text-blue-300 transition">
-                            {product.title}
-                          </h3>
-
-                          <p className="text-xl font-extrabold text-emerald-400">
-                            ₹{Number(product.price || 0).toLocaleString('en-IN')}
-                            {product.isNegotiable && (
-                              <span className="ml-2 text-[11px] font-normal text-slate-400">
-                                Negotiable
-                              </span>
-                            )}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="px-4 py-3 bg-slate-900/50 border-t border-slate-700/60 flex items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-slate-300 truncate">
-                          {product.seller?.name || 'Student'}
-                        </span>
-                        {product.seller?.isVerifiedStudent && <VerifiedBadge compact />}
-                      </div>
-                    </Link>
-                  </m.div>
-                ))}
-              </m.div>
-
-              {/* Pagination */}
-              {pagination.totalPages > 1 && (
-                <div className="flex items-center justify-center gap-3 pt-4">
-                  <button
-                    type="button"
-                    onClick={() => updateParams({ page: Math.max(1, page - 1) }, false)}
-                    disabled={page <= 1}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-medium text-slate-200 border border-slate-700"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                    Previous
-                  </button>
-                  <span className="text-xs text-slate-400">
-                    Page {pagination.page} of {pagination.totalPages} ({pagination.total} items)
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      updateParams({ page: Math.min(pagination.totalPages, page + 1) }, false)
-                    }
-                    disabled={!pagination.hasNext && page >= pagination.totalPages}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-medium text-slate-200 border border-slate-700"
-                  >
-                    Next
-                    <ChevronRight className="w-4 h-4" />
+                    Clear all
                   </button>
                 </div>
               )}
-            </>
-          )}
+            </div>
+
+            {error && (
+              <div
+                role="alert"
+                className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"
+              >
+                {error}
+              </div>
+            )}
+
+            {/* Grid / Skeletons / Empty State */}
+            {loading ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+                  <MarketplaceCardSkeleton key={n} />
+                ))}
+              </div>
+            ) : products.length === 0 ? (
+              <EmptyState
+                icon={<PackageOpen className="w-12 h-12 text-slate-500" />}
+                title="No matching listings found"
+                description="Try loosening your price range, clearing condition filters, or searching with fewer keywords."
+                actions={[
+                  ...(activeChips.length > 0 ? [{
+                    label: 'Clear All Filters',
+                    onClick: clearAllFilters,
+                    variant: 'primary',
+                  }] : []),
+                  {
+                    label: 'Create Listing',
+                    onClick: () => navigate('/sell'),
+                    variant: 'secondary',
+                    icon: <PlusCircle className="w-4 h-4" />,
+                  },
+                ]}
+              />
+            ) : (
+              <>
+                <div
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+                  role="list"
+                  aria-label="Marketplace listings"
+                >
+                  {products.map((product, idx) => (
+                    <MarketplaceCard
+                      key={product.id}
+                      product={product}
+                      index={idx}
+                      isInWishlist={isInWishlist(product.id)}
+                      onToggleWishlist={handleToggleWishlist}
+                    />
+                  ))}
+                </div>
+
+                {/* Pagination */}
+                {pagination.totalPages > 1 && (
+                  <Pagination
+                    currentPage={pagination.page}
+                    totalPages={pagination.totalPages}
+                    totalItems={pagination.total}
+                    onPageChange={(newPage) => updateParams({ page: newPage }, false)}
+                    showPageSize={false}
+                  />
+                )}
+              </>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </ToastProvider>
   );
 };
+
+// Marketplace Card Component
+const MarketplaceCard = ({ product, index, isInWishlist, onToggleWishlist }) => {
+  const authStore = window.__authStore?.getState?.();
+  const isLoggedIn = !!authStore?.user;
+  const saved = isInWishlist;
+
+  return (
+    <m.div
+      variants={index < 12 ? staggerItem : undefined}
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.15 }}
+      className="h-full flex flex-col"
+      role="listitem"
+    >
+      <Link
+        to={`/products/${product.id}`}
+        className="group bg-slate-800/80 hover:bg-slate-800 rounded-2xl border border-slate-700/80 hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/10 overflow-hidden transition flex flex-col justify-between shadow-lg h-full"
+      >
+        <div>
+          <div className="aspect-[4/3] w-full bg-gradient-to-br from-slate-700/50 via-slate-800 to-slate-900 relative border-b border-slate-700/60 overflow-hidden">
+            <SmartImage
+              src={product.primaryImage?.thumbUrl}
+              blurDataUrl={product.primaryImage?.blurDataUrl}
+              alt={product.title}
+              loading="lazy"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              onUrlExpired={() => window.location.reload()}
+            />
+
+            {/* Wishlist Heart - top-right of image */}
+            <button
+              type="button"
+              aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
+              onClick={(e) => onToggleWishlist(product, e)}
+              className="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-slate-950/70 hover:bg-slate-900 border border-slate-700/60 flex items-center justify-center transition"
+              disabled={!isLoggedIn && !saved}
+            >
+              <m.div
+                animate={saved ? { scale: [0.8, 1.25, 1] } : { scale: 1 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+              >
+                <Heart
+                  className={`w-4 h-4 transition-colors duration-200 ${
+                    saved
+                      ? 'fill-rose-500 text-rose-500'
+                      : isLoggedIn
+                        ? 'text-slate-300 hover:text-white'
+                        : 'text-slate-400'
+                  }`}
+                />
+              </m.div>
+            </button>
+
+            {/* Condition Chip on image bottom-left */}
+            <div className="absolute bottom-2 left-2 z-10">
+              <ConditionBadge condition={product.condition} />
+            </div>
+
+            {/* Reserved Ribbon */}
+            {product.status === 'RESERVED' && (
+              <div className="absolute top-2 right-2 z-10" style={{ zIndex: 9 }}>
+                <ListingStatusBadge status="RESERVED" />
+              </div>
+            )}
+          </div>
+
+          <div className="p-3 sm:p-4 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-md">
+                <Tag className="w-3 h-3" />
+                {product.category?.name || 'General'}
+              </span>
+            </div>
+
+            <h3 className="font-bold text-white text-sm sm:text-base line-clamp-2 group-hover:text-blue-300 transition">
+              {product.title}
+            </h3>
+
+            <div className="flex items-baseline gap-2">
+              <Price amount={product.price} className="text-lg sm:text-xl font-extrabold" />
+              {product.isNegotiable && (
+                <span className="text-[11px] font-medium text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                  Negotiable
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1.5 text-xs text-slate-400">
+              <span>{product.seller?.name || 'Student'}</span>
+              {product.seller?.isVerifiedStudent && <VerifiedBadge compact />}
+              <span className="text-slate-600 dark:text-slate-500">•</span>
+              <span>{formatRelativeTime(product.createdAt)}</span>
+            </div>
+          </div>
+        </div>
+      </Link>
+    </m.div>
+  );
+};
+
+// Skeleton for Marketplace Card
+const MarketplaceCardSkeleton = () => (
+  <div className="h-full flex flex-col bg-slate-800/60 rounded-2xl border border-slate-700/60 overflow-hidden">
+    <div className="aspect-[4/3] w-full skeleton-shimmer" />
+    <div className="p-4 space-y-3">
+      <div className="h-5 w-20 skeleton-shimmer rounded" />
+      <div className="h-4 w-3/4 skeleton-shimmer rounded" />
+      <div className="h-4 w-1/2 skeleton-shimmer rounded" />
+      <div className="h-6 w-24 skeleton-shimmer rounded" />
+      <div className="h-4 w-28 skeleton-shimmer rounded" />
+    </div>
+  </div>
+);
+
+function formatRelativeTime(dateString) {
+  if (!dateString) return '';
+  const date = new Date(dateString);
+  const now = new Date();
+  const diffMs = now - date;
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMs / 3600000);
+  const diffDays = Math.floor(diffMs / 86400000);
+
+  if (diffMins < 1) return 'Just now';
+  if (diffMins < 60) return `${diffMins}m ago`;
+  if (diffHours < 24) return `${diffHours}h ago`;
+  if (diffDays < 7) return `${diffDays}d ago`;
+  return date.toLocaleDateString();
+}
+
+export default MarketplacePage;
