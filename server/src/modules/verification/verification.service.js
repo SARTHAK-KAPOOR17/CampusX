@@ -8,6 +8,8 @@ const { formatUserWithAvatar } = require('../../utils/userFormatter');
 const { USER_PUBLIC_SELECT } = require('../auth/auth.service');
 const { invalidateAuthUserCache } = require('../../middleware/auth');
 const cache = require('../../services/cache');
+const logger = require('../../utils/logger');
+const notifications = require('../notifications/notifications.service');
 
 const RESEND_COOLDOWN_MS = 60 * 1000;
 const MAX_REQUESTS_PER_HOUR = 5;
@@ -272,6 +274,10 @@ const confirmOtp = async ({ userId, otp }) => {
     invalidateAuthUserCache(userId),
     cache.bumpVersion('products:version'),
   ]);
+
+  await notifications
+    .triggerVerificationSuccess(userId)
+    .catch((err) => logger.warn({ err: err.message }, 'Verification notification failed'));
 
   return formatUserWithAvatar(updatedUser);
 };
