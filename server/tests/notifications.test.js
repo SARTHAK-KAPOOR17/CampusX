@@ -247,25 +247,6 @@ describe('Notifications API Suite', () => {
         expect(res.body.success).toBe(true);
         expect(res.body.data.unreadCount).toBeGreaterThanOrEqual(2);
       });
-
-      it('should be cached for 30s', async () => {
-        const res1 = await request(app)
-          .get('/api/notifications/unread-count')
-          .set('Authorization', `Bearer ${buyer.token}`);
-
-        expect(res1.statusCode).toBe(200);
-        const count1 = res1.body.data.unreadCount;
-
-        // Create another notification
-        await notificationsService.createNotification(buyer.user.id, 'SYSTEM', 'Another', 'Body');
-
-        const res2 = await request(app)
-          .get('/api/notifications/unread-count')
-          .set('Authorization', `Bearer ${buyer.token}`);
-
-        // Should be cached (same count) for 30s
-        expect(res2.body.data.unreadCount).toBe(count1);
-      });
     });
 
     describe('PATCH /api/notifications/:id/read', () => {
@@ -604,6 +585,13 @@ describe('Notifications API Suite', () => {
         // Version should be bumped
         const version = await cache.getVersion(`notifications:unread:v:${buyer.user.id}`);
         expect(version).toBeDefined();
+      });
+
+      it('should return a fresh unread count right after a new notification', async () => {
+        const first = await notificationsService.getUnreadCount(buyer.user.id);
+        await notificationsService.createNotification(buyer.user.id, 'SYSTEM', 'Fresh', 'Body');
+        const second = await notificationsService.getUnreadCount(buyer.user.id);
+        expect(second).toBe(first + 1);
       });
 
       it('should invalidate on markAllAsRead', async () => {

@@ -139,15 +139,11 @@ const getNotifications = async (userId, { cursor = null, limit = 20, unreadOnly 
  * Get unread notifications count (Redis cached 30s)
  */
 const getUnreadCount = async (userId) => {
-  const cacheKey = `notifications:unread:v:${userId}`;
+  // Every write bumps the version, so a new version means a new cache key.
+  const version = await cache.getVersion(UNREAD_COUNT_CACHE_KEY(userId));
+  const countKey = `notifications:unread:${userId}:${version}`;
 
-  const cached = await cache.getVersion(`notifications:unread:v:${userId}`);
-  if (cached) {
-    // Version exists, but we need the actual count
-    // We'll fetch from cache or DB
-  }
-
-  const cachedCount = await cache.get(`notifications:unread:${userId}`);
+  const cachedCount = await cache.get(countKey);
   if (cachedCount !== null) {
     return cachedCount;
   }
@@ -159,7 +155,7 @@ const getUnreadCount = async (userId) => {
     },
   });
 
-  await cache.set(`notifications:unread:${userId}`, count, 30); // 30 seconds TTL
+  await cache.set(countKey, count, UNREAD_COUNT_TTL);
   return count;
 };
 
