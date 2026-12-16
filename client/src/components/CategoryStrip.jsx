@@ -37,7 +37,6 @@ export const CategoryStrip = () => {
 
   // Hide category strip on auth pages and error/static pages if needed
   const isAuthPage = location.pathname === '/login' || location.pathname === '/signup';
-  if (isAuthPage) return null;
 
   const activeCategory = searchParams.get('category') || '';
 
@@ -55,6 +54,8 @@ export const CategoryStrip = () => {
       mounted = false;
     };
   }, []);
+
+  if (isAuthPage) return null; // after all hooks: hook order must not change between renders
 
   const handleSelect = (slug) => {
     if (activeCategory === slug) {
