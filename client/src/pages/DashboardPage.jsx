@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 import { useAuthStore, useWishlistStore, useNotificationStore } from '../store';
-import { authApi, productsApi, usersApi } from '../services/api';
+import { authApi, productsApi, usersApi, dashboardApi } from '../services/api';
 import { VerifiedBadge } from '../components/VerifiedBadge';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { Price, formatIndianPrice } from '../components/ui/Price';
@@ -73,40 +73,21 @@ export const DashboardPage = () => {
   // Fetch dashboard summary
   useEffect(() => {
     let active = true;
-    productsApi.list({ page: 1, limit: 1 })
+    dashboardApi.summary()
       .then((res) => {
         if (!active) return;
-        // We'll use a dedicated endpoint if available, otherwise compute from my listings
+        setSummary(res?.data || null); // apiClient already unwraps the envelope
       })
       .catch(() => {});
 
-    // Fetch user's listings for stats
+    // The Listings tab manages these rows locally
     productsApi.mine({})
       .then((res) => {
-        if (!active) return;
-        const products = res?.data?.products || [];
-        setMyListings(products);
-
-        // Compute summary from listings
-        const activeCount = products.filter(p => p.status === 'ACTIVE').length;
-        const soldCount = products.filter(p => p.status === 'SOLD').length;
-        const draftCount = products.filter(p => p.status === 'DRAFT').length;
-        const reservedCount = products.filter(p => p.status === 'RESERVED').length;
-        const totalViews = products.reduce((sum, p) => sum + (p.viewCount || 0), 0);
-
-        setSummary({
-          activeListings: activeCount,
-          soldListings: soldCount,
-          draftListings: draftCount,
-          reservedListings: reservedCount,
-          totalViews,
-          wishlistCount: wishlistItems.length,
-          unreadNotifications: unreadCount,
-        });
+        if (active) setMyListings(res?.data?.products || []);
       })
       .catch(() => {});
     return () => { active = false; };
-  }, [wishlistItems.length, unreadCount]);
+  }, []);
 
   // Compute profile completeness
   useEffect(() => {
@@ -335,7 +316,7 @@ export const DashboardPage = () => {
                       <Package className="w-3.5 h-3.5 text-blue-400" /> Active Listings
                     </span>
                     <div className="text-2xl font-bold text-white">
-                      <AnimatedCounter value={summary?.activeListings || 0} duration={600} />
+                      <AnimatedCounter value={summary?.listingsByStatus?.ACTIVE || 0} duration={600} />
                     </div>
                   </div>
 
@@ -344,7 +325,7 @@ export const DashboardPage = () => {
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Sold
                     </span>
                     <div className="text-2xl font-bold text-white">
-                      <AnimatedCounter value={summary?.soldListings || 0} duration={600} />
+                      <AnimatedCounter value={summary?.listingsByStatus?.SOLD || 0} duration={600} />
                     </div>
                   </div>
 

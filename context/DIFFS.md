@@ -15,6 +15,15 @@ Read this instead of `git log` or scanning files. Add one entry per merged PR (n
 
 ---
 
+### Day 10 — Wishlist + notifications backend (PR 2, 2026-12-16)
+- Server: modules `wishlist`, `notifications`, `dashboard`; notification triggers called from `products.service` (price drop, SOLD, moderator status), `jobs/expireListings` (reads ids before update), `verification.service` (`confirmOtp`), `auth.service` (signup + new Google user). Trigger errors are logged, never fail the write. Unread count cache key now includes the version.
+- Client: `wishlistStore` / `notificationStore` use `wishlistApi` / `notificationsApi`; `App.jsx` loads both on login, clears on logout, polls unread count; `WishlistPage` reads the store; Dashboard reads `/api/dashboard/summary`.
+- DB: `20261130070000_add_wishlist_notification_dashboard` (WishlistItem, Notification, NotificationType).
+- Tests: `wishlist.test.js` (13), `notifications.test.js` (26); `jest.setTimeout(30000)` in products/wishlist/notifications (bcrypt-12 setup exceeds 5 s).
+- Notes: status route is `POST /api/products/:id/status` (docs said PATCH).
+
+---
+
 ### Fix — Auth security (PR #71, 2026-12-16)
 - Server: `config/index.js` throws in production without `JWT_ACCESS_SECRET`; `auth.service.js` `setPassword` needs `currentPassword` when a password exists and revokes other sessions; `refresh` has a 10 s grace window for just-rotated tokens; removed global `xssProtectionMiddleware` from `middleware/security.js`; `utils/sanitize.js` regex now `\bon\w+=`; signup/Google names sanitized.
 - Env: `docker-compose.yml` no longer defaults `JWT_ACCESS_SECRET`.

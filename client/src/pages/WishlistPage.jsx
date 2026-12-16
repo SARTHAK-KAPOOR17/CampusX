@@ -1,5 +1,5 @@
 // client/src/pages/WishlistPage.jsx
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Heart,
@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 import { useWishlistStore } from '../store';
-import { productsApi } from '../services/api';
 import { ConditionBadge, ListingStatusBadge } from '../components/ListingBadges';
 import { VerifiedBadge } from '../components/VerifiedBadge';
 import { SmartImage } from '../components/SmartImage';
@@ -24,50 +23,27 @@ import { staggerContainer, staggerItem, tapFeedback } from '../lib/motion';
 
 export const WishlistPage = () => {
   const navigate = useNavigate();
-  const { items: wishlistItems, toggle: toggleWishlist, remove: removeFromWishlist } = useWishlistStore();
-  const [enrichedItems, setEnrichedItems] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { items: enrichedItems, loading, load, toggle: toggleWishlist, remove: removeFromWishlist } = useWishlistStore();
   const isFirstLoad = useRef(true);
 
-  // Enrich wishlist items with fresh data from API
+  // Refresh on visit so status changes (SOLD, EXPIRED) show up
   useEffect(() => {
-    let active = true;
-    const enrichItems = async () => {
-      setLoading(true);
-      try {
-        // Fetch fresh data for each wishlist item
-        const enriched = await Promise.all(
-          wishlistItems.map(async (item) => {
-            try {
-              const res = await productsApi.getById(item.id);
-              return res?.data?.product || item;
-            } catch {
-              return item; // Return cached item if fetch fails
-            }
-          })
-        );
-        if (active) setEnrichedItems(enriched);
-      } catch {
-        if (active) setEnrichedItems(wishlistItems);
-      } finally {
-        if (active) setLoading(false);
-      }
-    };
-    enrichItems();
-    return () => { active = false; };
-  }, [wishlistItems.length]);
+    load();
+  }, [load]);
 
-  const handleToggleWishlist = (item) => {
-    const wasRemoved = toggleWishlist(item);
-    toast(wasRemoved ? 'Removed from wishlist' : 'Added to wishlist', {
-      icon: wasRemoved ? '💔' : '❤️',
+  const handleToggleWishlist = async (item, e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const nowSaved = await toggleWishlist(item);
+    toast(nowSaved ? 'Added to wishlist' : 'Removed from wishlist', {
+      icon: nowSaved ? '❤️' : '💔',
     });
   };
 
-  const handleRemove = (itemId, e) => {
+  const handleRemove = async (itemId, e) => {
     e.preventDefault();
     e.stopPropagation();
-    removeFromWishlist(itemId);
+    await removeFromWishlist(itemId);
     toast('Removed from wishlist', { icon: '🗑️' });
   };
 

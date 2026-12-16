@@ -42,8 +42,11 @@ Rule: routes → controller → service → Prisma. Business logic lives in the 
 | `/api/verification` | verification | POST `/request` · POST `/confirm` · GET `/status` |
 | `/api/users` | users | GET+PATCH `/me/profile` · POST `/me/avatar` · GET `/:id` |
 | `/api/categories` | categories | GET `/` |
-| `/api/products` | products + product-images | GET `/` `/mine` `/:id` · POST `/` · PATCH `/:id` · POST `/:id/publish` · PATCH `/:id/status` · POST `/:id/images` · PATCH `/:id/images/order` · DELETE `/:id/images/:imageId` · DELETE `/:id` |
+| `/api/products` | products + product-images | GET `/` `/mine` `/:id` · POST `/` · PATCH `/:id` · POST `/:id/publish` · POST `/:id/status` · POST `/:id/images` · PATCH `/:id/images/order` · DELETE `/:id/images/:imageId` · DELETE `/:id` |
 | `/api/search` | search | GET `/suggest` `/popular` |
+| `/api/wishlist` | wishlist | GET `/` `/ids` · POST `/:productId` · DELETE `/:productId` |
+| `/api/notifications` | notifications | GET `/` `/unread-count` · PATCH `/:id/read` · POST `/read-all` · DELETE `/:id` |
+| `/api/dashboard` | dashboard | GET `/summary` |
 | `/api/admin` | admin | GET `/users` · PATCH `/users/:id/role` `/users/:id/status` `/products/:id/status` |
 
 ## Client layout (`client/src`)
@@ -54,14 +57,14 @@ pages/        Landing, Login, Signup, Verification, Dashboard, Profile, PublicPr
               Wishlist, Notifications, About, Privacy, Safety, Terms
 components/   Header, Navbar, Footer, MobileBottomNav, NotificationBell, ThemeToggle,
               SearchBarAutocomplete, ProductImageUploader, SmartImage, badges, ui/*
-store/        authStore (in-memory token) · wishlistStore (localStorage!) · notificationStore (client only)
+store/        authStore (in-memory token) · wishlistStore (API, loaded on login) · notificationStore (API, polls unread count every 30 s)
 services/api.js  axios instance + refresh interceptor + API wrappers
 context/ThemeContext.jsx  light / dark / system
 lib/motion.js  Framer Motion variants · styles/tokens.css  theme tokens
 ```
 
 ## Planned additions (see Roadmap.md)
-- `modules/wishlist`, `modules/notifications`, `modules/chat` (Socket.IO), `modules/offers`, `modules/reviews`, `modules/reports`, `modules/payments` (+ invoice PDF)
+- `modules/chat` (Socket.IO), `modules/offers`, `modules/reviews`, `modules/reports`, `modules/payments` (+ invoice PDF)
 - `services/events` (Kafka producer/consumer), `services/ai` (HTTP client to ai-service)
 - `ai-service/app/routers/` for categorize, price and moderation
 - `/metrics` (prom-client) + Prometheus + Grafana in docker-compose

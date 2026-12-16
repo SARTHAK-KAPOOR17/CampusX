@@ -11,6 +11,10 @@ const logger = require('../../utils/logger');
 const AppError = require('../../utils/AppError');
 const { formatUserWithAvatar } = require('../../utils/userFormatter');
 const { sanitizePlainText } = require('../../utils/sanitize');
+const notifications = require('../notifications/notifications.service');
+
+const sendWelcome = (userId) =>
+  notifications.triggerWelcome(userId).catch((err) => logger.warn({ err: err.message }, 'Welcome notification failed'));
 
 const USER_PUBLIC_SELECT = {
   id: true,
@@ -95,6 +99,8 @@ const signup = async ({ name, email, password, userAgent = null, ip = null }) =>
     },
     select: USER_PUBLIC_SELECT,
   });
+
+  await sendWelcome(user.id);
 
   const accessToken = generateAccessToken(user);
   const rawRefreshToken = generateRefreshToken();
@@ -409,6 +415,7 @@ const googleAuth = async ({ credential, userAgent = null, ip = null }) => {
           role: 'STUDENT',
         },
       });
+      await sendWelcome(user.id);
     }
   }
 

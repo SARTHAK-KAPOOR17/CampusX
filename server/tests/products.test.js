@@ -17,6 +17,8 @@ jest.mock('../src/services/storage', () => ({
   ensureStorageReady: jest.fn(async () => true),
 }));
 
+jest.setTimeout(30000);
+
 const app = require('../src/app');
 const { prisma } = require('../src/config/db');
 const { seedCategories, DEFAULT_CATEGORIES } = require('../prisma/seed');

@@ -4,24 +4,36 @@ const config = require('../config');
 const { prisma } = require('../config/db');
 const cache = require('../services/cache');
 const logger = require('../utils/logger');
+const notifications = require('../modules/notifications/notifications.service');
 
 /**
  * Marks ACTIVE non-deleted listings whose expiresAt has passed as EXPIRED.
  * Standalone exported function for direct unit testing.
  */
 const expireOverdueListings = async (now = new Date()) => {
-  const result = await prisma.product.updateMany({
-    where: {
-      status: 'ACTIVE',
-      deletedAt: null,
-      expiresAt: {
-        lte: now,
-      },
+  const where = {
+    status: 'ACTIVE',
+    deletedAt: null,
+    expiresAt: {
+      lte: now,
     },
+  };
+  // Read ids first so each seller can be told which listing expired.
+  const overdue = await prisma.product.findMany({ where, select: { id: true } });
+  const ids = overdue.map((p) => p.id);
+
+  const result = await prisma.product.updateMany({
+    where: { ...where, id: { in: ids } },
     data: {
       status: 'EXPIRED',
     },
   });
+
+  for (const id of ids) {
+    await notifications
+      .triggerListingExpired(id)
+      .catch((err) => logger.warn({ err: err.message, productId: id }, 'Expiry notification failed'));
+  }
 
   if (result.count > 0) {
     await Promise.all([

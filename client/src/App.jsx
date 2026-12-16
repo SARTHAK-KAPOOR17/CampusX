@@ -1,6 +1,6 @@
 // client/src/App.jsx
 import React, { useEffect, Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { LazyMotion, domAnimation, MotionConfig, AnimatePresence, m } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
@@ -27,14 +27,19 @@ const NotificationsPageLazy = lazy(() => import('./pages/NotificationsPage'));
 
 function AnimatedAppContent() {
   const location = useLocation();
-  const navigate = useNavigate();
+  const userId = useAuthStore((state) => state.user?.id);
 
+  // Load account data on login, wipe it on logout.
   useEffect(() => {
-    window.__authStore = useAuthStore;
-    window.__wishlistStore = useWishlistStore;
-    window.__notificationStore = useNotificationStore;
-    window.__navigate = navigate;
-  }, [navigate]);
+    if (!userId) {
+      useWishlistStore.getState().clear();
+      useNotificationStore.getState().clear();
+      return undefined;
+    }
+    useWishlistStore.getState().load();
+    useNotificationStore.getState().load();
+    return useNotificationStore.getState().startPolling();
+  }, [userId]);
 
   return (
     <ToastProvider>
