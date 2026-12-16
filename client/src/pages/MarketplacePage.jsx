@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 import { categoriesApi, productsApi } from '../services/api';
-import { useWishlistStore } from '../store';
+import { useAuthStore, useWishlistStore } from '../store';
 import { ConditionBadge, ListingStatusBadge } from '../components/ListingBadges';
 import { VerifiedBadge } from '../components/VerifiedBadge';
 import { SmartImage } from '../components/SmartImage';
@@ -79,11 +79,10 @@ export const MarketplacePage = () => {
   const [stats, setStats] = useState({ totalListings: 0, totalUsers: 0, totalViews: 0 });
   const [statsLoaded, setStatsLoaded] = useState(false);
 
-  const handleToggleWishlist = (product, e) => {
+  const handleToggleWishlist = async (product, e) => {
     e.preventDefault();
     e.stopPropagation();
-    const authStore = window.__authStore?.getState?.();
-    if (!authStore?.user) {
+    if (!useAuthStore.getState().user) {
       toast({
         title: 'Log in to save items',
         description: 'Create an account or sign in to add items to your wishlist.',
@@ -92,7 +91,7 @@ export const MarketplacePage = () => {
       });
       return;
     }
-    const wasAdded = toggleWishlistInStore(product);
+    const wasAdded = await toggleWishlistInStore(product);
     toast({
       title: wasAdded ? 'Saved to wishlist' : 'Removed from wishlist',
       variant: wasAdded ? 'success' : 'info',
@@ -867,8 +866,7 @@ export const MarketplacePage = () => {
 
 // Marketplace Card Component
 const MarketplaceCard = ({ product, index, isInWishlist, onToggleWishlist }) => {
-  const authStore = window.__authStore?.getState?.();
-  const isLoggedIn = !!authStore?.user;
+  const isLoggedIn = useAuthStore((state) => !!state.user);
   const saved = isInWishlist;
 
   return (

@@ -178,3 +178,22 @@ export const searchApi = {
   suggest: (q) => apiClient.get('/api/search/suggest', { params: { q } }),
   popular: () => apiClient.get('/api/search/popular'),
 };
+
+export const wishlistApi = {
+  add: (productId) => apiClient.post(`/api/wishlist/${productId}`),
+  remove: (productId) => apiClient.delete(`/api/wishlist/${productId}`),
+  list: (params = {}) => apiClient.get('/api/wishlist', { params }),
+  getIds: () => apiClient.get('/api/wishlist/ids'),
+};
+
+export const notificationsApi = {
+  list: (params = {}) => apiClient.get('/api/notifications', { params }),
+  unreadCount: () => apiClient.get('/api/notifications/unread-count'),
+  markRead: (id) => apiClient.patch(`/api/notifications/${id}/read`),
+  markAllRead: () => apiClient.post('/api/notifications/read-all'),
+  delete: (id) => apiClient.delete(`/api/notifications/${id}`),
+};
+
+export const dashboardApi = {
+  summary: () => apiClient.get('/api/dashboard/summary'),
+};

@@ -1,59 +1,51 @@
 // client/src/store/wishlistStore.js
 import { create } from 'zustand';
+import { wishlistApi } from '../services/api';
+import { useAuthStore } from './authStore';
 
-const STORAGE_KEY = 'campusx_wishlist_items';
-
-const getInitialWishlist = () => {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-};
-
-const persistWishlist = (items) => {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  } catch {
-    // ignore storage quota errors
-  }
-};
-
+// shortcut: loads the newest 50 saved items (API page cap); add paging if users save more.
 export const useWishlistStore = create((set, get) => ({
-  items: getInitialWishlist(),
+  items: [], // products in marketplace card shape, from GET /api/wishlist
+  loading: false,
 
-  has: (productId) => {
-    return get().items.some((item) => item.id === productId);
-  },
-
-  toggle: (product) => {
-    if (!product || !product.id) return false;
-    const currentItems = get().items;
-    const exists = currentItems.some((item) => item.id === product.id);
-
-    let nextItems;
-    if (exists) {
-      nextItems = currentItems.filter((item) => item.id !== product.id);
-    } else {
-      nextItems = [product, ...currentItems];
+  load: async () => {
+    if (!useAuthStore.getState().user) {
+      set({ items: [], loading: false });
+      return;
     }
-
-    persistWishlist(nextItems);
-    set({ items: nextItems });
-    return !exists;
+    set({ loading: true });
+    try {
+      const res = await wishlistApi.list({ limit: 50 });
+      set({ items: res?.data?.products || [], loading: false });
+    } catch {
+      set({ loading: false });
+    }
   },
 
-  remove: (productId) => {
-    const nextItems = get().items.filter((item) => item.id !== productId);
-    persistWishlist(nextItems);
-    set({ items: nextItems });
+  has: (productId) => get().items.some((p) => p.id === productId),
+
+  // Resolves to true when the product is saved afterwards.
+  toggle: async (product) => {
+    if (!product?.id || !useAuthStore.getState().user) return false;
+    const previous = get().items;
+    const exists = previous.some((p) => p.id === product.id);
+    set({ items: exists ? previous.filter((p) => p.id !== product.id) : [product, ...previous] });
+    try {
+      if (exists) {
+        await wishlistApi.remove(product.id);
+      } else {
+        await wishlistApi.add(product.id);
+      }
+      return !exists;
+    } catch {
+      set({ items: previous });
+      return exists;
+    }
   },
 
-  clear: () => {
-    persistWishlist([]);
-    set({ items: [] });
+  remove: async (productId) => {
+    if (get().has(productId)) await get().toggle({ id: productId });
   },
+
+  clear: () => set({ items: [], loading: false }),
 }));

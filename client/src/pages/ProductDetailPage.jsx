@@ -127,7 +127,7 @@ export const ProductDetailPage = () => {
     touchStartRef.current = null;
   };
 
-  const handleToggleWishlist = () => {
+  const handleToggleWishlist = async () => {
     if (!product) return;
     if (!user) {
       toast('Log in to save items', {
@@ -140,7 +140,7 @@ export const ProductDetailPage = () => {
       });
       return;
     }
-    const wasAdded = toggleWishlistInStore(product);
+    const wasAdded = await toggleWishlistInStore(product);
     toast(wasAdded ? 'Saved to wishlist' : 'Removed from wishlist', {
       icon: wasAdded ? '❤️' : '💔',
     });
@@ -766,8 +766,7 @@ export const ProductDetailPage = () => {
 
 // Marketplace Card Component (reused from MarketplacePage)
 const MarketplaceCard = ({ product, index, isInWishlist, onToggleWishlist }) => {
-  const authStore = window.__authStore?.getState?.();
-  const isLoggedIn = !!authStore?.user;
+  const isLoggedIn = useAuthStore((state) => !!state.user);
   const saved = isInWishlist;
 
   return (
