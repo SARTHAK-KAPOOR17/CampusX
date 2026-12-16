@@ -20,19 +20,12 @@ Indexes: sellerId, categoryId, status, price, createdAt, (status, categoryId, pr
 
 **ProductImage** (`product_images`): id, productId → Product (cascade), storageKey, position, isPrimary, width, height, sizeBytes, blurDataUrl, createdAt · idx productId
 
+**WishlistItem** (`wishlist_items`, migration `20261130070000_add_wishlist_notification_dashboard`): id, userId → User (cascade), productId → Product (cascade), createdAt · unique (userId, productId) · idx (userId, createdAt), productId
+
+**Notification** (`notifications`, same migration): id, userId → User (cascade), type `NotificationType` (MESSAGE | OFFER | SALE | LISTING | TRANSACTION | ALERT | SYSTEM), title (120), body (300), data Json? (e.g. `{ productId, status }`), readAt?, createdAt · idx (userId, readAt, createdAt)
+
 ## Planned models (draft — confirm before migrating)
 ```prisma
-model WishlistItem {            // Day 10
-  userId String; productId String; createdAt DateTime @default(now())
-  @@id([userId, productId])
-}
-model Notification {            // Day 10
-  id String @id @default(uuid()); userId String
-  type String                   // MESSAGE | OFFER | PRICE_DROP | REVIEW | SYSTEM
-  title String; body String?; link String?
-  readAt DateTime?; createdAt DateTime @default(now())
-  @@index([userId, readAt])
-}
 model Conversation {            // Day 11 — one per (product, buyer)
   id String @id @default(uuid()); productId String; buyerId String; sellerId String
   lastMessageAt DateTime?; createdAt DateTime @default(now())

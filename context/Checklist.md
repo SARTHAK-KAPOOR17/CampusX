@@ -24,10 +24,11 @@
 - [ ] Bundle: code-split routes with `React.lazy` (build warns about chunks > 500 kB)
 
 ## Day 10 — Wishlist + Notifications backend
-- [ ] `WishlistItem` model + `/api/wishlist` (GET, POST `/:productId`, DELETE `/:productId`)
-- [ ] `wishlistStore` syncs with the server; migrate localStorage items once on login
-- [ ] `Notification` model + `/api/notifications` (GET, PATCH `/:id/read`, PATCH `/read-all`, DELETE `/:id`)
-- [ ] `notificationStore` loads from the API; NotificationBell polls (sockets come in Day 11)
+- [x] `WishlistItem` model + `/api/wishlist` (GET, POST `/:productId`, DELETE `/:productId`)
+- [x] `wishlistStore` syncs with the server (localStorage migration skipped: the old store never reached users' servers, nothing to migrate)
+- [x] `Notification` model + `/api/notifications` (GET, PATCH `/:id/read`, POST `/read-all`, DELETE `/:id`)
+- [x] `notificationStore` loads from the API; unread count polls every 30 s (sockets come in Day 11)
+- [x] Triggers: price drop (deduped 6 h), SOLD, moderator status, expiry, verification, welcome
 
 ## Pre-deploy
 - [ ] All env vars set; secrets are not the example values
