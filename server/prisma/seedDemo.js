@@ -10,6 +10,10 @@ const sharp = require('sharp');
 
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
+// Required after dotenv so storage config sees the env.
+const storage = require('../src/services/storage');
+const { processImageVariants, uploadVariants } = require('../src/services/images');
+
 const prisma = new PrismaClient();
 
 const DEMO_SELLERS = [
@@ -324,10 +328,10 @@ function getRandomColor() {
 
 function escapeXml(text) {
   return text
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
 }
 
@@ -373,11 +377,14 @@ async function main() {
   console.log(`   Clean mode: ${isClean}`);
 
   try {
+    await storage.ensureStorageReady();
+
     // Clean up existing demo data if --clean flag
     if (isClean) {
       console.log('🧹 Cleaning up existing demo data...');
       const demoUsers = await prisma.user.findMany({
-        where: { email: { endsWith: '@chitkara.edu.in' } },
+        // Only the demo sellers: real students share the @chitkara.edu.in domain.
+        where: { email: { in: DEMO_SELLERS.map((s) => s.email) } },
         select: { id: true },
       });
       const demoUserIds = demoUsers.map(u => u.id);
@@ -463,7 +470,7 @@ async function main() {
       // Check if listing already exists (idempotent)
       const existing = await prisma.product.findFirst({
         where: {
-          title: listing.title,
+          title: `[DEMO] ${listing.title}`, // saved with this prefix below
           sellerId,
         },
       });
@@ -492,18 +499,21 @@ async function main() {
       for (let i = 0; i < listing.images.length; i++) {
         const imageText = listing.images[i];
         const imageBuffer = await generateGradientImage(imageText);
-        const filename = `demo-${product.id}-${i}`;
+        // Same pipeline as real uploads, so the thumb/medium variants and blur placeholder exist.
+        const processed = await processImageVariants(imageBuffer);
+        const storageKey = `products/${product.id}/demo-${i}`;
+        await uploadVariants(storageKey, processed.variants);
 
         await prisma.productImage.create({
           data: {
             productId: product.id,
-            storageKey: `demo/${filename}.png`,
+            storageKey,
             position: i,
             isPrimary: i === 0,
-            width: 800,
-            height: 600,
-            sizeBytes: imageBuffer.length,
-            blurDataUrl: `data:image/png;base64,${imageBuffer.toString('base64').substring(0, 100)}...`,
+            width: processed.width,
+            height: processed.height,
+            sizeBytes: processed.sizeBytes,
+            blurDataUrl: processed.blurDataUrl,
           },
         });
       }
