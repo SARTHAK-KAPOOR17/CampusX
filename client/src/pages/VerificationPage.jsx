@@ -174,11 +174,11 @@ export const VerificationPage = () => {
 
   return (
     <div className="max-w-lg mx-auto px-4 py-12">
-      <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-6 sm:p-8 shadow-xl space-y-6">
+      <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-6 sm:p-8 shadow-xl space-y-6">
         <div className="flex items-center justify-between">
           <Link
             to="/dashboard"
-            className="text-xs text-slate-400 hover:text-slate-200 flex items-center gap-1 transition"
+            className="text-xs text-cx-text-muted hover:text-cx-text flex items-center gap-1 transition"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Dashboard
@@ -194,8 +194,8 @@ export const VerificationPage = () => {
               <MailCheck className="w-6 h-6" />
             )}
           </div>
-          <h1 className="text-2xl font-bold text-white">Student Email Verification</h1>
-          <p className="text-sm text-slate-400">
+          <h1 className="text-2xl font-bold text-cx-text">Student Email Verification</h1>
+          <p className="text-sm text-cx-text-muted">
             Verify your university email to unlock trusted student status on CampusX.
           </p>
         </div>
@@ -226,8 +226,8 @@ export const VerificationPage = () => {
             >
               <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto" />
             </m.div>
-            <h2 className="text-lg font-bold text-white">You&apos;re a Verified Student!</h2>
-            <p className="text-sm text-slate-300">
+            <h2 className="text-lg font-bold text-cx-text">You&apos;re a Verified Student!</h2>
+            <p className="text-sm text-cx-text-muted">
               Verified college email:{' '}
               <span className="font-mono text-emerald-300">
                 {user?.collegeEmail || collegeEmail}
@@ -242,7 +242,7 @@ export const VerificationPage = () => {
               </Link>
               <Link
                 to="/dashboard"
-                className="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-medium transition"
+                className="px-4 py-2 rounded-xl bg-cx-border hover:bg-cx-border text-cx-text text-sm font-medium transition"
               >
                 Go to Dashboard
               </Link>
@@ -255,7 +255,7 @@ export const VerificationPage = () => {
             <div>
               <label
                 htmlFor="college-email"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
               >
                 College Email Address
               </label>
@@ -265,9 +265,9 @@ export const VerificationPage = () => {
                 value={collegeEmail}
                 onChange={(e) => setCollegeEmail(e.target.value)}
                 placeholder="rollno@chitkara.edu.in"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-2.5 rounded-xl bg-cx-surface/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
-              <p className="mt-1.5 text-xs text-slate-400">
+              <p className="mt-1.5 text-xs text-cx-text-muted">
                 Use your official <code>@chitkara.edu.in</code> college email address to verify your student account.
               </p>
             </div>
@@ -285,7 +285,7 @@ export const VerificationPage = () => {
         {step === 'otp' && (
           <form onSubmit={handleConfirmOtp} className="space-y-5" noValidate>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3 text-center">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-3 text-center">
                 Enter 6-Digit Verification Code
               </label>
               <div className="flex justify-center gap-2 sm:gap-3" onPaste={handleOtpPaste}>
@@ -302,7 +302,7 @@ export const VerificationPage = () => {
                     value={digit}
                     onChange={(e) => handleOtpChange(idx, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                    className="w-11 h-12 sm:w-12 sm:h-14 text-center text-xl font-bold font-mono rounded-xl bg-slate-900/80 border border-slate-600 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+                    className="w-11 h-12 sm:w-12 sm:h-14 text-center text-xl font-bold font-mono rounded-xl bg-cx-surface/80 border border-cx-border text-cx-text focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
                   />
                 ))}
               </div>
@@ -316,7 +316,7 @@ export const VerificationPage = () => {
               {loading ? 'Verifying...' : 'Confirm & Verify'}
             </button>
 
-            <div className="flex items-center justify-between text-xs text-slate-400 pt-1">
+            <div className="flex items-center justify-between text-xs text-cx-text-muted pt-1">
               <button
                 type="button"
                 onClick={() => {
@@ -324,13 +324,13 @@ export const VerificationPage = () => {
                   setError('');
                   setInfoMessage('');
                 }}
-                className="text-slate-300 hover:text-white underline"
+                className="text-cx-text-muted hover:text-cx-text underline"
               >
                 Change email
               </button>
 
               {cooldown > 0 ? (
-                <span className="flex items-center gap-1 text-slate-400">
+                <span className="flex items-center gap-1 text-cx-text-muted">
                   <Clock className="w-3.5 h-3.5" />
                   Resend in {cooldown}s
                 </span>

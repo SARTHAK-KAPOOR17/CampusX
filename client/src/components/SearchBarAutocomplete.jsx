@@ -169,7 +169,7 @@ export const SearchBarAutocomplete = ({
     <div ref={containerRef} className="relative w-full">
       <form onSubmit={handleSubmit} role="search" className="relative flex items-center">
         <Search
-          className={`absolute left-3 text-slate-400 pointer-events-none ${
+          className={`absolute left-3 text-cx-text-muted pointer-events-none ${
             compact ? 'w-4 h-4' : 'w-4 h-4 sm:w-5 sm:h-5 left-3.5'
           }`}
         />
@@ -187,7 +187,7 @@ export const SearchBarAutocomplete = ({
           aria-label="Search marketplace"
           aria-expanded={isOpen}
           aria-autocomplete="list"
-          className={`w-full bg-slate-900/80 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition ${
+          className={`w-full bg-cx-surface/80 border border-cx-border text-cx-text placeholder-cx-text-subtle focus:outline-none focus:ring-2 focus:ring-blue-500 transition ${
             compact
               ? 'pl-9 pr-16 py-1.5 rounded-xl text-xs sm:text-sm'
               : 'pl-10 pr-24 py-2.5 sm:py-3 rounded-xl text-sm'
@@ -204,7 +204,7 @@ export const SearchBarAutocomplete = ({
               onSubmitSearch?.('');
               inputRef.current?.focus();
             }}
-            className={`absolute text-slate-400 hover:text-white p-1 transition ${
+            className={`absolute text-cx-text-muted hover:text-cx-text p-1 transition ${
               compact ? 'right-12' : 'right-20'
             }`}
           >
@@ -231,10 +231,10 @@ export const SearchBarAutocomplete = ({
             animate="animate"
             exit="exit"
             role="listbox"
-            className="absolute left-0 right-0 mt-1.5 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden z-50"
+            className="absolute left-0 right-0 mt-1.5 rounded-xl bg-cx-surface border border-cx-border shadow-2xl overflow-hidden z-50"
           >
-            <div className="px-3 py-1.5 bg-slate-800/80 border-b border-slate-700/80 flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div className="px-3 py-1.5 bg-cx-surface-raised/80 border-b border-cx-border/80 flex items-center justify-between">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-cx-text-muted">
                 {showingPopular ? 'Popular searches' : 'Suggestions'}
               </span>
               {loadingSuggest && (
@@ -242,7 +242,7 @@ export const SearchBarAutocomplete = ({
               )}
             </div>
 
-            <ul className="max-h-72 overflow-y-auto divide-y divide-slate-800/70">
+            <ul className="max-h-72 overflow-y-auto divide-y divide-cx-border/70">
               {displayItems.map((item, idx) => (
                 <li key={`${item.type}-${item.text}-${idx}`}>
                   <button
@@ -257,7 +257,7 @@ export const SearchBarAutocomplete = ({
                     className={`w-full px-3.5 py-2.5 text-left text-sm flex items-center justify-between gap-2 transition ${
                       idx === activeIndex
                         ? 'bg-blue-600/20 text-white'
-                        : 'text-slate-200 hover:bg-slate-800'
+                        : 'text-cx-text hover:bg-cx-surface-raised'
                     }`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0 truncate">
@@ -266,7 +266,7 @@ export const SearchBarAutocomplete = ({
                         <HighlightMatch text={item.text} query={trimmedQuery} />
                       </span>
                     </span>
-                    <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 shrink-0">
+                    <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-cx-surface-raised text-cx-text-muted border border-cx-border shrink-0">
                       {item.type}
                     </span>
                   </button>

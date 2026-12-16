@@ -184,22 +184,22 @@ export const ProductDetailPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center text-slate-300 gap-3">
+      <div className="min-h-[60vh] flex flex-col items-center justify-center text-cx-text-muted gap-3">
         <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm text-slate-400">Loading listing details...</p>
+        <p className="text-sm text-cx-text-muted">Loading listing details...</p>
       </div>
     );
   }
 
   if (error || !product) {
     return (
-      <div className="max-w-lg mx-auto my-16 p-8 rounded-2xl bg-slate-800/80 border border-rose-500/30 text-center space-y-4">
+      <div className="max-w-lg mx-auto my-16 p-8 rounded-2xl bg-cx-surface-raised/80 border border-rose-500/30 text-center space-y-4">
         <AlertCircle className="w-10 h-10 text-rose-400 mx-auto" />
-        <h2 className="text-xl font-bold text-white">Listing Unavailable</h2>
-        <p className="text-sm text-slate-400">{error || 'Listing not found.'}</p>
+        <h2 className="text-xl font-bold text-cx-text">Listing Unavailable</h2>
+        <p className="text-sm text-cx-text-muted">{error || 'Listing not found.'}</p>
         <Link
           to="/marketplace"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm text-white transition"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cx-border hover:bg-cx-border text-sm text-cx-text transition"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Marketplace
@@ -226,16 +226,16 @@ export const ProductDetailPage = () => {
         <ol className="flex items-center gap-1.5 flex-wrap">
           {breadcrumbs.map((crumb, idx) => (
             <li key={crumb.label} className="flex items-center gap-1.5">
-              {idx > 0 && <ChevronRight className="w-4 h-4 text-slate-500 flex-shrink-0" />}
+              {idx > 0 && <ChevronRight className="w-4 h-4 text-cx-text-subtle flex-shrink-0" />}
               {crumb.href ? (
                 <Link
                   to={crumb.href}
-                  className="text-slate-400 hover:text-white transition font-medium truncate max-w-[150px]"
+                  className="text-cx-text-muted hover:text-cx-text transition font-medium truncate max-w-[150px]"
                 >
                   {crumb.label}
                 </Link>
               ) : (
-                <span className="text-white font-medium truncate max-w-[200px]" aria-current="page">
+                <span className="text-cx-text font-medium truncate max-w-[200px]" aria-current="page">
                   {crumb.label}
                 </span>
               )}
@@ -248,10 +248,10 @@ export const ProductDetailPage = () => {
         {/* Left: Product Gallery */}
         <div className="lg:col-span-2 space-y-4">
           {/* Main Image Gallery */}
-          <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 overflow-hidden shadow-xl">
-            <div className="bg-slate-900/80 border-b border-slate-700/60">
+          <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 overflow-hidden shadow-xl">
+            <div className="bg-cx-surface/80 border-b border-cx-border/60">
               <div
-                className="relative aspect-[4/3] w-full bg-gradient-to-br from-slate-700/40 via-slate-800 to-slate-900 overflow-hidden"
+                className="relative aspect-[4/3] w-full bg-gradient-to-br from-cx-surface-raised/40 via-cx-surface-raised to-cx-surface overflow-hidden"
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
               >
@@ -274,10 +274,10 @@ export const ProductDetailPage = () => {
                         blurDataUrl={activeImage.blurDataUrl}
                         alt={`${product.title} photo ${safeIndex + 1}`}
                         loading="eager"
-                        className="w-full h-full object-contain bg-slate-950"
+                        className="w-full h-full object-contain bg-cx-bg"
                         onUrlExpired={() => loadProduct(false)}
                       />
-                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/80 text-xs text-slate-200 border border-slate-700 opacity-85 group-hover:opacity-100 transition">
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cx-bg/80 text-xs text-cx-text border border-cx-border opacity-85 group-hover:opacity-100 transition">
                         <Maximize2 className="w-3.5 h-3.5" />
                         Zoom
                       </span>
@@ -289,7 +289,7 @@ export const ProductDetailPage = () => {
                           type="button"
                           aria-label="Previous photo"
                           onClick={() => setActiveIndex((prev) => (prev - 1 + images.length) % images.length)}
-                          className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-950/80 hover:bg-slate-900 text-white border border-slate-700 flex items-center justify-center transition lg:opacity-0 lg:group-hover:opacity-100"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-cx-bg/80 hover:bg-cx-surface text-cx-text border border-cx-border flex items-center justify-center transition lg:opacity-0 lg:group-hover:opacity-100"
                         >
                           <ChevronLeft className="w-5 h-5" />
                         </button>
@@ -297,7 +297,7 @@ export const ProductDetailPage = () => {
                           type="button"
                           aria-label="Next photo"
                           onClick={() => setActiveIndex((prev) => (prev + 1) % images.length)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-950/80 hover:bg-slate-900 text-white border border-slate-700 flex items-center justify-center transition lg:opacity-0 lg:group-hover:opacity-100"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-cx-bg/80 hover:bg-cx-surface text-cx-text border border-cx-border flex items-center justify-center transition lg:opacity-0 lg:group-hover:opacity-100"
                         >
                           <ChevronRight className="w-5 h-5" />
                         </button>
@@ -305,7 +305,7 @@ export const ProductDetailPage = () => {
                     )}
                   </m.div>
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center text-slate-500">
+                  <div className="w-full h-full flex flex-col items-center justify-center text-cx-text-subtle">
                     <ShoppingBag className="w-16 h-16" />
                     <span className="text-sm mt-3">No photos available</span>
                   </div>
@@ -314,7 +314,7 @@ export const ProductDetailPage = () => {
 
               {/* Thumbnail Strip */}
               {images.length > 1 && (
-                <div className="flex items-center gap-2 p-3 overflow-x-auto bg-slate-900/90 border-t border-slate-800 -ml-3 -mr-3 px-3">
+                <div className="flex items-center gap-2 p-3 overflow-x-auto bg-cx-surface/90 border-t border-cx-border -ml-3 -mr-3 px-3">
                   {images.map((img, idx) => (
                     <button
                       key={img.id}
@@ -325,7 +325,7 @@ export const ProductDetailPage = () => {
                       className={`w-16 h-16 shrink-0 rounded-lg overflow-hidden border-2 transition ${
                         idx === safeIndex
                           ? 'border-blue-500 ring-2 ring-blue-500/30'
-                          : 'border-slate-700 opacity-70 hover:opacity-100'
+                          : 'border-cx-border opacity-70 hover:opacity-100'
                       }`}
                     >
                       <SmartImage
@@ -365,11 +365,11 @@ export const ProductDetailPage = () => {
 
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1 min-w-0">
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-white">{product.title}</h1>
+                  <h1 className="text-2xl sm:text-3xl font-extrabold text-cx-text">{product.title}</h1>
                   <div className="mt-3 flex items-baseline gap-3 flex-wrap">
                     <Price amount={product.price} className="text-3xl font-black" />
                     {product.isNegotiable && (
-                      <span className="text-xs font-medium text-slate-400 bg-slate-900/70 px-2.5 py-1 rounded-lg border border-slate-700">
+                      <span className="text-xs font-medium text-cx-text-muted bg-cx-surface/70 px-2.5 py-1 rounded-lg border border-cx-border">
                         Price Negotiable
                       </span>
                     )}
@@ -384,7 +384,7 @@ export const ProductDetailPage = () => {
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-semibold transition shrink-0 ${
                     isSaved
                       ? 'bg-rose-500/15 border-rose-500/30 text-rose-300'
-                      : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'
+                      : 'bg-cx-surface-raised border-cx-border text-cx-text-muted hover:text-cx-text'
                   }`}
                 >
                   <m.div
@@ -393,7 +393,7 @@ export const ProductDetailPage = () => {
                   >
                     <Heart
                       className={`w-4 h-4 transition-colors duration-200 ${
-                        isSaved ? 'fill-rose-500 text-rose-500' : 'text-slate-300'
+                        isSaved ? 'fill-rose-500 text-rose-500' : 'text-cx-text-muted'
                       }`}
                     />
                   </m.div>
@@ -401,11 +401,11 @@ export const ProductDetailPage = () => {
                 </m.button>
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-slate-700/60">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="space-y-2 pt-2 border-t border-cx-border/60">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted">
                   Description
                 </h2>
-                <p className="text-sm text-slate-200 leading-relaxed whitespace-pre-line">
+                <p className="text-sm text-cx-text leading-relaxed whitespace-pre-line">
                   {product.description || 'No description provided.'}
                 </p>
               </div>
@@ -415,7 +415,7 @@ export const ProductDetailPage = () => {
                   {product.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-1 rounded-lg bg-slate-900/70 border border-slate-700 text-xs text-slate-300"
+                      className="px-2.5 py-1 rounded-lg bg-cx-surface/70 border border-cx-border text-xs text-cx-text-muted"
                     >
                       #{tag}
                     </span>
@@ -423,7 +423,7 @@ export const ProductDetailPage = () => {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-700/60 text-xs text-slate-400">
+              <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-cx-border/60 text-xs text-cx-text-muted">
                 <span className="flex items-center gap-1.5">
                   <Eye className="w-3.5 h-3.5" />
                   {product.viewCount} views
@@ -445,13 +445,13 @@ export const ProductDetailPage = () => {
           </div>
 
           {/* Safety Tips & Report */}
-          <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-4 sm:p-6 space-y-4">
+          <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-4 sm:p-6 space-y-4">
             <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30">
               <h3 className="text-sm font-bold text-amber-300 flex items-center gap-2">
                 <AlertCircle className="w-4 h-4" />
                 Safety Tips
               </h3>
-              <ul className="mt-2 space-y-1.5 text-sm text-slate-300">
+              <ul className="mt-2 space-y-1.5 text-sm text-cx-text-muted">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <span>Meet in well-lit, public campus areas (library, student union, cafeteria)</span>
@@ -471,10 +471,10 @@ export const ProductDetailPage = () => {
               </ul>
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-slate-700/60">
+            <div className="flex items-center justify-between pt-4 border-t border-cx-border/60">
               <Link
                 to={`/report/${product.id}`}
-                className="text-sm text-slate-400 hover:text-rose-400 transition flex items-center gap-1.5"
+                className="text-sm text-cx-text-muted hover:text-rose-400 transition flex items-center gap-1.5"
               >
                 <Flag className="w-4 h-4" />
                 Report this listing
@@ -483,7 +483,7 @@ export const ProductDetailPage = () => {
                 <Tooltip content="Share this listing">
                   <button
                     type="button"
-                    className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition"
+                    className="p-2 rounded-lg bg-cx-surface-raised hover:bg-cx-border text-cx-text-muted hover:text-cx-text transition"
                     aria-label="Share"
                   >
                     <Share2 className="w-4 h-4" />
@@ -496,7 +496,7 @@ export const ProductDetailPage = () => {
           {/* Similar Items / More from Seller */}
           {(similarProducts.length > 0 || (product.seller && !isOwner)) && (
             <section className="space-y-4">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <h2 className="text-lg font-bold text-cx-text flex items-center gap-2">
                 {similarProducts.length > 0 ? (
                   <>
                     <Tag className="w-5 h-5 text-blue-400" />
@@ -534,7 +534,7 @@ export const ProductDetailPage = () => {
         <div className="space-y-4">
           {/* Buy Box - Sticky on Desktop */}
           <div className="hidden lg:block sticky top-24 space-y-4">
-            <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-4 sm:p-6 shadow-xl space-y-4">
+            <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-4 sm:p-6 shadow-xl space-y-4">
               {isOwner ? (
                 // Owner Actions
                 <div className="space-y-2">
@@ -590,12 +590,12 @@ export const ProductDetailPage = () => {
                 </div>
               )}
 
-              <div className="pt-2 border-t border-slate-700/60 space-y-2 text-xs text-slate-400">
-                <div className="flex items-center gap-2 text-slate-300">
+              <div className="pt-2 border-t border-cx-border/60 space-y-2 text-xs text-cx-text-muted">
+                <div className="flex items-center gap-2 text-cx-text-muted">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>Campus pickup preferred</span>
                 </div>
-                <div className="flex items-center gap-2 text-slate-300">
+                <div className="flex items-center gap-2 text-cx-text-muted">
                   <Shield className="w-3.5 h-3.5" />
                   <span>Verified student sellers only</span>
                 </div>
@@ -604,17 +604,17 @@ export const ProductDetailPage = () => {
           </div>
 
           {/* Seller Card */}
-          <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-4 sm:p-6 shadow-xl space-y-4">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-4 sm:p-6 shadow-xl space-y-4">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted">
               Seller Information
             </h2>
 
             <Link
               to={`/users/${product.seller?.id}`}
-              className="flex items-center gap-3.5 p-3 rounded-xl bg-slate-900/60 hover:bg-slate-900 border border-slate-700/60 transition group"
+              className="flex items-center gap-3.5 p-3 rounded-xl bg-cx-surface/60 hover:bg-cx-surface border border-cx-border/60 transition group"
             >
               {sellerAvatarUrl ? (
-                <div className="w-12 h-12 rounded-xl overflow-hidden border border-slate-600 shrink-0">
+                <div className="w-12 h-12 rounded-xl overflow-hidden border border-cx-border shrink-0">
                   <SmartImage
                     src={sellerAvatarUrl}
                     alt={product.seller?.name}
@@ -629,22 +629,22 @@ export const ProductDetailPage = () => {
               )}
 
               <div className="min-w-0 flex-1">
-                <p className="font-bold text-white text-sm truncate group-hover:text-blue-300 transition flex items-center gap-1.5">
+                <p className="font-bold text-cx-text text-sm truncate group-hover:text-blue-300 transition flex items-center gap-1.5">
                   {product.seller?.name}
-                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <ExternalLink className="w-3.5 h-3.5 text-cx-text-muted shrink-0" />
                 </p>
-                <div className="flex items-center gap-1.5 text-xs text-slate-400 mt-1">
+                <div className="flex items-center gap-1.5 text-xs text-cx-text-muted mt-1">
                   {hasRatings ? (
                     <>
                       <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
                       <span>{avgRating.toFixed(1)}</span>
-                      <span className="text-slate-600">({product.seller?.ratingCount} reviews)</span>
+                      <span className="text-cx-text-subtle">({product.seller?.ratingCount} reviews)</span>
                     </>
                   ) : (
                     <span>No ratings yet</span>
                   )}
                 </div>
-                <div className="flex flex-wrap gap-3 mt-1.5 text-[11px] text-slate-500">
+                <div className="flex flex-wrap gap-3 mt-1.5 text-[11px] text-cx-text-subtle">
                   {product.seller?.course && (
                     <span className="flex items-center gap-1">
                       <BookOpen className="w-3 h-3" />
@@ -673,7 +673,7 @@ export const ProductDetailPage = () => {
       </div>
 
       {/* Mobile Sticky Action Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur border-t border-slate-700 p-4 safe-area-bottom">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-cx-surface/95 backdrop-blur border-t border-cx-border p-4 safe-area-bottom">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <div className="flex-1">
             <Price amount={product.price} className="text-xl font-black text-emerald-400" />
@@ -702,7 +702,7 @@ export const ProductDetailPage = () => {
             role="dialog"
             aria-modal="true"
             aria-label="Full-size photo lightbox"
-            className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-sm flex flex-col items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-cx-bg/95 backdrop-blur-sm flex flex-col items-center justify-center p-4"
             onClick={() => setLightboxOpen(false)}
           >
             <m.div
@@ -723,7 +723,7 @@ export const ProductDetailPage = () => {
                 type="button"
                 aria-label="Close lightbox"
                 onClick={() => setLightboxOpen(false)}
-                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 flex items-center justify-center transition"
+                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-cx-surface/90 hover:bg-cx-surface-raised text-cx-text border border-cx-border flex items-center justify-center transition"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -736,7 +736,7 @@ export const ProductDetailPage = () => {
                     onClick={() =>
                       setActiveIndex((prev) => (prev - 1 + images.length) % images.length)
                     }
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 flex items-center justify-center transition"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cx-surface/90 hover:bg-cx-surface-raised text-cx-text border border-cx-border flex items-center justify-center transition"
                   >
                     <ChevronLeft className="w-6 h-6" />
                   </button>
@@ -746,7 +746,7 @@ export const ProductDetailPage = () => {
                     onClick={() =>
                       setActiveIndex((prev) => (prev + 1) % images.length)
                     }
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 flex items-center justify-center transition"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cx-surface/90 hover:bg-cx-surface-raised text-cx-text border border-cx-border flex items-center justify-center transition"
                   >
                     <ChevronRight className="w-6 h-6" />
                   </button>
@@ -754,7 +754,7 @@ export const ProductDetailPage = () => {
               )}
             </m.div>
 
-            <p className="mt-3 text-xs font-mono text-slate-300">
+            <p className="mt-3 text-xs font-mono text-cx-text-muted">
               {safeIndex + 1} / {images.length} — Use arrow keys or Esc to close
             </p>
           </m.div>
@@ -779,10 +779,10 @@ const MarketplaceCard = ({ product, index, isInWishlist, onToggleWishlist }) => 
     >
       <Link
         to={`/products/${product.id}`}
-        className="group bg-slate-800/80 hover:bg-slate-800 rounded-2xl border border-slate-700/80 hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/10 overflow-hidden transition flex flex-col justify-between shadow-lg h-full"
+        className="group bg-cx-surface-raised/80 hover:bg-cx-surface-raised rounded-2xl border border-cx-border/80 hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/10 overflow-hidden transition flex flex-col justify-between shadow-lg h-full"
       >
         <div>
-          <div className="aspect-[4/3] w-full bg-gradient-to-br from-slate-700/50 via-slate-800 to-slate-900 relative border-b border-slate-700/60 overflow-hidden">
+          <div className="aspect-[4/3] w-full bg-gradient-to-br from-cx-surface-raised/50 via-cx-surface-raised to-cx-surface relative border-b border-cx-border/60 overflow-hidden">
             <SmartImage
               src={product.primaryImage?.thumbUrl}
               blurDataUrl={product.primaryImage?.blurDataUrl}
@@ -796,7 +796,7 @@ const MarketplaceCard = ({ product, index, isInWishlist, onToggleWishlist }) => 
               type="button"
               aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
               onClick={(e) => onToggleWishlist(product, e)}
-              className="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-slate-950/70 hover:bg-slate-900 border border-slate-700/60 flex items-center justify-center transition"
+              className="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-cx-bg/70 hover:bg-cx-surface border border-cx-border/60 flex items-center justify-center transition"
               disabled={!isLoggedIn && !saved}
             >
               <m.div
@@ -808,8 +808,8 @@ const MarketplaceCard = ({ product, index, isInWishlist, onToggleWishlist }) => 
                     saved
                       ? 'fill-rose-500 text-rose-500'
                       : isLoggedIn
-                        ? 'text-slate-300 hover:text-white'
-                        : 'text-slate-400'
+                        ? 'text-cx-text-muted hover:text-cx-text'
+                        : 'text-cx-text-muted'
                   }`}
                 />
               </m.div>
@@ -834,7 +834,7 @@ const MarketplaceCard = ({ product, index, isInWishlist, onToggleWishlist }) => 
               </span>
             </div>
 
-            <h3 className="font-bold text-white text-sm sm:text-base line-clamp-2 group-hover:text-blue-300 transition">
+            <h3 className="font-bold text-cx-text text-sm sm:text-base line-clamp-2 group-hover:text-blue-300 transition">
               {product.title}
             </h3>
 
@@ -847,10 +847,10 @@ const MarketplaceCard = ({ product, index, isInWishlist, onToggleWishlist }) => 
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 text-xs text-slate-400">
+            <div className="flex items-center gap-1.5 text-xs text-cx-text-muted">
               <span>{product.seller?.name || 'Student'}</span>
               {product.seller?.isVerifiedStudent && <VerifiedBadge compact />}
-              <span className="text-slate-600 dark:text-slate-500">•</span>
+              <span className="text-cx-text-subtle dark:text-cx-text-subtle">•</span>
               <span>{formatRelativeTime(product.createdAt)}</span>
             </div>
           </div>
@@ -861,7 +861,7 @@ const MarketplaceCard = ({ product, index, isInWishlist, onToggleWishlist }) => 
 };
 
 const MarketplaceCardSkeleton = () => (
-  <div className="h-full flex flex-col bg-slate-800/60 rounded-2xl border border-slate-700/60 overflow-hidden">
+  <div className="h-full flex flex-col bg-cx-surface-raised/60 rounded-2xl border border-cx-border/60 overflow-hidden">
     <div className="aspect-[4/3] w-full skeleton-shimmer" />
     <div className="p-4 space-y-3">
       <div className="h-5 w-20 skeleton-shimmer rounded" />

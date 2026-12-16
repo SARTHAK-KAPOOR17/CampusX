@@ -56,14 +56,14 @@ export const WishlistPage = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-6 sm:p-8 shadow-xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-slate-700/60">
+      <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-6 sm:p-8 shadow-xl space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-cx-border/60">
           <div>
-            <h1 className="text-2xl font-bold text-white flex items-center gap-2.5">
+            <h1 className="text-2xl font-bold text-cx-text flex items-center gap-2.5">
               <Heart className="w-7 h-7 text-rose-500 fill-rose-500" />
               Your Wishlist
             </h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-cx-text-muted mt-1">
               {enrichedItems.length} saved item{enrichedItems.length !== 1 ? 's' : ''}
               {soldOrUnavailableItems.length > 0 && (
                 <>
@@ -76,7 +76,7 @@ export const WishlistPage = () => {
 
           <Link
             to="/marketplace"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-semibold transition self-start sm:self-center"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cx-border hover:bg-cx-border text-cx-text text-sm font-semibold transition self-start sm:self-center"
           >
             <Store className="w-4 h-4" />
             Browse Marketplace
@@ -85,7 +85,7 @@ export const WishlistPage = () => {
 
         {enrichedItems.length === 0 && !loading ? (
           <EmptyState
-            icon={<Heart className="w-12 h-12 text-slate-500" />}
+            icon={<Heart className="w-12 h-12 text-cx-text-subtle" />}
             title="Your wishlist is empty"
             description="Tap the heart icon on any marketplace item to save it here for quick access later."
             actions={[{ label: 'Explore Marketplace', onClick: () => navigate('/marketplace'), variant: 'primary', icon: <Store className="w-4 h-4" /> }]}
@@ -101,7 +101,7 @@ export const WishlistPage = () => {
                 {/* Available Items */}
                 {availableItems.length > 0 && (
                   <div className="space-y-4">
-                    <h2 className="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                    <h2 className="text-sm font-semibold text-cx-text-muted flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-emerald-400" />
                       Available ({availableItems.length})
                     </h2>
@@ -131,8 +131,8 @@ export const WishlistPage = () => {
 
                 {/* Sold/Unavailable Items */}
                 {soldOrUnavailableItems.length > 0 && (
-                  <div className="space-y-4 pt-6 border-t border-slate-700/60">
-                    <h2 className="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                  <div className="space-y-4 pt-6 border-t border-cx-border/60">
+                    <h2 className="text-sm font-semibold text-cx-text-muted flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-amber-400" />
                       Unavailable ({soldOrUnavailableItems.length})
                     </h2>
@@ -172,9 +172,9 @@ const WishlistCard = ({ item, index, onRemove, onToggleWishlist, isAvailable }) 
   const isSoldOrReserved = item.status === 'SOLD' || item.status === 'RESERVED' || item.status === 'EXPIRED';
 
   return (
-    <div className={`bg-slate-800/80 border border-slate-700/60 rounded-2xl overflow-hidden transition flex flex-col justify-between group shadow-md ${isSoldOrReserved ? 'opacity-50' : ''}`}>
+    <div className={`bg-cx-surface-raised/80 border border-cx-border/60 rounded-2xl overflow-hidden transition flex flex-col justify-between group shadow-md ${isSoldOrReserved ? 'opacity-50' : ''}`}>
       <div>
-        <div className="relative aspect-[4/3] bg-slate-950 overflow-hidden">
+        <div className="relative aspect-[4/3] bg-cx-bg overflow-hidden">
           {item.primaryImage?.thumbUrl ? (
             <img
               src={item.primaryImage.thumbUrl}
@@ -182,13 +182,13 @@ const WishlistCard = ({ item, index, onRemove, onToggleWishlist, isAvailable }) 
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-slate-600">
+            <div className="w-full h-full flex items-center justify-center text-cx-text-subtle">
               <PackageOpen className="w-8 h-8" />
             </div>
           )}
 
           {isSoldOrReserved && (
-            <div className="absolute inset-0 bg-slate-900/60 flex items-center justify-center">
+            <div className="absolute inset-0 bg-cx-surface/60 flex items-center justify-center">
               <span className="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-medium border border-rose-500/30">
                 {item.status === 'SOLD' ? 'Sold' : item.status === 'RESERVED' ? 'Reserved' : 'Expired'}
               </span>
@@ -200,7 +200,7 @@ const WishlistCard = ({ item, index, onRemove, onToggleWishlist, isAvailable }) 
               type="button"
               onClick={(e) => onToggleWishlist(item, e)}
               aria-label="Remove from wishlist"
-              className="w-8 h-8 rounded-full bg-slate-950/80 hover:bg-slate-900 border border-slate-700 flex items-center justify-center transition"
+              className="w-8 h-8 rounded-full bg-cx-bg/80 hover:bg-cx-surface border border-cx-border flex items-center justify-center transition"
             >
               <m.div
                 animate={{ scale: [0.8, 1.25, 1] }}
@@ -227,7 +227,7 @@ const WishlistCard = ({ item, index, onRemove, onToggleWishlist, isAvailable }) 
           </span>
           <Link
             to={`/products/${item.id}`}
-            className="block text-xs font-bold text-white line-clamp-1 group-hover:text-blue-300 transition"
+            className="block text-xs font-bold text-cx-text line-clamp-1 group-hover:text-blue-300 transition"
           >
             {item.title}
           </Link>
@@ -237,8 +237,8 @@ const WishlistCard = ({ item, index, onRemove, onToggleWishlist, isAvailable }) 
         </div>
       </div>
 
-      <div className="p-3 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between">
-        <span className="text-[11px] text-slate-400 truncate">
+      <div className="p-3 bg-cx-bg/60 border-t border-cx-border flex items-center justify-between">
+        <span className="text-[11px] text-cx-text-muted truncate">
           {item.seller?.name || 'Student Seller'}
         </span>
         <Link
@@ -253,7 +253,7 @@ const WishlistCard = ({ item, index, onRemove, onToggleWishlist, isAvailable }) 
 };
 
 const WishlistCardSkeleton = () => (
-  <div className="h-full flex flex-col bg-slate-800/60 rounded-2xl border border-slate-700/60 overflow-hidden">
+  <div className="h-full flex flex-col bg-cx-surface-raised/60 rounded-2xl border border-cx-border/60 overflow-hidden">
     <div className="aspect-[4/3] w-full skeleton-shimmer" />
     <div className="p-4 space-y-3">
       <div className="h-5 w-20 skeleton-shimmer rounded" />

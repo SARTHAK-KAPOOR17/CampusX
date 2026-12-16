@@ -43,7 +43,7 @@ function AnimatedAppContent() {
 
   return (
     <ToastProvider>
-      <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-slate-100 flex flex-col justify-between">
+      <div className="min-h-screen bg-gradient-to-b from-cx-surface via-cx-surface to-cx-bg text-cx-text flex flex-col justify-between">
         <div>
           <Navbar />
           <main id="main-content">
@@ -145,7 +145,7 @@ function AnimatedAppContent() {
           </main>
         </div>
 
-        <footer className="border-t border-slate-800/80 py-6 text-center text-xs text-slate-400">
+        <footer className="border-t border-cx-border/80 py-6 text-center text-xs text-cx-text-muted">
           <p>CampusX Engineering Team • MERN + PostgreSQL + Prisma + FastAPI • 20-Day Campus Marketplace Sprint</p>
         </footer>
       </div>

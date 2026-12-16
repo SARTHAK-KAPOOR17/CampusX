@@ -169,15 +169,15 @@ export const DashboardPage = () => {
         </div>
       )}
 
-      <div id="dashboard-content" className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-6 sm:p-8 shadow-xl space-y-6">
+      <div id="dashboard-content" className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-6 sm:p-8 shadow-xl space-y-6">
         {/* Header with Avatar, Name, Verification, Auth Method */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-slate-700/60">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-cx-border/60">
           <div className="flex items-center gap-4">
             {avatarUrl ? (
               <img
                 src={avatarUrl}
                 alt={user?.name}
-                className="w-16 h-16 rounded-2xl object-cover border-2 border-slate-600 shadow-lg"
+                className="w-16 h-16 rounded-2xl object-cover border-2 border-cx-border shadow-lg"
               />
             ) : (
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-bold text-2xl shadow-lg shadow-blue-500/20">
@@ -186,7 +186,7 @@ export const DashboardPage = () => {
             )}
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-2xl font-bold text-white">{user?.name}</h1>
+                <h1 className="text-2xl font-bold text-cx-text">{user?.name}</h1>
                 {user?.isVerifiedStudent && <VerifiedBadge compact />}
                 {user?.authProvider === 'GOOGLE' && (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/25 text-xs font-semibold">
@@ -200,7 +200,7 @@ export const DashboardPage = () => {
                   </span>
                 )}
               </div>
-              <p className="text-sm text-slate-400 flex items-center gap-1.5 mt-0.5">
+              <p className="text-sm text-cx-text-muted flex items-center gap-1.5 mt-0.5">
                 <Mail className="w-3.5 h-3.5" />
                 {user?.email}
               </p>
@@ -208,10 +208,10 @@ export const DashboardPage = () => {
               {/* Profile Completeness Bar */}
               <div className="mt-3 w-full sm:w-64">
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="text-slate-400">Profile Completeness</span>
-                  <span className="font-semibold text-white">{profileCompleteness}%</span>
+                  <span className="text-cx-text-muted">Profile Completeness</span>
+                  <span className="font-semibold text-cx-text">{profileCompleteness}%</span>
                 </div>
-                <div className="h-2 bg-slate-700 rounded-full overflow-hidden">
+                <div className="h-2 bg-cx-border rounded-full overflow-hidden">
                   <m.div
                     layoutId="progressBar"
                     className="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full transition-all duration-500 ease-out"
@@ -231,7 +231,7 @@ export const DashboardPage = () => {
         </div>
 
         {/* Animated Tabs with layoutId Sliding Underline */}
-        <div className="flex items-center gap-1 sm:gap-2 p-1.5 rounded-xl bg-slate-900/80 border border-slate-700/60 w-fit overflow-x-auto" role="tablist">
+        <div className="flex items-center gap-1 sm:gap-2 p-1.5 rounded-xl bg-cx-surface/80 border border-cx-border/60 w-fit overflow-x-auto" role="tablist">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -242,14 +242,14 @@ export const DashboardPage = () => {
               aria-controls={`panel-${tab.id}`}
               id={`tab-${tab.id}`}
               className={`relative px-4 py-2 text-xs font-semibold rounded-lg transition-colors duration-150 flex items-center gap-1.5 ${
-                activeTab === tab.id ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                activeTab === tab.id ? 'text-cx-text' : 'text-cx-text-muted hover:text-cx-text'
               }`}
             >
               {activeTab === tab.id && (
                 <>
                   <m.div
                     layoutId="activeTabPill"
-                    className="absolute inset-0 bg-slate-800/90 rounded-lg shadow-sm"
+                    className="absolute inset-0 bg-cx-surface-raised/90 rounded-lg shadow-sm"
                     transition={{ type: 'spring', damping: 25, stiffness: 300 }}
                   />
                   <m.div
@@ -283,8 +283,8 @@ export const DashboardPage = () => {
             >
               <div className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/50 space-y-1">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted">
                       Account & Verification
                     </span>
                     <p className="text-sm font-medium text-emerald-400 flex items-center gap-1.5">
@@ -295,11 +295,11 @@ export const DashboardPage = () => {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/50 space-y-1">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted">
                       Authentication Method
                     </span>
-                    <p className="text-sm font-medium text-slate-200">
+                    <p className="text-sm font-medium text-cx-text">
                       {user?.authProvider === 'GOOGLE'
                         ? user?.hasPassword
                           ? 'Google Sign-In + Email Password'
@@ -311,68 +311,68 @@ export const DashboardPage = () => {
 
                 {/* Overview Animated Counters - Real Data */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-1">
-                  <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/50 space-y-1">
-                    <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
+                    <span className="text-xs text-cx-text-muted flex items-center gap-1.5">
                       <Package className="w-3.5 h-3.5 text-blue-400" /> Active Listings
                     </span>
-                    <div className="text-2xl font-bold text-white">
+                    <div className="text-2xl font-bold text-cx-text">
                       <AnimatedCounter value={summary?.listingsByStatus?.ACTIVE || 0} duration={600} />
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/50 space-y-1">
-                    <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
+                    <span className="text-xs text-cx-text-muted flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Sold
                     </span>
-                    <div className="text-2xl font-bold text-white">
+                    <div className="text-2xl font-bold text-cx-text">
                       <AnimatedCounter value={summary?.listingsByStatus?.SOLD || 0} duration={600} />
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/50 space-y-1">
-                    <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
+                    <span className="text-xs text-cx-text-muted flex items-center gap-1.5">
                       <Eye className="w-3.5 h-3.5 text-indigo-400" /> Total Views
                     </span>
-                    <div className="text-2xl font-bold text-white">
+                    <div className="text-2xl font-bold text-cx-text">
                       <AnimatedCounter value={summary?.totalViews || 0} duration={600} />
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/50 space-y-1">
-                    <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
+                    <span className="text-xs text-cx-text-muted flex items-center gap-1.5">
                       <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-500" /> Wishlist
                     </span>
-                    <div className="text-2xl font-bold text-white">
+                    <div className="text-2xl font-bold text-cx-text">
                       <AnimatedCounter value={summary?.wishlistCount || 0} duration={600} />
                     </div>
                   </div>
                 </div>
 
                 {/* Quick Actions */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-700/60">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-cx-border/60">
                   <Link
                     to="/sell"
-                    className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/50 hover:border-blue-500/50 transition text-center"
+                    className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 hover:border-blue-500/50 transition text-center"
                   >
                     <PlusCircle className="w-6 h-6 text-blue-400 mx-auto mb-2" />
-                    <p className="text-sm font-medium text-white">Create Listing</p>
-                    <p className="text-xs text-slate-400">Sell something on campus</p>
+                    <p className="text-sm font-medium text-cx-text">Create Listing</p>
+                    <p className="text-xs text-cx-text-muted">Sell something on campus</p>
                   </Link>
                   <Link
                     to="/marketplace"
-                    className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/50 hover:border-emerald-500/50 transition text-center"
+                    className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 hover:border-emerald-500/50 transition text-center"
                   >
                     <Store className="w-6 h-6 text-emerald-400 mx-auto mb-2" />
-                    <p className="text-sm font-medium text-white">Browse Marketplace</p>
-                    <p className="text-xs text-slate-400">Find great deals</p>
+                    <p className="text-sm font-medium text-cx-text">Browse Marketplace</p>
+                    <p className="text-xs text-cx-text-muted">Find great deals</p>
                   </Link>
                   <Link
                     to="/profile"
-                    className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/50 hover:border-indigo-500/50 transition text-center"
+                    className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 hover:border-indigo-500/50 transition text-center"
                   >
                     <Settings className="w-6 h-6 text-indigo-400 mx-auto mb-2" />
-                    <p className="text-sm font-medium text-white">Edit Profile</p>
-                    <p className="text-xs text-slate-400">Update your information</p>
+                    <p className="text-sm font-medium text-cx-text">Edit Profile</p>
+                    <p className="text-xs text-cx-text-muted">Update your information</p>
                   </Link>
                 </div>
               </div>
@@ -393,7 +393,7 @@ export const DashboardPage = () => {
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                  <h2 className="text-lg font-bold text-cx-text flex items-center gap-2">
                     <Package className="w-5 h-5 text-amber-400" />
                     Your Listings
                   </h2>
@@ -415,7 +415,7 @@ export const DashboardPage = () => {
                       className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ${
                         listingsStatusFilter === status
                           ? 'bg-blue-600 text-white border-blue-500'
-                          : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:border-slate-500'
+                          : 'bg-cx-surface-raised/80 text-cx-text-muted border-cx-border hover:border-cx-border'
                       }`}
                     >
                       {status ? status.replace('_', ' ') : 'All'}
@@ -431,7 +431,7 @@ export const DashboardPage = () => {
 
                 {myListings.length === 0 && !listingsLoading ? (
                   <EmptyState
-                    icon={<Package className="w-12 h-12 text-slate-500" />}
+                    icon={<Package className="w-12 h-12 text-cx-text-subtle" />}
                     title="No listings yet"
                     description="Create your first listing to start selling on campus."
                     actions={[{ label: 'Create Listing', onClick: () => navigate('/sell'), variant: 'primary', icon: <PlusCircle className="w-4 h-4" /> }]}
@@ -444,12 +444,12 @@ export const DashboardPage = () => {
                         .map((item) => (
                           <div
                             key={item.id}
-                            className="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
+                            className="p-4 rounded-2xl bg-cx-surface-raised/80 border border-cx-border/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
                           >
                             <div className="flex items-start gap-4 min-w-0">
                               <Link
                                 to={`/products/${item.id}`}
-                                className="w-20 h-16 rounded-xl overflow-hidden border border-slate-700 shrink-0 bg-slate-900"
+                                className="w-20 h-16 rounded-xl overflow-hidden border border-cx-border shrink-0 bg-cx-surface"
                               >
                                 <SmartImage
                                   src={item.primaryImage?.thumbUrl}
@@ -464,21 +464,21 @@ export const DashboardPage = () => {
                                 <div className="flex flex-wrap items-center gap-2">
                                   <ListingStatusBadge status={item.status} />
                                   <ConditionBadge condition={item.condition} />
-                                  {item.category && <span className="text-xs text-slate-400">{item.category.name}</span>}
+                                  {item.category && <span className="text-xs text-cx-text-muted">{item.category.name}</span>}
                                 </div>
 
                                 <Link
                                   to={`/products/${item.id}`}
-                                  className="block font-bold text-lg text-white hover:text-blue-300 transition truncate"
+                                  className="block font-bold text-lg text-cx-text hover:text-blue-300 transition truncate"
                                 >
                                   {item.title}
                                 </Link>
 
-                                <p className="text-sm text-slate-300">
+                                <p className="text-sm text-cx-text-muted">
                                   {item.price !== null
                                     ? `₹${Number(item.price).toLocaleString('en-IN')}`
                                     : 'Draft (no price set)'}
-                                  <span className="text-xs text-slate-500 ml-2">• {item.viewCount} views</span>
+                                  <span className="text-xs text-cx-text-subtle ml-2">• {item.viewCount} views</span>
                                 </p>
                               </div>
                             </div>
@@ -487,7 +487,7 @@ export const DashboardPage = () => {
                             <div className="flex flex-wrap items-center gap-2 shrink-0">
                               <Link
                                 to={`/sell/${item.id}/edit`}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-medium text-slate-100 transition"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cx-border hover:bg-cx-border text-xs font-medium text-cx-text transition"
                               >
                                 <Edit3 className="w-3.5 h-3.5" />
                                 Edit
@@ -607,7 +607,7 @@ export const DashboardPage = () => {
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between pb-1">
-                  <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                  <h2 className="text-lg font-bold text-cx-text flex items-center gap-2">
                     <Heart className="w-5 h-5 text-rose-500 fill-rose-500" />
                     Your Saved Listings ({wishlistItems.length})
                   </h2>
@@ -622,7 +622,7 @@ export const DashboardPage = () => {
 
                 {wishlistItems.length === 0 ? (
                   <EmptyState
-                    icon={<Heart className="w-12 h-12 text-slate-500" />}
+                    icon={<Heart className="w-12 h-12 text-cx-text-subtle" />}
                     title="Your wishlist is empty"
                     description="Tap the heart icon on any marketplace item to save it here for quick access later."
                     actions={[{ label: 'Explore Marketplace', onClick: () => navigate('/marketplace'), variant: 'primary', icon: <Store className="w-4 h-4" /> }]}
@@ -638,10 +638,10 @@ export const DashboardPage = () => {
                       <m.div
                         key={item.id}
                         variants={isWishlistFirstLoad.current ? staggerItem : undefined}
-                        className={`bg-slate-900/70 border border-slate-700/60 rounded-xl overflow-hidden hover:border-blue-500/40 transition flex flex-col justify-between group shadow-md ${item.status === 'SOLD' || item.status === 'RESERVED' ? 'opacity-50' : ''}`}
+                        className={`bg-cx-surface/70 border border-cx-border/60 rounded-xl overflow-hidden hover:border-blue-500/40 transition flex flex-col justify-between group shadow-md ${item.status === 'SOLD' || item.status === 'RESERVED' ? 'opacity-50' : ''}`}
                       >
                         <div>
-                          <div className="relative aspect-[4/3] bg-slate-950 overflow-hidden">
+                          <div className="relative aspect-[4/3] bg-cx-bg overflow-hidden">
                             {item.primaryImage?.thumbUrl ? (
                               <img
                                 src={item.primaryImage.thumbUrl}
@@ -649,12 +649,12 @@ export const DashboardPage = () => {
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                               />
                             ) : (
-                              <div className="w-full h-full flex items-center justify-center text-slate-600">
+                              <div className="w-full h-full flex items-center justify-center text-cx-text-subtle">
                                 <Package className="w-8 h-8" />
                               </div>
                             )}
                             {(item.status === 'SOLD' || item.status === 'RESERVED') && (
-                              <div className="absolute inset-0 bg-slate-900/60 flex items-center justify-center">
+                              <div className="absolute inset-0 bg-cx-surface/60 flex items-center justify-center">
                                 <span className="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-medium border border-rose-500/30">
                                   {item.status === 'SOLD' ? 'Sold' : 'Reserved'}
                                 </span>
@@ -664,7 +664,7 @@ export const DashboardPage = () => {
                               type="button"
                               onClick={() => toggleWishlist(item)}
                               aria-label="Remove from wishlist"
-                              className="absolute top-2 right-2 w-8 h-8 rounded-full bg-slate-950/80 hover:bg-slate-900 border border-slate-700 flex items-center justify-center transition"
+                              className="absolute top-2 right-2 w-8 h-8 rounded-full bg-cx-bg/80 hover:bg-cx-surface border border-cx-border flex items-center justify-center transition"
                             >
                               <m.div
                                 animate={{ scale: [0.8, 1.25, 1] }}
@@ -679,7 +679,7 @@ export const DashboardPage = () => {
                             <span className="text-[10px] font-medium text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
                               {item.category?.name || 'Listing'}
                             </span>
-                            <h3 className="text-xs font-bold text-white line-clamp-1 group-hover:text-blue-300 transition">
+                            <h3 className="text-xs font-bold text-cx-text line-clamp-1 group-hover:text-blue-300 transition">
                               {item.title}
                             </h3>
                             <p className="text-sm font-extrabold text-emerald-400">
@@ -688,8 +688,8 @@ export const DashboardPage = () => {
                           </div>
                         </div>
 
-                        <div className="p-3 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between">
-                          <span className="text-[11px] text-slate-400 truncate">
+                        <div className="p-3 bg-cx-bg/60 border-t border-cx-border flex items-center justify-between">
+                          <span className="text-[11px] text-cx-text-muted truncate">
                             {item.seller?.name || 'Student Seller'}
                           </span>
                           <Link
@@ -741,7 +741,7 @@ export const DashboardPage = () => {
               aria-labelledby={`tab-${activeTab}`}
             >
               <EmptyState
-                icon={<Activity className="w-12 h-12 text-slate-500" />}
+                icon={<Activity className="w-12 h-12 text-cx-text-subtle" />}
                 title={`${tabs.find(t => t.id === activeTab)?.label} - Coming Soon`}
                 description="This feature is under development and will be available in a future update."
                 actions={[{ label: 'Browse Marketplace', onClick: () => navigate('/marketplace'), variant: 'secondary' }]}
@@ -756,7 +756,7 @@ export const DashboardPage = () => {
           )}
 
           {/* Footer Actions */}
-          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-700/60">
+          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-cx-border/60">
             <Link
               to="/profile"
               className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition flex items-center gap-2"
@@ -768,7 +768,7 @@ export const DashboardPage = () => {
             {user?.id && (
               <Link
                 to={`/users/${user.id}`}
-                className="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm font-medium transition flex items-center gap-2"
+                className="px-4 py-2 rounded-xl bg-cx-border hover:bg-cx-border text-cx-text text-sm font-medium transition flex items-center gap-2"
               >
                 <ExternalLink className="w-4 h-4" />
                 Public Profile
@@ -787,7 +787,7 @@ export const DashboardPage = () => {
             <m.button
               whileTap={tapFeedback.whileTap}
               onClick={handleLogoutAll}
-              className="px-4 py-2 rounded-xl bg-slate-900/80 hover:bg-rose-950 text-slate-300 hover:text-rose-200 border border-slate-700 text-sm font-medium transition"
+              className="px-4 py-2 rounded-xl bg-cx-surface/80 hover:bg-rose-950 text-cx-text-muted hover:text-rose-200 border border-cx-border text-sm font-medium transition"
             >
               Logout All Devices
             </m.button>
@@ -813,8 +813,8 @@ const NotificationsPanel = ({ notifications, unreadCount, markAsRead, removeNoti
       case 'OFFER_RECEIVED': return <Tag className="w-4 h-4 text-blue-400" />;
       case 'MESSAGE': return <MessageSquare className="w-4 h-4 text-indigo-400" />;
       case 'VERIFICATION': return <Shield className="w-4 h-4 text-blue-400" />;
-      case 'SYSTEM': return <AlertCircle className="w-4 h-4 text-slate-400" />;
-      default: return <Bell className="w-4 h-4 text-slate-400" />;
+      case 'SYSTEM': return <AlertCircle className="w-4 h-4 text-cx-text-muted" />;
+      default: return <Bell className="w-4 h-4 text-cx-text-muted" />;
     }
   };
 
@@ -836,20 +836,20 @@ const NotificationsPanel = ({ notifications, unreadCount, markAsRead, removeNoti
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold text-white flex items-center gap-2">
+        <h2 className="text-lg font-bold text-cx-text flex items-center gap-2">
           <Bell className="w-5 h-5" />
           Notifications {unreadCount > 0 && <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 text-xs font-bold">{unreadCount}</span>}
         </h2>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setFilter('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${filter === 'all' ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${filter === 'all' ? 'bg-blue-600 text-white' : 'bg-cx-surface-raised text-cx-text-muted hover:bg-cx-border'}`}
           >
             All
           </button>
           <button
             onClick={() => setFilter('unread')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${filter === 'unread' ? 'bg-rose-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${filter === 'unread' ? 'bg-rose-600 text-white' : 'bg-cx-surface-raised text-cx-text-muted hover:bg-cx-border'}`}
           >
             Unread {unreadCount > 0 && <span className="ml-1 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px]">{unreadCount}</span>}
           </button>
@@ -858,7 +858,7 @@ const NotificationsPanel = ({ notifications, unreadCount, markAsRead, removeNoti
 
       {filteredNotifications.length === 0 ? (
         <EmptyState
-          icon={<Bell className="w-12 h-12 text-slate-500" />}
+          icon={<Bell className="w-12 h-12 text-cx-text-subtle" />}
           title={filter === 'unread' ? 'No unread notifications' : 'No notifications yet'}
           description={filter === 'unread' ? 'All caught up! New notifications will appear here.' : 'When you receive updates about your listings, offers, or messages, they\'ll show up here.'}
         />
@@ -867,19 +867,19 @@ const NotificationsPanel = ({ notifications, unreadCount, markAsRead, removeNoti
           {filteredNotifications.map((notification) => (
             <div
               key={notification.id}
-              className={`p-4 rounded-xl border transition ${!notification.read ? 'bg-slate-800/60 border-blue-500/20' : 'bg-slate-900/40 border-slate-700/50'}`}
+              className={`p-4 rounded-xl border transition ${!notification.read ? 'bg-cx-surface-raised/60 border-blue-500/20' : 'bg-cx-surface/40 border-cx-border/50'}`}
             >
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-900/80 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-cx-surface/80 flex items-center justify-center shrink-0">
                   {getNotificationIcon(notification.type)}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className={`text-sm ${!notification.read ? 'font-semibold text-white' : 'text-slate-300'}`}>
+                  <p className={`text-sm ${!notification.read ? 'font-semibold text-cx-text' : 'text-cx-text-muted'}`}>
                     {notification.title}
                   </p>
-                  <p className="text-xs text-slate-400 mt-0.5 line-clamp-2">{notification.body}</p>
+                  <p className="text-xs text-cx-text-muted mt-0.5 line-clamp-2">{notification.body}</p>
                   <div className="flex items-center gap-3 mt-2">
-                    <span className="text-[11px] text-slate-500">{formatRelativeTime(notification.createdAt)}</span>
+                    <span className="text-[11px] text-cx-text-subtle">{formatRelativeTime(notification.createdAt)}</span>
                     {!notification.read && (
                       <button
                         onClick={() => markAsRead(notification.id)}
@@ -890,7 +890,7 @@ const NotificationsPanel = ({ notifications, unreadCount, markAsRead, removeNoti
                     )}
                     <button
                       onClick={() => removeNotification(notification.id)}
-                      className="text-xs text-slate-500 hover:text-rose-400 font-medium"
+                      className="text-xs text-cx-text-subtle hover:text-rose-400 font-medium"
                     >
                       Dismiss
                     </button>

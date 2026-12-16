@@ -129,14 +129,14 @@ export const MyListingsPage = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-6 sm:p-8 shadow-xl space-y-6">
+      <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-6 sm:p-8 shadow-xl space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2.5">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-cx-text flex items-center gap-2.5">
               <Package className="w-7 h-7 text-amber-400" />
               My Listings
             </h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-cx-text-muted mt-1">
               Manage drafts, active listings, reservations, sold items, and relists
             </p>
           </div>
@@ -159,13 +159,13 @@ export const MyListingsPage = () => {
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ${
                 statusFilter === tab
                   ? 'bg-blue-600 text-white border-blue-500'
-                  : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:border-slate-500'
+                  : 'bg-cx-surface-raised/80 text-cx-text-muted border-cx-border hover:border-cx-border'
               }`}
             >
               {tab ? tab.replace('_', ' ') : 'All'}
               {(() => {
                 const count = products.filter(p => !tab || p.status === tab).length;
-                return count > 0 ? <span className="ml-1.5 px-1.5 py-0.5 rounded-full bg-slate-700 text-white text-[10px]">{count}</span> : null;
+                return count > 0 ? <span className="ml-1.5 px-1.5 py-0.5 rounded-full bg-cx-border text-cx-text text-[10px]">{count}</span> : null;
               })()}
             </button>
           ))}
@@ -185,7 +185,7 @@ export const MyListingsPage = () => {
           </div>
         ) : filteredProducts.length === 0 ? (
           <EmptyState
-            icon={<Package className="w-10 h-10 text-slate-500" />}
+            icon={<Package className="w-10 h-10 text-cx-text-subtle" />}
             title={statusFilter ? `No ${statusFilter.toLowerCase().replace('_', ' ')} listings` : 'No listings yet'}
             description={statusFilter
               ? `You don't have any ${statusFilter.toLowerCase().replace('_', ' ')} listings at the moment.`
@@ -226,7 +226,7 @@ export const MyListingsPage = () => {
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-sm text-slate-300">
+              <p className="text-sm text-cx-text-muted">
                 This action cannot be undone. Are you sure you want to proceed?
               </p>
             </div>
@@ -257,12 +257,12 @@ const MyListingCard = ({ item, isBusy, onPublish, onStatusChange, onDelete }) =>
 
   return (
     <div
-      className="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
+      className="p-4 rounded-2xl bg-cx-surface-raised/80 border border-cx-border/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
     >
       <div className="flex items-start gap-4 min-w-0">
         <Link
           to={`/products/${item.id}`}
-          className="w-20 h-16 rounded-xl overflow-hidden border border-slate-700 shrink-0 bg-slate-900"
+          className="w-20 h-16 rounded-xl overflow-hidden border border-cx-border shrink-0 bg-cx-surface"
         >
           <SmartImage
             src={item.primaryImage?.thumbUrl}
@@ -277,23 +277,23 @@ const MyListingCard = ({ item, isBusy, onPublish, onStatusChange, onDelete }) =>
           <div className="flex flex-wrap items-center gap-2">
             <ListingStatusBadge status={item.status} />
             <ConditionBadge condition={item.condition} />
-            {item.category && <span className="text-xs text-slate-400">{item.category.name}</span>}
+            {item.category && <span className="text-xs text-cx-text-muted">{item.category.name}</span>}
           </div>
 
           <Link
             to={`/products/${item.id}`}
-            className="block font-bold text-lg text-white hover:text-blue-300 transition truncate"
+            className="block font-bold text-lg text-cx-text hover:text-blue-300 transition truncate"
           >
             {item.title}
           </Link>
 
-          <div className="flex items-center gap-2 text-sm text-slate-300">
+          <div className="flex items-center gap-2 text-sm text-cx-text-muted">
             <span>
               {item.price !== null
                 ? `₹${Number(item.price).toLocaleString('en-IN')}`
                 : 'Draft (no price set)'}
             </span>
-            <span className="text-xs text-slate-500">• {item.viewCount} views</span>
+            <span className="text-xs text-cx-text-subtle">• {item.viewCount} views</span>
             {item.isNegotiable && (
               <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-medium border border-amber-500/30">
                 Negotiable
@@ -308,7 +308,7 @@ const MyListingCard = ({ item, isBusy, onPublish, onStatusChange, onDelete }) =>
         {editable && (
           <Link
             to={`/sell/${item.id}/edit`}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-medium text-slate-100 transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cx-border hover:bg-cx-border text-xs font-medium text-cx-text transition"
           >
             <Edit3 className="w-3.5 h-3.5" />
             Edit
@@ -390,7 +390,7 @@ const MyListingCard = ({ item, isBusy, onPublish, onStatusChange, onDelete }) =>
 };
 
 const MyListingCardSkeleton = () => (
-  <div className="h-24 rounded-2xl bg-slate-800/60 border border-slate-700/60 animate-pulse" />
+  <div className="h-24 rounded-2xl bg-cx-surface-raised/60 border border-cx-border/60 animate-pulse" />
 );
 
 export default MyListingsPage;

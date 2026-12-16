@@ -60,13 +60,13 @@ export const LandingPage = () => {
           <Sparkles className="w-3.5 h-3.5" />
           DAY 1: Project Foundation & Architecture Online
         </div>
-        <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white">
+        <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-cx-text">
           The AI-Powered Marketplace for{' '}
           <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
             University Campuses
           </span>
         </h1>
-        <p className="text-base sm:text-lg text-slate-300">
+        <p className="text-base sm:text-lg text-cx-text-muted">
           Peer-to-peer student commerce reimagined with verified student trust, smart AI pricing, and clean modular engineering.
         </p>
       </div>
@@ -81,21 +81,21 @@ export const LandingPage = () => {
       />
 
       {/* Day 1 Deliverables Checklist */}
-      <div className="bg-slate-800/60 rounded-2xl border border-slate-700/60 p-6">
+      <div className="bg-cx-surface-raised/60 rounded-2xl border border-cx-border/60 p-6">
         <div className="flex items-center gap-2 mb-4">
           <Boxes className="w-5 h-5 text-indigo-400" />
-          <h2 className="text-lg font-bold text-white">Day 1 Architecture Deliverables</h2>
+          <h2 className="text-lg font-bold text-cx-text">Day 1 Architecture Deliverables</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {milestones.map((m, idx) => (
             <div
               key={idx}
-              className="flex items-start gap-3 p-3 rounded-xl bg-slate-900/50 border border-slate-800/80"
+              className="flex items-start gap-3 p-3 rounded-xl bg-cx-surface/50 border border-cx-border/80"
             >
               <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-semibold text-slate-200">{m.name}</p>
-                <p className="text-xs text-slate-400">{m.detail}</p>
+                <p className="text-sm font-semibold text-cx-text">{m.name}</p>
+                <p className="text-xs text-cx-text-muted">{m.detail}</p>
               </div>
             </div>
           ))}
@@ -107,16 +107,16 @@ export const LandingPage = () => {
         {features.map((feat, idx) => (
           <div
             key={idx}
-            className="p-5 rounded-2xl bg-slate-800/40 border border-slate-700/50 hover:border-slate-600 transition flex flex-col justify-between"
+            className="p-5 rounded-2xl bg-cx-surface-raised/40 border border-cx-border/50 hover:border-cx-border transition flex flex-col justify-between"
           >
             <div>
-              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center mb-3 border border-slate-700/80">
+              <div className="w-10 h-10 rounded-xl bg-cx-surface-raised flex items-center justify-center mb-3 border border-cx-border/80">
                 {feat.icon}
               </div>
-              <h3 className="font-bold text-white text-base mb-1">{feat.title}</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">{feat.description}</p>
+              <h3 className="font-bold text-cx-text text-base mb-1">{feat.title}</h3>
+              <p className="text-xs text-cx-text-muted leading-relaxed">{feat.description}</p>
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-800/60 flex items-center text-xs text-blue-400 font-medium">
+            <div className="mt-4 pt-3 border-t border-cx-border/60 flex items-center text-xs text-blue-400 font-medium">
               Coming in Roadmap <ArrowRight className="w-3.5 h-3.5 ml-1" />
             </div>
           </div>

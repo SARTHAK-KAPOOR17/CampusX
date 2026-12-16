@@ -52,13 +52,13 @@ export const LoginPage = () => {
 
   return (
     <div className="max-w-md mx-auto px-4 py-14">
-      <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-8 shadow-xl space-y-6">
+      <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-8 shadow-xl space-y-6">
         <div className="text-center space-y-2">
           <div className="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center mx-auto">
             <LogIn className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-bold text-white">Welcome back</h1>
-          <p className="text-sm text-slate-400">Sign in to your CampusX account</p>
+          <h1 className="text-2xl font-bold text-cx-text">Welcome back</h1>
+          <p className="text-sm text-cx-text-muted">Sign in to your CampusX account</p>
         </div>
 
         {displayError && (
@@ -78,20 +78,20 @@ export const LoginPage = () => {
 
         <div className="relative my-2">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-700/80"></div>
+            <div className="w-full border-t border-cx-border/80"></div>
           </div>
-          <div className="relative flex justify-center text-xs text-slate-400 select-none">
-            <span className="bg-slate-800 px-3 tracking-widest font-mono">or</span>
+          <div className="relative flex justify-center text-xs text-cx-text-muted select-none">
+            <span className="bg-cx-surface-raised px-3 tracking-widest font-mono">or</span>
           </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div>
-            <label htmlFor="login-email" className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            <label htmlFor="login-email" className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5">
               Email Address
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-cx-text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="login-email"
                 type="email"
@@ -99,17 +99,17 @@ export const LoginPage = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cx-surface/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="login-password" className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            <label htmlFor="login-password" className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5">
               Password
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-cx-text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="login-password"
                 type="password"
@@ -117,7 +117,7 @@ export const LoginPage = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cx-surface/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
           </div>
@@ -132,7 +132,7 @@ export const LoginPage = () => {
           </m.button>
         </form>
 
-        <p className="text-center text-xs text-slate-400">
+        <p className="text-center text-xs text-cx-text-muted">
           Don&apos;t have an account?{' '}
           <Link to="/signup" className="text-blue-400 hover:text-blue-300 font-semibold">
             Create one

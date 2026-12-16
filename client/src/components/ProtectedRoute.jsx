@@ -9,9 +9,9 @@ export const ProtectedRoute = ({ children }) => {
 
   if (isInitializing) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center text-slate-300 gap-3">
+      <div className="min-h-[60vh] flex flex-col items-center justify-center text-cx-text-muted gap-3">
         <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm text-slate-400">Verifying session...</p>
+        <p className="text-sm text-cx-text-muted">Verifying session...</p>
       </div>
     );
   }

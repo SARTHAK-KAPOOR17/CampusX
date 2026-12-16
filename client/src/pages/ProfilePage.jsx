@@ -233,12 +233,12 @@ export const ProfilePage = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-6 sm:p-8 shadow-xl space-y-8">
+      <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-6 sm:p-8 shadow-xl space-y-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-slate-700/60">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-cx-border/60">
           <div>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="text-2xl font-bold text-white">Your Profile</h1>
+              <h1 className="text-2xl font-bold text-cx-text">Your Profile</h1>
               {user?.isVerifiedStudent && <VerifiedBadge compact />}
               {user?.authProvider === 'GOOGLE' && (
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/25 text-xs font-semibold">
@@ -252,7 +252,7 @@ export const ProfilePage = () => {
                 </span>
               )}
             </div>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-cx-text-muted mt-1">
               Manage your campus identity and public marketplace profile
             </p>
           </div>
@@ -260,7 +260,7 @@ export const ProfilePage = () => {
           {user?.id && (
             <Link
               to={`/users/${user.id}`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-700/70 hover:bg-slate-700 text-xs sm:text-sm font-medium text-slate-200 border border-slate-600 transition self-start"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cx-border/70 hover:bg-cx-border text-xs sm:text-sm font-medium text-cx-text border border-cx-border transition self-start"
             >
               <ExternalLink className="w-4 h-4 text-blue-400" />
               View Public Profile
@@ -272,13 +272,13 @@ export const ProfilePage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left: Avatar Uploader */}
           <div className="lg:col-span-1">
-            <div className="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6 space-y-4">
-              <h2 className="text-sm font-semibold text-white">Profile Picture</h2>
+            <div className="bg-cx-surface/60 border border-cx-border/60 rounded-2xl p-6 space-y-4">
+              <h2 className="text-sm font-semibold text-cx-text">Profile Picture</h2>
 
               <div className="flex flex-col items-center gap-4">
                 <div className="relative shrink-0">
                   {currentAvatarUrl ? (
-                    <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-slate-600 shadow-lg">
+                    <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-cx-border shadow-lg">
                       <SmartImage
                         src={currentAvatarUrl}
                         alt={user?.name || 'Profile avatar'}
@@ -294,18 +294,18 @@ export const ProfilePage = () => {
                   )}
 
                   {selectedFile && (
-                    <div className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-emerald-500 border-2 border-slate-900 flex items-center justify-center">
-                      <CheckCircle2 className="w-4 h-4 text-white" />
+                    <div className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-emerald-500 border-2 border-cx-border flex items-center justify-center">
+                      <CheckCircle2 className="w-4 h-4 text-cx-text" />
                     </div>
                   )}
                 </div>
 
                 <div className="text-center space-y-1 w-full">
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-cx-text-muted">
                     JPEG, PNG, or WebP up to 5MB. Verified by file signature and EXIF-stripped.
                   </p>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-600 transition w-full sm:w-auto">
+                    <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cx-surface-raised hover:bg-cx-border text-xs font-medium text-cx-text border border-cx-border transition w-full sm:w-auto">
                       <Camera className="w-4 h-4 text-blue-400" />
                       <span>Choose Image</span>
                       <input
@@ -347,8 +347,8 @@ export const ProfilePage = () => {
             </div>
 
             {/* Verification Status Card */}
-            <div className="mt-4 bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6 space-y-4">
-              <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+            <div className="mt-4 bg-cx-surface/60 border border-cx-border/60 rounded-2xl p-6 space-y-4">
+              <h2 className="text-sm font-semibold text-cx-text flex items-center gap-2">
                 <Shield className="w-4 h-4" />
                 Verification Status
               </h2>
@@ -361,10 +361,10 @@ export const ProfilePage = () => {
                     </div>
                     <div>
                       <p className="font-medium text-emerald-300">Verified Student</p>
-                      <p className="text-xs text-slate-400">{user.collegeEmail}</p>
+                      <p className="text-xs text-cx-text-muted">{user.collegeEmail}</p>
                     </div>
                   </div>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-cx-text-muted">
                     Your university email has been verified. You can create listings and access all marketplace features.
                   </p>
                 </div>
@@ -376,10 +376,10 @@ export const ProfilePage = () => {
                     </div>
                     <div>
                       <p className="font-medium text-amber-300">Not Verified</p>
-                      <p className="text-xs text-slate-400">Verify your university email to unlock selling</p>
+                      <p className="text-xs text-cx-text-muted">Verify your university email to unlock selling</p>
                     </div>
                   </div>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-cx-text-muted">
                     Student verification is required to create listings and access campus chat features.
                   </p>
                   <Link
@@ -416,8 +416,8 @@ export const ProfilePage = () => {
 
             {/* Personal & Academic Info */}
             <form onSubmit={handleSaveProfile} className="space-y-6" noValidate>
-              <div className="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6 space-y-6">
-                <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+              <div className="bg-cx-surface/60 border border-cx-border/60 rounded-2xl p-6 space-y-6">
+                <h2 className="text-sm font-semibold text-cx-text flex items-center gap-2">
                   <User className="w-4 h-4" />
                   Personal Information
                 </h2>
@@ -426,7 +426,7 @@ export const ProfilePage = () => {
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="profile-name"
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                     >
                       Full Name
                     </label>
@@ -435,26 +435,26 @@ export const ProfilePage = () => {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-4 py-2.5 rounded-xl bg-cx-surface-raised/70 border border-cx-border text-cx-text text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="profile-course"
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                     >
                       Course / Degree
                     </label>
                     <div className="relative">
-                      <GraduationCap className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <GraduationCap className="w-4 h-4 text-cx-text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         id="profile-course"
                         type="text"
                         value={course}
                         onChange={(e) => setCourse(e.target.value)}
                         placeholder="e.g., B.Tech, M.S., MBA"
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cx-surface-raised/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                   </div>
@@ -462,19 +462,19 @@ export const ProfilePage = () => {
                   <div>
                     <label
                       htmlFor="profile-branch"
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                     >
                       Branch / Major
                     </label>
                     <div className="relative">
-                      <BookOpen className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <BookOpen className="w-4 h-4 text-cx-text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         id="profile-branch"
                         type="text"
                         value={branch}
                         onChange={(e) => setBranch(e.target.value)}
                         placeholder="e.g., Computer Science"
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cx-surface-raised/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                   </div>
@@ -482,7 +482,7 @@ export const ProfilePage = () => {
                   <div>
                     <label
                       htmlFor="profile-year"
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                     >
                       Academic Year (1–6)
                     </label>
@@ -490,7 +490,7 @@ export const ProfilePage = () => {
                       id="profile-year"
                       value={year}
                       onChange={(e) => setYear(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-4 py-2.5 rounded-xl bg-cx-surface-raised/70 border border-cx-border text-cx-text text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
                       <option value="">Not specified</option>
                       {[1, 2, 3, 4, 5, 6].map((y) => (
@@ -506,13 +506,13 @@ export const ProfilePage = () => {
                   <div className="flex items-center justify-between mb-1.5">
                     <label
                       htmlFor="profile-bio"
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                      className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted"
                     >
                       Bio
                     </label>
                     <span
                       className={`text-xs font-mono ${
-                        bio.length > 300 ? 'text-rose-400' : 'text-slate-400'
+                        bio.length > 300 ? 'text-rose-400' : 'text-cx-text-muted'
                       }`}
                     >
                       {bio.length}/300
@@ -525,7 +525,7 @@ export const ProfilePage = () => {
                     value={bio}
                     onChange={(e) => setBio(e.target.value)}
                     placeholder="Tell fellow students what you study or trade on campus..."
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 rounded-xl bg-cx-surface-raised/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -543,15 +543,15 @@ export const ProfilePage = () => {
             {/* Sign-in Method & Security */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Sign-in Method */}
-              <div className="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6 space-y-4">
-                <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+              <div className="bg-cx-surface/60 border border-cx-border/60 rounded-2xl p-6 space-y-4">
+                <h2 className="text-sm font-semibold text-cx-text flex items-center gap-2">
                   <Mail className="w-4 h-4" />
                   Sign-in Method
                 </h2>
 
                 {user?.authProvider === 'GOOGLE' ? (
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between p-3 rounded-xl bg-slate-800/70 border border-slate-700">
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-cx-surface-raised/70 border border-cx-border">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
                           <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -562,8 +562,8 @@ export const ProfilePage = () => {
                           </svg>
                         </div>
                         <div>
-                          <p className="font-medium text-white">Google Account</p>
-                          <p className="text-xs text-slate-400">{user.email}</p>
+                          <p className="font-medium text-cx-text">Google Account</p>
+                          <p className="text-xs text-cx-text-muted">{user.email}</p>
                         </div>
                       </div>
                       <span className="px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-medium">Active</span>
@@ -596,14 +596,14 @@ export const ProfilePage = () => {
                   </div>
                 ) : (
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between p-3 rounded-xl bg-slate-800/70 border border-slate-700">
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-cx-surface-raised/70 border border-cx-border">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center">
                           <Mail className="w-5 h-5 text-indigo-400" />
                         </div>
                         <div>
-                          <p className="font-medium text-white">Email & Password</p>
-                          <p className="text-xs text-slate-400">{user.email}</p>
+                          <p className="font-medium text-cx-text">Email & Password</p>
+                          <p className="text-xs text-cx-text-muted">{user.email}</p>
                         </div>
                       </div>
                       <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-medium">Active</span>
@@ -613,8 +613,8 @@ export const ProfilePage = () => {
 
                 {/* Set Password Form (for Google users without password) */}
                 {!user?.hasPassword && user?.authProvider === 'GOOGLE' && (
-                  <div id="set-password-form" className="mt-4 pt-4 border-t border-slate-700/60 space-y-4">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Set a New Password</h3>
+                  <div id="set-password-form" className="mt-4 pt-4 border-t border-cx-border/60 space-y-4">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted">Set a New Password</h3>
 
                     {passwordSuccess && (
                       <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
@@ -634,7 +634,7 @@ export const ProfilePage = () => {
                       <div>
                         <label
                           htmlFor="new-password"
-                          className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                          className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                         >
                           New Password
                         </label>
@@ -644,14 +644,14 @@ export const ProfilePage = () => {
                           value={newPassword}
                           onChange={(e) => setNewPassword(e.target.value)}
                           placeholder="At least 8 chars, 1 uppercase, 1 symbol"
-                          className="w-full px-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-4 py-2.5 rounded-xl bg-cx-surface-raised/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="confirm-new-password"
-                          className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                          className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                         >
                           Confirm Password
                         </label>
@@ -661,7 +661,7 @@ export const ProfilePage = () => {
                           value={confirmNewPassword}
                           onChange={(e) => setConfirmNewPassword(e.target.value)}
                           placeholder="Re-enter your password"
-                          className="w-full px-4 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-4 py-2.5 rounded-xl bg-cx-surface-raised/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
 
@@ -678,21 +678,21 @@ export const ProfilePage = () => {
               </div>
 
               {/* Security */}
-              <div className="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6 space-y-4">
-                <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+              <div className="bg-cx-surface/60 border border-cx-border/60 rounded-2xl p-6 space-y-4">
+                <h2 className="text-sm font-semibold text-cx-text flex items-center gap-2">
                   <Lock className="w-4 h-4" />
                   Security
                 </h2>
 
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between p-3 rounded-xl bg-slate-800/70 border border-slate-700">
+                  <div className="flex items-center justify-between p-3 rounded-xl bg-cx-surface-raised/70 border border-cx-border">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-slate-700/50 flex items-center justify-center">
-                        <Shield className="w-5 h-5 text-slate-400" />
+                      <div className="w-10 h-10 rounded-xl bg-cx-border/50 flex items-center justify-center">
+                        <Shield className="w-5 h-5 text-cx-text-muted" />
                       </div>
                       <div>
-                        <p className="font-medium text-white">Session Management</p>
-                        <p className="text-xs text-slate-400">Log out of all other devices</p>
+                        <p className="font-medium text-cx-text">Session Management</p>
+                        <p className="text-xs text-cx-text-muted">Log out of all other devices</p>
                       </div>
                     </div>
                     <button
@@ -708,17 +708,17 @@ export const ProfilePage = () => {
                     </button>
                   </div>
 
-                  <div className="flex items-center justify-between p-3 rounded-xl bg-slate-800/70 border border-slate-700">
+                  <div className="flex items-center justify-between p-3 rounded-xl bg-cx-surface-raised/70 border border-cx-border">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-slate-700/50 flex items-center justify-center">
-                        <Key className="w-5 h-5 text-slate-400" />
+                      <div className="w-10 h-10 rounded-xl bg-cx-border/50 flex items-center justify-center">
+                        <Key className="w-5 h-5 text-cx-text-muted" />
                       </div>
                       <div>
-                        <p className="font-medium text-white">Two-Factor Authentication</p>
-                        <p className="text-xs text-slate-400">Coming soon</p>
+                        <p className="font-medium text-cx-text">Two-Factor Authentication</p>
+                        <p className="text-xs text-cx-text-muted">Coming soon</p>
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-slate-700 text-slate-400 text-xs font-medium">Unavailable</span>
+                    <span className="px-2.5 py-1 rounded-full bg-cx-border text-cx-text-muted text-xs font-medium">Unavailable</span>
                   </div>
                 </div>
               </div>
