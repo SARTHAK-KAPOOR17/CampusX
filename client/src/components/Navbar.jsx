@@ -133,7 +133,7 @@ export const Navbar = () => {
               {user?.isVerifiedStudent && <VerifiedBadge compact className="hidden xl:inline-flex" />}
               <button
                 onClick={handleLogout}
-                className="text-xs sm:text-sm text-rose-300 hover:text-white bg-rose-500/10 hover:bg-rose-600 px-2.5 py-1.5 rounded-lg border border-rose-500/30 transition flex items-center gap-1.5"
+                className="text-xs sm:text-sm text-rose-700 dark:text-rose-300 hover:text-white bg-rose-500/10 hover:bg-rose-600 px-2.5 py-1.5 rounded-lg border border-rose-500/30 transition flex items-center gap-1.5"
               >
                 <LogOut className="w-4 h-4" />
                 <span className="hidden sm:inline">Logout</span>

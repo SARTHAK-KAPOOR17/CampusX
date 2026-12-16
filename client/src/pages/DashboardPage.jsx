@@ -577,7 +577,7 @@ export const DashboardPage = () => {
                                     });
                                   }
                                 }}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-xs font-semibold transition"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-600 text-rose-700 dark:text-rose-300 hover:text-white border border-rose-500/30 text-xs font-semibold transition"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                                 Delete
@@ -751,7 +751,7 @@ export const DashboardPage = () => {
             <m.button
               whileTap={tapFeedback.whileTap}
               onClick={handleLogout}
-              className="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-sm font-medium transition flex items-center gap-2"
+              className="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-600 text-rose-700 dark:text-rose-300 hover:text-white border border-rose-500/30 text-sm font-medium transition flex items-center gap-2"
             >
               <LogOut className="w-4 h-4" />
               Logout

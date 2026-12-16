@@ -686,7 +686,7 @@ export const ProfilePage = () => {
                         await logoutAll();
                         window.location.href = '/login';
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-xs font-semibold transition"
+                      className="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-600 text-rose-700 dark:text-rose-300 hover:text-white border border-rose-500/30 text-xs font-semibold transition"
                     >
                       Log Out All Devices
                     </button>
