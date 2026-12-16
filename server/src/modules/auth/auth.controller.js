@@ -144,10 +144,12 @@ const googleLogin = asyncHandler(async (req, res) => {
 });
 
 const setPassword = asyncHandler(async (req, res) => {
-  const { password } = req.body;
+  const { password, currentPassword } = req.body;
   await authService.setPassword({
     userId: req.user.id,
     password,
+    currentPassword,
+    rawRefreshToken: req.cookies?.[REFRESH_COOKIE_NAME],
   });
 
   return successResponse(res, null, 'Password set successfully', 200);

@@ -67,6 +67,11 @@ const setPasswordValidation = [
     .withMessage('Password must contain at least one number')
     .matches(/[^A-Za-z0-9]/)
     .withMessage('Password must contain at least one special character'),
+  body('currentPassword')
+    .optional()
+    .isString()
+    .isLength({ max: 128 })
+    .withMessage('Current password is invalid'),
 ];
 
 module.exports = {

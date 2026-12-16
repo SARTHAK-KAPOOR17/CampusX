@@ -1,0 +1,36 @@
+# Checklist.md — Definition of done
+
+## Every task (before you say "done")
+- [ ] Assumptions stated at the start (Karpathy rule 1)
+- [ ] Only the files needed were touched; no unrelated reformatting
+- [ ] Validators added for every new input (`<module>.validators.js`)
+- [ ] Auth guard is correct (`authenticate` / `requireVerifiedStudent` / `requireRole`)
+- [ ] Prisma migration created if the schema changed (`npx prisma migrate dev --name dayN_<slug>`)
+- [ ] Redis cache invalidated if listing data changed
+- [ ] Tests added or updated and passing (`cd server && npm test`)
+- [ ] Client builds (`cd client && npm run build`)
+- [ ] New UI uses `cx-*` theme tokens and works in both light and dark
+- [ ] `.env.example` and `ENV.template.md` updated for new variables
+- [ ] `DIFFS.md`, `Hangover.md`, `Bugs.md`, `MODELS.md` updated
+- [ ] Issue(s) created, branch pushed, PR opened, squash-merged
+
+## Day 9 — Fix pass (`fix/day-9-ui2-bugs`)
+- [ ] B-01 NotificationsPage uses `deleteNotification`
+- [ ] B-02 Unread filter uses `n.unread`
+- [ ] B-05 Replace hardcoded `slate-9xx` with tokens: Sell, Marketplace, Dashboard, ProductDetail first, then Profile, PublicProfile, Signup, Wishlist, Notifications, Login, Verification, Landing, MyListings
+- [ ] B-06 "Coming soon" buttons: hide or disable them clearly until the feature ships
+- [ ] B-07 Real ESLint for client and server (replace the `console.log` lint)
+- [ ] B-08 README: fix duplicate Day 8, add Day 7 note, mark Day 13 Redis as done in Day 6, replace ".edu" with `@chitkara.edu.in`
+- [ ] Bundle: code-split routes with `React.lazy` (build warns about chunks > 500 kB)
+
+## Day 10 — Wishlist + Notifications backend
+- [ ] `WishlistItem` model + `/api/wishlist` (GET, POST `/:productId`, DELETE `/:productId`)
+- [ ] `wishlistStore` syncs with the server; migrate localStorage items once on login
+- [ ] `Notification` model + `/api/notifications` (GET, PATCH `/:id/read`, PATCH `/read-all`, DELETE `/:id`)
+- [ ] `notificationStore` loads from the API; NotificationBell polls (sockets come in Day 11)
+
+## Pre-deploy
+- [ ] All env vars set; secrets are not the example values
+- [ ] `prisma migrate deploy` run
+- [ ] Health checks green for server, AI service, Postgres, Redis, storage
+- [ ] Rollback steps known (`Rollback.md`)

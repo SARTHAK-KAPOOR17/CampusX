@@ -10,7 +10,7 @@ const sanitizePlainText = (value) => {
     .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
     .replace(/<[^>]*>/g, '')
     .replace(/javascript:/gi, '')
-    .replace(/on\w+\s*=/gi, '')
+    .replace(/\bon\w+\s*=/gi, '') // \b keeps words like "Condition=" intact
     .trim();
 };
 

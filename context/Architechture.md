@@ -1,0 +1,67 @@
+# Architechture.md — CampusX system map
+
+## Services (docker-compose)
+| Service | Tech | Port | Status |
+|---|---|---|---|
+| `client` | React 18 + Vite + Tailwind | 5173 | Live |
+| `server` | Node 20 + Express + Prisma | 5000 | Live |
+| `ai-service` | FastAPI (Python 3.11) | 8000 | **Only `/health`** |
+| `postgres` | PostgreSQL (tsvector + pg_trgm) | 5432 | Live |
+| `redis` | Redis (cache, rate limit) | 6379 | Live |
+| `minio` | S3-compatible storage | 9000 | Live |
+| kafka, qdrant, prometheus, grafana | — | — | **Not added yet** |
+
+```
+client ──HTTP/axios (+401 refresh interceptor)──> server ──Prisma──> postgres
+                                                  ├─ ioredis ──> redis
+                                                  ├─ S3 SDK ──> minio / S3 / R2
+                                                  └─ (planned) HTTP ──> ai-service
+```
+
+## Server layout (`server/src`)
+```
+app.js           express app; mounts routes under /api/*
+index.js         boots the server and cron
+config/          index.js (env), db.js (Prisma client)
+middleware/      auth.js (authenticate, requireRole, requireVerifiedStudent)
+                 security.js (helmet, cors, rate limits) · validator.js · errorHandler.js
+modules/<name>/  <name>.routes.js · .controller.js · .service.js · .validators.js
+services/        cache/ (Redis fail-open) · images/ (sharp pipeline) · storage/ (S3 abstraction)
+jobs/            expireListings.js (hourly cron)
+utils/           AppError · asyncHandler · logger (pino) · mailer · response · sanitize · userFormatter
+prisma/          schema.prisma + migrations (day2 … day7b)
+tests/           Jest + Supertest (auth, googleAuth, health, images, products, search, users, verification)
+```
+Rule: routes → controller → service → Prisma. Business logic lives in the service only.
+
+## API routes (mounted in `app.js`)
+| Prefix | Module | Key endpoints |
+|---|---|---|
+| `/api/health` | health | GET `/` |
+| `/api/auth` | auth | `/config` `/signup` `/login` `/google` `/refresh` `/logout` `/logout-all` `/set-password` `/me` |
+| `/api/verification` | verification | POST `/request` · POST `/confirm` · GET `/status` |
+| `/api/users` | users | GET+PATCH `/me/profile` · POST `/me/avatar` · GET `/:id` |
+| `/api/categories` | categories | GET `/` |
+| `/api/products` | products + product-images | GET `/` `/mine` `/:id` · POST `/` · PATCH `/:id` · POST `/:id/publish` · PATCH `/:id/status` · POST `/:id/images` · PATCH `/:id/images/order` · DELETE `/:id/images/:imageId` · DELETE `/:id` |
+| `/api/search` | search | GET `/suggest` `/popular` |
+| `/api/admin` | admin | GET `/users` · PATCH `/users/:id/role` `/users/:id/status` `/products/:id/status` |
+
+## Client layout (`client/src`)
+```
+App.jsx       routes + silent refresh on boot
+pages/        Landing, Login, Signup, Verification, Dashboard, Profile, PublicProfile,
+              Marketplace, ProductDetail, Sell (+/sell/:id/edit), MyListings,
+              Wishlist, Notifications, About, Privacy, Safety, Terms
+components/   Header, Navbar, Footer, MobileBottomNav, NotificationBell, ThemeToggle,
+              SearchBarAutocomplete, ProductImageUploader, SmartImage, badges, ui/*
+store/        authStore (in-memory token) · wishlistStore (localStorage!) · notificationStore (client only)
+services/api.js  axios instance + refresh interceptor + API wrappers
+context/ThemeContext.jsx  light / dark / system
+lib/motion.js  Framer Motion variants · styles/tokens.css  theme tokens
+```
+
+## Planned additions (see Roadmap.md)
+- `modules/wishlist`, `modules/notifications`, `modules/chat` (Socket.IO), `modules/offers`, `modules/reviews`, `modules/reports`, `modules/payments` (+ invoice PDF)
+- `services/events` (Kafka producer/consumer), `services/ai` (HTTP client to ai-service)
+- `ai-service/app/routers/` for categorize, price and moderation
+- `/metrics` (prom-client) + Prometheus + Grafana in docker-compose

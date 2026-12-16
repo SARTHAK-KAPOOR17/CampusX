@@ -1,0 +1,52 @@
+# Dependencies.md — Packages and services
+
+Don't add a package if an existing one already does the job. Note every new dependency here with the reason.
+
+## Server (`server/package.json`, Node ≥ 20)
+| Package | Used for |
+|---|---|
+| express 4, cors, helmet, cookie-parser | HTTP + security headers |
+| express-validator 7 | input validation (`*.validators.js`) |
+| express-rate-limit 7 + rate-limit-redis 4 | rate limiting |
+| @prisma/client 5 / prisma 5 (dev) | ORM + migrations |
+| jsonwebtoken 9, bcryptjs 3 | access tokens, password hashing |
+| google-auth-library 11 | Google ID token verification |
+| ioredis 6 | cache, popular searches |
+| @aws-sdk/client-s3, @aws-sdk/s3-request-presigner | storage (MinIO/S3/R2) |
+| multer 2, sharp 0.35 | uploads + image processing |
+| nodemailer 10 | OTP email |
+| node-cron 4 | listing expiry job |
+| pino 9, pino-http, pino-pretty | logging |
+| dotenv | env loading |
+| jest 29, supertest 7, cross-env, nodemon (dev) | tests + dev server |
+
+## Client (`client/package.json`)
+| Package | Used for |
+|---|---|
+| react 18, react-dom, react-router-dom 7 | UI + routing |
+| zustand 5 | state (auth, wishlist, notifications) |
+| axios | API client + refresh interceptor |
+| framer-motion 14 | animations (LazyMotion + domAnimation) |
+| lucide-react | icons |
+| react-hot-toast | toasts |
+| @fontsource/inter | font |
+| tailwindcss 3, postcss, autoprefixer, vite 6, @vitejs/plugin-react (dev) | build + styling |
+| vitest, @testing-library/react, jest-dom, jsdom (dev) | client tests |
+
+## AI service (`ai-service/requirements.txt`, Python 3.11)
+fastapi, uvicorn[standard], pydantic 2, pydantic-settings, python-dotenv
+
+## Infrastructure (docker-compose)
+postgres · redis · minio · server · client · ai-service
+
+## Planned (add only when the day comes)
+| Day | Package / service | Why |
+|---|---|---|
+| 9 | eslint, eslint-plugin-react, eslint-plugin-react-hooks | real lint (B-07) |
+| 11 | socket.io (server), socket.io-client (client), @socket.io/redis-adapter | chat |
+| 14 | httpx + an LLM SDK (ai-service) | categorize / price |
+| 15 | kafkajs + kafka (KRaft) container | event bus |
+| 17 | gateway SDK (D-18), pdfkit | payments + invoice PDF |
+| 18 | prom-client; prometheus + grafana containers | metrics |
+| 19 | qdrant container, CLIP model (optional) | visual search |
+| 20 | @playwright/test, k6, swagger-ui-express | e2e, load, API docs |

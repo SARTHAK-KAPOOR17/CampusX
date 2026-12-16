@@ -209,6 +209,12 @@ describe('Auth & RBAC Integration Suite', () => {
       expect(refresh1.statusCode).toBe(200);
       const token2 = extractCookies(refresh1).refreshToken.value;
 
+      // Move token1's revocation outside the 10s multi-tab grace window
+      await prisma.refreshToken.update({
+        where: { tokenHash: crypto.createHash('sha256').update(token1).digest('hex') },
+        data: { revokedAt: new Date(Date.now() - 60 * 1000) },
+      });
+
       // Reuse already-revoked token1 -> triggers compromise detection
       const reuseRes = await request(app)
         .post('/api/auth/refresh')
@@ -221,6 +227,27 @@ describe('Auth & RBAC Integration Suite', () => {
         .post('/api/auth/refresh')
         .set('Cookie', [`refreshToken=${token2}`]);
       expect(token2Res.statusCode).toBe(401);
+    });
+
+    it('should reject a just-rotated token without revoking other sessions (two tabs refreshing at once)', async () => {
+      const email = trackEmail(`tabs_${Date.now()}${TEST_DOMAIN}`);
+      const signupRes = await request(app).post('/api/auth/signup').send({
+        name: 'Two Tabs',
+        email,
+        password: STRONG_PASSWORD,
+      });
+      const token1 = extractCookies(signupRes).refreshToken.value;
+
+      const tabA = await request(app).post('/api/auth/refresh').set('Cookie', [`refreshToken=${token1}`]);
+      expect(tabA.statusCode).toBe(200);
+      const token2 = extractCookies(tabA).refreshToken.value;
+
+      const tabB = await request(app).post('/api/auth/refresh').set('Cookie', [`refreshToken=${token1}`]);
+      expect(tabB.statusCode).toBe(401);
+      expect(tabB.body.message).not.toMatch(/reuse detected/i);
+
+      const stillValid = await request(app).post('/api/auth/refresh').set('Cookie', [`refreshToken=${token2}`]);
+      expect(stillValid.statusCode).toBe(200);
     });
   });
 

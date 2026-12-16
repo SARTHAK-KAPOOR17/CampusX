@@ -10,6 +10,7 @@ const cache = require('../../services/cache');
 const logger = require('../../utils/logger');
 const AppError = require('../../utils/AppError');
 const { formatUserWithAvatar } = require('../../utils/userFormatter');
+const { sanitizePlainText } = require('../../utils/sanitize');
 
 const USER_PUBLIC_SELECT = {
   id: true,
@@ -40,6 +41,8 @@ const sanitizeUser = (user) => {
   const { passwordHash, ...safeUser } = user;
   return safeUser;
 };
+
+const REFRESH_REUSE_GRACE_MS = 10 * 1000;
 
 const hashToken = (rawToken) => {
   return crypto.createHash('sha256').update(rawToken).digest('hex');
@@ -85,7 +88,7 @@ const signup = async ({ name, email, password, userAgent = null, ip = null }) =>
 
   const user = await prisma.user.create({
     data: {
-      name: name.trim(),
+      name: sanitizePlainText(name),
       email: normalizedEmail,
       passwordHash,
       role: 'STUDENT',
@@ -173,6 +176,14 @@ const refresh = async ({ rawRefreshToken, userAgent = null, ip = null }) => {
 
   if (!existingToken) {
     throw new AppError('Invalid refresh token.', 401);
+  }
+
+  // Two tabs refreshing at once: the loser sends a token rotated moments ago. Reject it, but don't treat it as theft.
+  if (
+    existingToken.revokedAt !== null &&
+    Date.now() - existingToken.revokedAt.getTime() < REFRESH_REUSE_GRACE_MS
+  ) {
+    throw new AppError('Refresh token was just rotated. Please retry.', 401);
   }
 
   // Reuse detection: a previously revoked token was presented again
@@ -389,7 +400,7 @@ const googleAuth = async ({ credential, userAgent = null, ip = null }) => {
       // Create new Google user
       user = await prisma.user.create({
         data: {
-          name: (payload.name && payload.name.trim()) || normalizedEmail.split('@')[0],
+          name: sanitizePlainText(payload.name) || normalizedEmail.split('@')[0],
           email: normalizedEmail,
           googleId,
           authProvider: 'GOOGLE',
@@ -443,13 +454,23 @@ const googleAuth = async ({ credential, userAgent = null, ip = null }) => {
 /**
  * Sets or updates password for an authenticated user.
  */
-const setPassword = async ({ userId, password }) => {
+const setPassword = async ({ userId, password, currentPassword, rawRefreshToken = null }) => {
   const user = await prisma.user.findUnique({
     where: { id: userId },
   });
 
   if (!user) {
     throw new AppError('User not found.', 404);
+  }
+
+  // Replacing an existing password needs the old one, so a stolen access token can't take the account.
+  if (user.passwordHash) {
+    const isCurrentValid = currentPassword
+      ? await bcrypt.compare(currentPassword, user.passwordHash)
+      : false;
+    if (!isCurrentValid) {
+      throw new AppError('Current password is incorrect.', 400);
+    }
   }
 
   const passwordHash = await bcrypt.hash(password, config.bcryptRounds);
@@ -459,6 +480,16 @@ const setPassword = async ({ userId, password }) => {
     data: {
       passwordHash,
     },
+  });
+
+  // Log out every other session; keep the one that made the change.
+  await prisma.refreshToken.updateMany({
+    where: {
+      userId,
+      revokedAt: null,
+      ...(rawRefreshToken ? { tokenHash: { not: hashToken(rawRefreshToken) } } : {}),
+    },
+    data: { revokedAt: new Date() },
   });
 
   await cache.del(`auth:user:${userId}`);

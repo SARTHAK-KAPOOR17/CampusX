@@ -1,0 +1,65 @@
+# DIFFS.md — What changed, by day
+
+Read this instead of `git log` or scanning files. Add one entry per merged PR (newest at top).
+
+## Entry template
+```
+### Day N — <title> (PR #NN, <date>)
+- Server: <modules/files added or changed>
+- Client: <pages/components/stores>
+- DB: <migration name + what it adds>
+- Env: <new vars>
+- Tests: <files>
+- Notes: <gotchas>
+```
+
+---
+
+### Fix — Auth security (PR #71, 2026-12-16)
+- Server: `config/index.js` throws in production without `JWT_ACCESS_SECRET`; `auth.service.js` `setPassword` needs `currentPassword` when a password exists and revokes other sessions; `refresh` has a 10 s grace window for just-rotated tokens; removed global `xssProtectionMiddleware` from `middleware/security.js`; `utils/sanitize.js` regex now `\bon\w+=`; signup/Google names sanitized.
+- Env: `docker-compose.yml` no longer defaults `JWT_ACCESS_SECRET`.
+- Tests: `tests/sanitize.test.js` (new), multi-tab refresh test in `auth.test.js`, current-password checks in `googleAuth.test.js`. 59/59 passing.
+- Notes: also added `AGENTS.md`, `CLAUDE.md`, `context/`. Fixes B-15…B-18.
+
+### Day 8 — UI-2 (PR #65)
+- Client: rebuilt Marketplace (hero, category tiles, Flipkart-style filter sidebar/drawer), ProductDetail (gallery + lightbox, sticky buy box, seller card, similar items), Dashboard (profile completeness, tabs), Profile, Wishlist, Notifications, MyListings (status tabs), Sell (stepper, live preview, drag-drop). Added `wishlistStore` (localStorage), `notificationStore` (client only), toasts, OG tags, a11y pass.
+- Server: demo seed script `npm run seed:demo` (~24 `[DEMO]` listings, 3 verified sellers, dev-only; `-- --clean` removes them).
+- Notes: introduced B-01, B-02, B-05, B-06.
+
+### Day 7B — Google Sign-In + animations (PR #48)
+- Server: `POST /api/auth/google`, `GET /api/auth/config`, `/set-password`; account linking; auto-verify Chitkara Google accounts.
+- Client: `GoogleSignInButton`, `lib/motion.js`, route transitions, card hover, notification bell pop, `prefers-reduced-motion`.
+- DB: `day7b_google_auth` (`googleId`, `authProvider`, nullable `passwordHash`).
+- Env: `GOOGLE_CLIENT_ID`, `GOOGLE_AUTO_VERIFY_COLLEGE`, `VITE_GOOGLE_CLIENT_ID`.
+
+### Day 6 — Search, filters, Redis (PR #43)
+- Server: `modules/search`, `services/cache`, Redis rate limiting, 60s auth cache.
+- DB: `day6_search_indexes` (`searchVector` tsvector, GIN indexes, pg_trgm).
+- Env: `REDIS_URL`, `REDIS_PASSWORD`, `*_CACHE_TTL_SECONDS`.
+
+### Day 5B — Chitkara-only verification (PR #35)
+- Server: verification restricted to `chitkara.edu.in`; `fix:college-emails` script.
+- Client: email hint on the verification page.
+
+### Day 5 — Images + storage (PR #33)
+- Server: `services/storage` (S3 abstraction), `services/images` (sharp), `modules/product-images`.
+- DB: `day5_images_storage` (`ProductImage`, `User.avatarKey`).
+- Env: `STORAGE_*`, `CDN_BASE_URL`, `SIGNED_URL_EXPIRY_SECONDS`.
+
+### Day 4 — Marketplace core (PR #26)
+- Server: `modules/products`, `modules/categories`, state machine, `jobs/expireListings.js`.
+- DB: `day4_marketplace_core` (`Category`, `Product`, enums).
+- Env: `LISTING_EXPIRY_DAYS`, `ENABLE_CRON`.
+
+### Day 3 — Verification + profiles (PR #20)
+- Server: `modules/verification`, `modules/users`, `utils/mailer.js`, `utils/sanitize.js`.
+- DB: `day3_verification_profiles` (`EmailOtp`, profile fields).
+- Env: `ALLOWED_COLLEGE_DOMAINS`, `OTP_EXPIRY_MINUTES`, `SMTP_*`.
+
+### Day 2 — Auth + RBAC (PR #14)
+- Server: `modules/auth`, `modules/admin`, `middleware/auth.js`.
+- DB: `day2_auth_rbac` (`User`, `RefreshToken`, `Role`).
+- Env: `JWT_*`, `BCRYPT_ROUNDS`, `ADMIN_*`.
+
+### Day 1 — Foundation (PR #1)
+- Monorepo, Express app, health module, Vite client, FastAPI skeleton, Dockerfiles, docker-compose, CI.

@@ -1,0 +1,38 @@
+# Flow.md — How requests and features flow
+
+## 1. Request pipeline (server)
+`helmet → cors → body limit → cookieParser → pino-http → rate limit (Redis) → route → validate() → authenticate? → requireRole / requireVerifiedStudent? → controller → service → Prisma / cache → response util → errorHandler`
+
+## 2. Auth
+- **Signup/Login** → bcrypt check → issue access JWT (15m, returned in body) + refresh token (random, SHA-256 hash stored in `refresh_tokens`, sent as httpOnly cookie, 7d).
+- **Refresh** → `/api/auth/refresh` with the cookie → old token revoked, new pair issued. If a revoked token is reused, revoke **all** of that user's tokens.
+- **Client** → token held in Zustand memory. On a 401 the axios interceptor calls `/refresh` once and retries. `App.jsx` runs a silent refresh on boot.
+- **Google** → client gets an ID token from Google Identity Services → `POST /api/auth/google` → server verifies it with `google-auth-library` → links or creates the user → auto-verifies `@chitkara.edu.in`.
+
+## 3. Student verification
+`POST /verification/request {collegeEmail}` → domain must be `chitkara.edu.in` → 6-digit OTP hashed into `email_otps` (10 min, attempt limit) → email via Nodemailer (console in dev) → `POST /verification/confirm {otp}` → `isVerifiedStudent = true`, `verifiedAt` set.
+
+## 4. Listing lifecycle
+```
+DRAFT --publish--> ACTIVE <--> RESERVED --> SOLD
+                     |  (cron, LISTING_EXPIRY_DAYS) --> EXPIRED
+ACTIVE/RESERVED --moderator--> UNDER_REVIEW
+```
+Owner transitions: DRAFT→ACTIVE (publish), ACTIVE→RESERVED/SOLD, RESERVED→ACTIVE/SOLD. Moderator: →UNDER_REVIEW. Cron `jobs/expireListings.js` runs hourly. Delete is a soft delete (`deletedAt`).
+
+## 5. Image upload
+multer (memory) → magic-byte check → sharp: strip EXIF/GPS → 3 WebP sizes + ~20px blur → `services/storage` put → `product_images` row (position, isPrimary) → client gets presigned or CDN URLs.
+
+## 6. Search
+`GET /api/products?q&filters&sort` → tsvector match (title A, tags B, description C) → if few results, pg_trgm similarity fallback → filters (category, price, condition, status) → sort with `id` as tie-breaker → cached in Redis (versioned key). `/search/suggest` gives autocomplete; `/search/popular` is backed by Redis `search:popular`.
+
+## 7. Cache invalidation
+Product create/update/status/delete → bump version key → old list keys become unreachable. Auth cache (60s) is invalidated right away on role or status change.
+
+## 8. Planned flows (not built)
+- **Chat:** Socket.IO connect with the JWT → join room `conv:<id>` → `message:send` → save to `messages` → emit to room → notification if the receiver is offline.
+- **Offer:** buyer `POST /offers` → seller accept/counter/decline → on accept, listing → RESERVED with a hold timer → SOLD or back to ACTIVE.
+- **Review:** after SOLD, buyer and seller can each review once → recalculate `ratingAverage`/`ratingCount` in the same transaction.
+- **Events:** service emits a Kafka event → consumers handle notifications, audit log and AI jobs.
+- **AI:** on listing create → server calls `ai-service /categorize` and `/price` → suggestions shown in the Sell stepper. Moderation runs before publish.
+- **Payment + invoice:** checkout → gateway (D-18) → webhook → `payments` row → PDF invoice → email.

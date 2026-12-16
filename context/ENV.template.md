@@ -1,0 +1,71 @@
+# ENV.template.md — Environment variables
+
+Real values go in `.env` (never committed). Keep `*.env.example` in sync with this file.
+⚠️ Change every `change-me`, the admin password and the Redis password in production.
+
+## Server (`server/.env`)
+| Var | Example | Purpose |
+|---|---|---|
+| PORT | 5000 | API port |
+| NODE_ENV | development | env |
+| DATABASE_URL | postgresql://campusx_user:***@localhost:5432/campusx_db?schema=public | Postgres |
+| CORS_ORIGIN | http://localhost:5173,http://localhost:3000 | allowed origins |
+| RATE_LIMIT_WINDOW_MS / RATE_LIMIT_MAX | 900000 / 100 | global limit |
+| AUTH_RATE_LIMIT_WINDOW_MS / AUTH_RATE_LIMIT_MAX | 900000 / 20 | auth limit |
+| BODY_LIMIT | 10mb | body size |
+| LOG_LEVEL | info | pino |
+| JWT_ACCESS_SECRET | 64+ random chars | access token signing |
+| JWT_ACCESS_EXPIRES_IN | 15m | |
+| JWT_REFRESH_EXPIRES_DAYS | 7 | |
+| BCRYPT_ROUNDS | 12 | |
+| ADMIN_NAME / ADMIN_EMAIL / ADMIN_PASSWORD | — | seed admin |
+| ALLOWED_COLLEGE_DOMAINS | chitkara.edu.in | **must stay this** |
+| OTP_EXPIRY_MINUTES | 10 | |
+| SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS | — / 587 | email (empty = console in dev) |
+| EMAIL_FROM | CampusX <noreply@…> | |
+| LISTING_EXPIRY_DAYS | 60 | cron |
+| ENABLE_CRON | true | |
+| STORAGE_ENDPOINT | http://localhost:9000 | MinIO/S3/R2 |
+| STORAGE_PUBLIC_ENDPOINT | — | public URL base |
+| STORAGE_REGION / STORAGE_BUCKET | us-east-1 / campusx-media | |
+| STORAGE_ACCESS_KEY / STORAGE_SECRET_KEY | — | |
+| STORAGE_FORCE_PATH_STYLE | true | MinIO needs true |
+| CDN_BASE_URL | — | optional CDN |
+| SIGNED_URL_EXPIRY_SECONDS | 900 | |
+| REDIS_PASSWORD / REDIS_URL | — / redis://:***@127.0.0.1:6379 | |
+| CACHE_DEFAULT_TTL_SECONDS | 60 | |
+| AUTH_CACHE_TTL_SECONDS | 60 | |
+| CATEGORIES_CACHE_TTL_SECONDS | 3600 | |
+| POPULAR_CACHE_TTL_SECONDS | 300 | |
+| SUGGEST_CACHE_TTL_SECONDS | 60 | |
+| PRODUCT_DETAIL_CACHE_TTL_SECONDS | 30 | |
+| GOOGLE_CLIENT_ID | — | Google ID token audience |
+| GOOGLE_AUTO_VERIFY_COLLEGE | true | |
+
+## Client (`client/.env`)
+| Var | Example |
+|---|---|
+| VITE_API_URL | http://localhost:5000 |
+| VITE_AI_SERVICE_URL | http://localhost:8000 |
+| VITE_GOOGLE_CLIENT_ID | — |
+
+## AI service (`ai-service/.env`)
+| Var | Example |
+|---|---|
+| PORT / HOST | 8000 / 0.0.0.0 |
+| ENV | development |
+| APP_NAME | CampusX AI Microservice |
+| CORS_ORIGINS | http://localhost:5173,http://localhost:3000,http://localhost:5000 |
+
+## Planned (add when the feature is built)
+| Var | Day | Purpose |
+|---|---|---|
+| SOCKET_CORS_ORIGIN | 11 | Socket.IO origins |
+| OFFER_HOLD_HOURS | 12 | reserve timer |
+| AI_SERVICE_URL, AI_SERVICE_TOKEN, ENABLE_AI | 14 | server → AI calls |
+| LLM_API_KEY, LLM_MODEL (ai-service) | 14 | LLM provider |
+| KAFKA_BROKERS, KAFKA_CLIENT_ID, ENABLE_KAFKA | 15 | events |
+| PAYMENT_KEY_ID, PAYMENT_KEY_SECRET, PAYMENT_WEBHOOK_SECRET | 17 | gateway (D-18) |
+| METRICS_ENABLED, GRAFANA_ADMIN_PASSWORD | 18 | observability |
+| WHATSAPP_TOKEN, WHATSAPP_PHONE_ID, ENABLE_WHATSAPP | 19 | WhatsApp (D-19) |
+| QDRANT_URL | 19 | visual search |

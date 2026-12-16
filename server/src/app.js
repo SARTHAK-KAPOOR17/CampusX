@@ -15,7 +15,7 @@ const searchRoutes = require('./modules/search/search.routes');
 
 const app = express();
 
-// Apply security middleware (Helmet, CORS, rate-limit, XSS, body limits)
+// Apply security middleware (Helmet, CORS, rate-limit, body limits)
 setupSecurityMiddleware(app);
 
 // Parse HTTP-only cookies for refresh token flows
