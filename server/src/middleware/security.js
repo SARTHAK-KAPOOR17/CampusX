@@ -11,38 +11,6 @@ const logger = require('../utils/logger');
 const { errorResponse } = require('../utils/response');
 
 /**
- * Custom XSS Sanitizer: strips script tags and dangerous HTML entities recursively
- */
-const sanitizeXss = (obj) => {
-  if (!obj || typeof obj !== 'object') {
-    if (typeof obj === 'string') {
-      return obj
-        .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-        .replace(/on\w+\s*=/gi, '')
-        .replace(/javascript:/gi, '');
-    }
-    return obj;
-  }
-
-  if (Array.isArray(obj)) {
-    return obj.map(sanitizeXss);
-  }
-
-  const sanitized = {};
-  for (const [key, value] of Object.entries(obj)) {
-    sanitized[key] = sanitizeXss(value);
-  }
-  return sanitized;
-};
-
-const xssProtectionMiddleware = (req, res, next) => {
-  if (req.body) req.body = sanitizeXss(req.body);
-  if (req.query) req.query = sanitizeXss(req.query);
-  if (req.params) req.params = sanitizeXss(req.params);
-  next();
-};
-
-/**
  * Express-rate-limit Store backed by RedisStore for multi-instance sharing,
  * failing open automatically to an internal MemoryStore whenever Redis is unavailable.
  */
@@ -204,13 +172,11 @@ const setupSecurityMiddleware = (app) => {
   app.use(cors(corsOptions));
   app.use(express.json({ limit: config.bodyLimit }));
   app.use(express.urlencoded({ extended: true, limit: config.bodyLimit }));
-  app.use(xssProtectionMiddleware);
   app.use('/api', limiter);
 };
 
 module.exports = {
   setupSecurityMiddleware,
-  xssProtectionMiddleware,
   ResilientRedisRateLimitStore,
   createRateLimiter,
   limiter,
