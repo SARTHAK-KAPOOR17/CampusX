@@ -15,6 +15,12 @@ Read this instead of `git log` or scanning files. Add one entry per merged PR (n
 
 ---
 
+### Fix — Light-theme accents, dev rate limits, demo images (PR #74, 2026-12-16)
+- Client: 222 pastel accent text classes (`text-*-200/300/400`) now darker in light theme with the pastel kept as `dark:` (B-28).
+- Server: `prisma/seedDemo.js` uploads demo images through the real image pipeline, valid blur placeholders, working `escapeXml`, no duplicate listings on re-run (B-30); `--clean` only removes the three demo sellers (B-31).
+- Env: `server/.env.example` dev limits `RATE_LIMIT_MAX=1000`, `AUTH_RATE_LIMIT_MAX=200`; production defaults in code unchanged (B-29). Existing local `.env` files need the same two numbers.
+- Notes: to repair an existing dev DB, run `npm run seed:demo -- --clean` then `npm run seed:demo`.
+
 ### Day 9 — Fix pass (PR #73, 2026-12-16)
 - Client: design tokens (`tokens.css`, `tailwind.config.js`, Button/Avatar); 833 `slate-*` classes and 108 `text-white` on plain surfaces mapped to `cx-*` tokens (B-05); Sales/Purchases/Offers/History dashboard tabs hidden (B-06); missing imports that crashed Dashboard/Product/Profile added (B-26); `CategoryStrip` hook order (B-27); Dashboard listings loading/error state wired; dead code removed.
 - Tooling: ESLint 9 (client, + react, react-hooks) and ESLint 10 (server) flat configs; `npm run lint` is real in both and clean (B-07). Vendor `manualChunks` in `vite.config.js` (B-10).
