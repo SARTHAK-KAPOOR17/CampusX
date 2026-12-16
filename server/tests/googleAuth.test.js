@@ -476,6 +476,25 @@ describe('Google Auth Integration Suite (Day 7B)', () => {
 
       expect(emailLoginRes.statusCode).toBe(200);
       expect(emailLoginRes.body.data.user.email).toBe(email);
+
+      // 7. Replacing an existing password requires the current one
+      const noCurrentRes = await request(app)
+        .post('/api/auth/set-password')
+        .set('Authorization', `Bearer ${accessToken}`)
+        .send({ password: 'Takeover123!' });
+      expect(noCurrentRes.statusCode).toBe(400);
+
+      const wrongCurrentRes = await request(app)
+        .post('/api/auth/set-password')
+        .set('Authorization', `Bearer ${accessToken}`)
+        .send({ password: 'Takeover123!', currentPassword: 'WrongPass123!' });
+      expect(wrongCurrentRes.statusCode).toBe(400);
+
+      const rightCurrentRes = await request(app)
+        .post('/api/auth/set-password')
+        .set('Authorization', `Bearer ${accessToken}`)
+        .send({ password: 'Rotated123!', currentPassword: newPassword });
+      expect(rightCurrentRes.statusCode).toBe(200);
     });
   });
 });
