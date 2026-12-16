@@ -1,0 +1,69 @@
+# MODELS.md — Data models (Prisma, `server/prisma/schema.prisma`)
+
+## Enums
+- `Role`: STUDENT · MODERATOR · ADMIN
+- `AuthProvider`: LOCAL · GOOGLE
+- `Condition`: NEW · LIKE_NEW · GOOD · FAIR · USED
+- `ListingStatus`: DRAFT · ACTIVE · RESERVED · SOLD · EXPIRED · UNDER_REVIEW
+
+## Current models
+**User** (`users`): id (uuid), name, email (unique), passwordHash?, googleId? (unique), authProvider, emailVerified, role, isActive, collegeEmail? (unique), isVerifiedStudent, verifiedAt?, avatarKey?, course?, branch?, year?, bio? (300), ratingAverage (0), ratingCount (0), createdAt, updatedAt → refreshTokens[], emailOtps[], products[]
+
+**RefreshToken** (`refresh_tokens`): id, userId → User (cascade), tokenHash (unique), expiresAt, revokedAt?, userAgent?, ip?, createdAt · idx userId
+
+**EmailOtp** (`email_otps`): id, userId → User (cascade), collegeEmail, otpHash, expiresAt, attempts, consumedAt?, createdAt · idx userId, collegeEmail
+
+**Category** (`categories`): id, name (unique), slug (unique), description?, createdAt → products[]
+
+**Product** (`products`): id, sellerId → User (cascade), categoryId? → Category (restrict), title (120), description? (2000), price? Decimal(10,2), condition?, status (DRAFT), isNegotiable (true), viewCount, tags String[], publishedAt?, expiresAt?, soldAt?, deletedAt? (soft delete), searchVector tsvector, createdAt, updatedAt → images[]
+Indexes: sellerId, categoryId, status, price, createdAt, (status, categoryId, price), (status, publishedAt) + GIN on searchVector and trigram (raw SQL migration).
+
+**ProductImage** (`product_images`): id, productId → Product (cascade), storageKey, position, isPrimary, width, height, sizeBytes, blurDataUrl, createdAt · idx productId
+
+## Planned models (draft — confirm before migrating)
+```prisma
+model WishlistItem {            // Day 10
+  userId String; productId String; createdAt DateTime @default(now())
+  @@id([userId, productId])
+}
+model Notification {            // Day 10
+  id String @id @default(uuid()); userId String
+  type String                   // MESSAGE | OFFER | PRICE_DROP | REVIEW | SYSTEM
+  title String; body String?; link String?
+  readAt DateTime?; createdAt DateTime @default(now())
+  @@index([userId, readAt])
+}
+model Conversation {            // Day 11 — one per (product, buyer)
+  id String @id @default(uuid()); productId String; buyerId String; sellerId String
+  lastMessageAt DateTime?; createdAt DateTime @default(now())
+  @@unique([productId, buyerId])
+}
+model Message {                 // Day 11
+  id String @id @default(uuid()); conversationId String; senderId String
+  body String @db.VarChar(2000); readAt DateTime?; createdAt DateTime @default(now())
+  @@index([conversationId, createdAt])
+}
+enum OfferStatus { PENDING COUNTERED ACCEPTED DECLINED EXPIRED WITHDRAWN }
+model Offer {                   // Day 12
+  id String @id @default(uuid()); productId String; buyerId String
+  amount Decimal @db.Decimal(10,2); status OfferStatus @default(PENDING)
+  parentOfferId String?         // counter chain
+  holdUntil DateTime?; createdAt DateTime @default(now()); updatedAt DateTime @updatedAt
+}
+model Review {                  // Day 13 — one per reviewer per product
+  id String @id @default(uuid()); productId String; reviewerId String; revieweeId String
+  rating Int; comment String? @db.VarChar(500); createdAt DateTime @default(now())
+  @@unique([productId, reviewerId])
+}
+model Report {                  // Day 13
+  id String @id @default(uuid()); reporterId String
+  targetType String; targetId String; reason String; status String @default("OPEN")
+  createdAt DateTime @default(now())
+}
+model Payment {                 // Day 17
+  id String @id @default(uuid()); productId String; buyerId String; sellerId String
+  amount Decimal @db.Decimal(10,2); gatewayOrderId String @unique; gatewayPaymentId String?
+  status String; invoiceNumber String? @unique; invoiceKey String?; createdAt DateTime @default(now())
+}
+```
+Rule: when a model ships, move it from "Planned" to "Current" and note the migration name.
