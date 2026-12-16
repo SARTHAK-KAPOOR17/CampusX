@@ -61,7 +61,7 @@ export const WishlistPage = () => {
               {soldOrUnavailableItems.length > 0 && (
                 <>
                   {' '}•{' '}
-                  <span className="text-amber-400">{soldOrUnavailableItems.length} unavailable</span>
+                  <span className="text-amber-600 dark:text-amber-400">{soldOrUnavailableItems.length} unavailable</span>
                 </>
               )}
             </p>
@@ -182,7 +182,7 @@ const WishlistCard = ({ item, index, onRemove, onToggleWishlist, isAvailable }) 
 
           {isSoldOrReserved && (
             <div className="absolute inset-0 bg-cx-surface/60 flex items-center justify-center">
-              <span className="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-medium border border-rose-500/30">
+              <span className="px-3 py-1 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300 text-xs font-medium border border-rose-500/30">
                 {item.status === 'SOLD' ? 'Sold' : item.status === 'RESERVED' ? 'Reserved' : 'Expired'}
               </span>
             </div>
@@ -207,7 +207,7 @@ const WishlistCard = ({ item, index, onRemove, onToggleWishlist, isAvailable }) 
               type="button"
               onClick={(e) => onRemove(item.id, e)}
               aria-label="Remove from wishlist"
-              className="w-8 h-8 rounded-full bg-rose-500/20 hover:bg-rose-600/20 border border-rose-500/30 flex items-center justify-center transition text-rose-400 hover:text-rose-300"
+              className="w-8 h-8 rounded-full bg-rose-500/20 hover:bg-rose-600/20 border border-rose-500/30 flex items-center justify-center transition text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300"
             >
               <Trash2 className="w-4 h-4" />
             </button>
@@ -215,7 +215,7 @@ const WishlistCard = ({ item, index, onRemove, onToggleWishlist, isAvailable }) 
         </div>
 
         <div className="p-3.5 space-y-1.5">
-          <span className="text-[10px] font-medium text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
+          <span className="text-[10px] font-medium text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
             {item.category?.name || 'Listing'}
           </span>
           <Link
@@ -224,7 +224,7 @@ const WishlistCard = ({ item, index, onRemove, onToggleWishlist, isAvailable }) 
           >
             {item.title}
           </Link>
-          <p className="text-sm font-extrabold text-emerald-400">
+          <p className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
             ₹{Number(item.price || 0).toLocaleString('en-IN')}
           </p>
         </div>
@@ -236,7 +236,7 @@ const WishlistCard = ({ item, index, onRemove, onToggleWishlist, isAvailable }) 
         </span>
         <Link
           to={`/products/${item.id}`}
-          className="text-[11px] font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1"
+          className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-1"
         >
           View <ArrowRight className="w-3 h-3" />
         </Link>

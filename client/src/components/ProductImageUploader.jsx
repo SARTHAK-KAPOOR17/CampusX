@@ -181,9 +181,9 @@ export const ProductImageUploader = ({
 
         <div className="flex flex-col items-center gap-2">
           {busy ? (
-            <Loader2 className="w-8 h-8 text-blue-400 animate-spin" />
+            <Loader2 className="w-8 h-8 text-blue-600 dark:text-blue-400 animate-spin" />
           ) : (
-            <UploadCloud className="w-8 h-8 text-blue-400" />
+            <UploadCloud className="w-8 h-8 text-blue-600 dark:text-blue-400" />
           )}
           <p className="text-sm font-medium text-cx-text">
             {remainingSlots <= 0
@@ -205,7 +205,7 @@ export const ProductImageUploader = ({
                 style={{ width: `${uploadProgress}%` }}
               />
             </div>
-            <p className="text-[11px] font-mono text-blue-300">Uploading... {uploadProgress}%</p>
+            <p className="text-[11px] font-mono text-blue-700 dark:text-blue-300">Uploading... {uploadProgress}%</p>
           </div>
         )}
       </div>
@@ -213,9 +213,9 @@ export const ProductImageUploader = ({
       {localError && (
         <div
           role="alert"
-          className="flex items-start gap-2 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs"
+          className="flex items-start gap-2 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs"
         >
-          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
           <span>{localError}</span>
         </div>
       )}

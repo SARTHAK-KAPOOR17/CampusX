@@ -110,7 +110,7 @@ export const MyListingsPage = () => {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-cx-text flex items-center gap-2.5">
-              <Package className="w-7 h-7 text-amber-400" />
+              <Package className="w-7 h-7 text-amber-600 dark:text-amber-400" />
               My Listings
             </h1>
             <p className="text-sm text-cx-text-muted mt-1">
@@ -149,7 +149,7 @@ export const MyListingsPage = () => {
         </div>
 
         {error && (
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm">
+          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm">
             {error}
           </div>
         )}
@@ -199,7 +199,7 @@ export const MyListingsPage = () => {
           variant="danger"
         >
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30">
+            <div className="p-2 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
@@ -259,7 +259,7 @@ const MyListingCard = ({ item, isBusy, onPublish, onStatusChange, onDelete }) =>
 
           <Link
             to={`/products/${item.id}`}
-            className="block font-bold text-lg text-cx-text hover:text-blue-300 transition truncate"
+            className="block font-bold text-lg text-cx-text hover:text-blue-700 dark:hover:text-blue-300 transition truncate"
           >
             {item.title}
           </Link>
@@ -272,7 +272,7 @@ const MyListingCard = ({ item, isBusy, onPublish, onStatusChange, onDelete }) =>
             </span>
             <span className="text-xs text-cx-text-subtle">• {item.viewCount} views</span>
             {item.isNegotiable && (
-              <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-medium border border-amber-500/30">
+              <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-medium border border-amber-500/30">
                 Negotiable
               </span>
             )}
@@ -309,7 +309,7 @@ const MyListingCard = ({ item, isBusy, onPublish, onStatusChange, onDelete }) =>
             type="button"
             disabled={isBusy}
             onClick={() => onStatusChange(item, 'RESERVED')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-semibold transition"
           >
             <Bookmark className="w-3.5 h-3.5" />
             Reserve
@@ -321,7 +321,7 @@ const MyListingCard = ({ item, isBusy, onPublish, onStatusChange, onDelete }) =>
             type="button"
             disabled={isBusy}
             onClick={() => onStatusChange(item, 'ACTIVE')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Make Active
@@ -333,7 +333,7 @@ const MyListingCard = ({ item, isBusy, onPublish, onStatusChange, onDelete }) =>
             type="button"
             disabled={isBusy}
             onClick={() => onStatusChange(item, 'SOLD')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition"
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
             Sold

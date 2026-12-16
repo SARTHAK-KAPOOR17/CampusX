@@ -75,7 +75,7 @@ export const SignupPage = () => {
     <div className="max-w-md mx-auto px-4 py-12">
       <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-8 shadow-xl space-y-6">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center justify-center mx-auto">
             <UserPlus className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-bold text-cx-text">Create your account</h1>
@@ -88,9 +88,9 @@ export const SignupPage = () => {
             initial="initial"
             animate="animate"
             role="alert"
-            className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"
+            className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm"
           >
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
             <span>{serverError}</span>
           </m.div>
         )}
@@ -123,7 +123,7 @@ export const SignupPage = () => {
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cx-surface/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
-            {fieldErrors.name && <p className="mt-1 text-xs text-rose-400">{fieldErrors.name}</p>}
+            {fieldErrors.name && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{fieldErrors.name}</p>}
           </div>
 
           <div>
@@ -142,7 +142,7 @@ export const SignupPage = () => {
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cx-surface/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
-            {fieldErrors.email && <p className="mt-1 text-xs text-rose-400">{fieldErrors.email}</p>}
+            {fieldErrors.email && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{fieldErrors.email}</p>}
           </div>
 
           <div>
@@ -161,7 +161,7 @@ export const SignupPage = () => {
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cx-surface/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
-            {fieldErrors.password && <p className="mt-1 text-xs text-rose-400">{fieldErrors.password}</p>}
+            {fieldErrors.password && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{fieldErrors.password}</p>}
           </div>
 
           <div>
@@ -181,7 +181,7 @@ export const SignupPage = () => {
               />
             </div>
             {fieldErrors.confirmPassword && (
-              <p className="mt-1 text-xs text-rose-400">{fieldErrors.confirmPassword}</p>
+              <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{fieldErrors.confirmPassword}</p>
             )}
           </div>
 
@@ -197,7 +197,7 @@ export const SignupPage = () => {
 
         <p className="text-center text-xs text-cx-text-muted">
           Already have an account?{' '}
-          <Link to="/login" className="text-blue-400 hover:text-blue-300 font-semibold">
+          <Link to="/login" className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-semibold">
             Sign in
           </Link>
         </p>

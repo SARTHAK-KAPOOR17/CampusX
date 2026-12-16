@@ -24,11 +24,11 @@ export const NotificationsPage = () => {
 
   const getNotificationIcon = (type) => {
     switch (type) {
-      case 'LISTING_SOLD': return <CheckCircle2 className="w-4 h-4 text-emerald-400" />;
-      case 'LISTING_RESERVED': return <Bookmark className="w-4 h-4 text-amber-400" />;
-      case 'OFFER_RECEIVED': return <Tag className="w-4 h-4 text-blue-400" />;
-      case 'MESSAGE': return <MessageSquare className="w-4 h-4 text-indigo-400" />;
-      case 'VERIFICATION': return <Shield className="w-4 h-4 text-blue-400" />;
+      case 'LISTING_SOLD': return <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />;
+      case 'LISTING_RESERVED': return <Bookmark className="w-4 h-4 text-amber-600 dark:text-amber-400" />;
+      case 'OFFER_RECEIVED': return <Tag className="w-4 h-4 text-blue-600 dark:text-blue-400" />;
+      case 'MESSAGE': return <MessageSquare className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
+      case 'VERIFICATION': return <Shield className="w-4 h-4 text-blue-600 dark:text-blue-400" />;
       case 'SYSTEM': return <AlertCircle className="w-4 h-4 text-cx-text-muted" />;
       default: return <Bell className="w-4 h-4 text-cx-text-muted" />;
     }
@@ -61,7 +61,7 @@ export const NotificationsPage = () => {
             </h1>
             <p className="text-sm text-cx-text-muted mt-1">
               {notifications.length} notification{notifications.length !== 1 ? 's' : ''}
-              {unreadCount > 0 && <span className="text-amber-400 ml-2">• {unreadCount} unread</span>}
+              {unreadCount > 0 && <span className="text-amber-600 dark:text-amber-400 ml-2">• {unreadCount} unread</span>}
             </p>
           </div>
 
@@ -91,7 +91,7 @@ export const NotificationsPage = () => {
             type="button"
             onClick={() => setFilter('unread')}
             className={`px-4 py-2 text-xs font-semibold rounded-lg transition ${
-              filter === 'unread' ? 'bg-rose-600/20 text-rose-300' : 'text-cx-text-muted hover:text-cx-text'
+              filter === 'unread' ? 'bg-rose-600/20 text-rose-700 dark:text-rose-300' : 'text-cx-text-muted hover:text-cx-text'
             }`}
           >
             Unread {unreadCount > 0 && <span className="ml-1 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px]">{unreadCount}</span>}
@@ -157,7 +157,7 @@ const NotificationItem = ({ notification, icon, typeLabel, onMarkAsRead, onDismi
             {!notification.read && (
               <button
                 onClick={onMarkAsRead}
-                className="text-xs text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1"
+                className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium flex items-center gap-1"
               >
                 <CheckCircle2 className="w-3 h-3" />
                 Mark as read
@@ -165,7 +165,7 @@ const NotificationItem = ({ notification, icon, typeLabel, onMarkAsRead, onDismi
             )}
             <button
               onClick={onDismiss}
-              className="text-xs text-cx-text-subtle hover:text-rose-400 font-medium flex items-center gap-1"
+              className="text-xs text-cx-text-subtle hover:text-rose-600 dark:hover:text-rose-400 font-medium flex items-center gap-1"
             >
               <X className="w-3 h-3" />
               Dismiss

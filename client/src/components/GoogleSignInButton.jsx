@@ -118,7 +118,7 @@ export const GoogleSignInButton = ({ redirectTo = '/dashboard', onAvailabilityCh
   return (
     <div className="w-full flex flex-col items-center justify-center space-y-2">
       {loadError && (
-        <p className="text-xs text-rose-400 text-center">{loadError}</p>
+        <p className="text-xs text-rose-600 dark:text-rose-400 text-center">{loadError}</p>
       )}
       <div
         ref={containerRef}

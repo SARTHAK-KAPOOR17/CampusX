@@ -192,7 +192,7 @@ export const ProductDetailPage = () => {
   if (error || !product) {
     return (
       <div className="max-w-lg mx-auto my-16 p-8 rounded-2xl bg-cx-surface-raised/80 border border-rose-500/30 text-center space-y-4">
-        <AlertCircle className="w-10 h-10 text-rose-400 mx-auto" />
+        <AlertCircle className="w-10 h-10 text-rose-600 dark:text-rose-400 mx-auto" />
         <h2 className="text-xl font-bold text-cx-text">Listing Unavailable</h2>
         <p className="text-sm text-cx-text-muted">{error || 'Listing not found.'}</p>
         <Link
@@ -345,7 +345,7 @@ export const ProductDetailPage = () => {
                 <ListingStatusBadge status={product.status} />
                 <ConditionBadge condition={product.condition} />
                 {product.isNegotiable && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-medium">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-medium">
                     <Tag className="w-3.5 h-3.5" />
                     Negotiable
                   </span>
@@ -353,7 +353,7 @@ export const ProductDetailPage = () => {
                 {product.category && (
                   <Link
                     to={`/marketplace?category=${product.category.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2.5 py-0.5 rounded-full hover:text-blue-200 transition"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2.5 py-0.5 rounded-full hover:text-blue-800 dark:hover:text-blue-200 transition"
                   >
                     <Tag className="w-3.5 h-3.5" />
                     {product.category.name}
@@ -381,7 +381,7 @@ export const ProductDetailPage = () => {
                   onClick={handleToggleWishlist}
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-semibold transition shrink-0 ${
                     isSaved
-                      ? 'bg-rose-500/15 border-rose-500/30 text-rose-300'
+                      ? 'bg-rose-500/15 border-rose-500/30 text-rose-700 dark:text-rose-300'
                       : 'bg-cx-surface-raised border-cx-border text-cx-text-muted hover:text-cx-text'
                   }`}
                 >
@@ -445,25 +445,25 @@ export const ProductDetailPage = () => {
           {/* Safety Tips & Report */}
           <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-4 sm:p-6 space-y-4">
             <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30">
-              <h3 className="text-sm font-bold text-amber-300 flex items-center gap-2">
+              <h3 className="text-sm font-bold text-amber-700 dark:text-amber-300 flex items-center gap-2">
                 <AlertCircle className="w-4 h-4" />
                 Safety Tips
               </h3>
               <ul className="mt-2 space-y-1.5 text-sm text-cx-text-muted">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <span>Meet in well-lit, public campus areas (library, student union, cafeteria)</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <span>Inspect the item thoroughly before handing over payment</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <span>Never make advance payments or deposits to reserve items</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <span>Use CampusX chat to keep communication on platform</span>
                 </li>
               </ul>
@@ -472,7 +472,7 @@ export const ProductDetailPage = () => {
             <div className="flex items-center justify-between pt-4 border-t border-cx-border/60">
               <Link
                 to={`/report/${product.id}`}
-                className="text-sm text-cx-text-muted hover:text-rose-400 transition flex items-center gap-1.5"
+                className="text-sm text-cx-text-muted hover:text-rose-600 dark:hover:text-rose-400 transition flex items-center gap-1.5"
               >
                 <Flag className="w-4 h-4" />
                 Report this listing
@@ -497,12 +497,12 @@ export const ProductDetailPage = () => {
               <h2 className="text-lg font-bold text-cx-text flex items-center gap-2">
                 {similarProducts.length > 0 ? (
                   <>
-                    <Tag className="w-5 h-5 text-blue-400" />
+                    <Tag className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                     Similar items
                   </>
                 ) : (
                   <>
-                    <User className="w-5 h-5 text-blue-400" />
+                    <User className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                     More from this seller
                   </>
                 )}
@@ -555,7 +555,7 @@ export const ProductDetailPage = () => {
                         <RotateCcw className="w-4 h-4" /> Relist
                       </DropdownItem>
                     )}
-                    <DropdownItem onClick={() => handleOwnerAction('delete')} className="text-rose-400">
+                    <DropdownItem onClick={() => handleOwnerAction('delete')} className="text-rose-600 dark:text-rose-400">
                       <AlertCircle className="w-4 h-4" /> Delete
                     </DropdownItem>
                   </Dropdown>
@@ -634,7 +634,7 @@ export const ProductDetailPage = () => {
                 <div className="flex items-center gap-1.5 text-xs text-cx-text-muted mt-1">
                   {hasRatings ? (
                     <>
-                      <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                      <Star className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 fill-amber-400" />
                       <span>{avgRating.toFixed(1)}</span>
                       <span className="text-cx-text-subtle">({product.seller?.ratingCount} reviews)</span>
                     </>
@@ -674,7 +674,7 @@ export const ProductDetailPage = () => {
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-cx-surface/95 backdrop-blur border-t border-cx-border p-4 safe-area-bottom">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <div className="flex-1">
-            <Price amount={product.price} className="text-xl font-black text-emerald-400" />
+            <Price amount={product.price} className="text-xl font-black text-emerald-600 dark:text-emerald-400" />
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <Tooltip content="Coming soon">
@@ -826,7 +826,7 @@ const MarketplaceCard = ({ product, index, isInWishlist, onToggleWishlist }) => 
 
           <div className="p-3 sm:p-4 space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-md">
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-700 dark:text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-md">
                 <Tag className="w-3 h-3" />
                 {product.category?.name || 'General'}
               </span>
@@ -839,7 +839,7 @@ const MarketplaceCard = ({ product, index, isInWishlist, onToggleWishlist }) => 
             <div className="flex items-baseline gap-2">
               <Price amount={product.price} className="text-lg sm:text-xl font-extrabold" />
               {product.isNegotiable && (
-                <span className="text-[11px] font-medium text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-medium text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
                   Negotiable
                 </span>
               )}

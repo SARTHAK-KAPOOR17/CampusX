@@ -101,7 +101,7 @@ export const SellPage = () => {
     return (
       <div className="max-w-lg mx-auto px-4 py-16">
         <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-amber-500/30 p-8 text-center space-y-4 shadow-xl">
-          <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center mx-auto">
             <ShieldAlert className="w-6 h-6" />
           </div>
           <h1 className="text-xl font-bold text-cx-text">Student Verification Required</h1>
@@ -352,7 +352,7 @@ export const SellPage = () => {
         <div className="bg-cx-surface/50 border-b border-cx-border/60 px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center justify-center">
                 <PlusCircle className="w-5 h-5" />
               </div>
               <div>
@@ -363,7 +363,7 @@ export const SellPage = () => {
             {isEditMode && (
               <Link
                 to={`/products/${id}`}
-                className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1"
+                className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-1"
               >
                 <Eye className="w-3.5 h-3.5" />
                 View Listing
@@ -418,9 +418,9 @@ export const SellPage = () => {
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm mb-6"
+              className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm mb-6"
             >
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
               <span>{error}</span>
             </div>
           )}
@@ -477,7 +477,7 @@ export const SellPage = () => {
                             htmlFor="sell-title"
                             className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                           >
-                            Title <span className="text-rose-400">*</span>
+                            Title <span className="text-rose-600 dark:text-rose-400">*</span>
                           </label>
                           <input
                             id="sell-title"
@@ -492,7 +492,7 @@ export const SellPage = () => {
                             }`}
                           />
                           {getFieldError('title') && (
-                            <p className="mt-1 text-xs text-rose-400">{getFieldError('title')}</p>
+                            <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{getFieldError('title')}</p>
                           )}
                         </div>
 
@@ -502,7 +502,7 @@ export const SellPage = () => {
                               htmlFor="sell-category"
                               className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                             >
-                              Category <span className="text-rose-400">*</span>
+                              Category <span className="text-rose-600 dark:text-rose-400">*</span>
                             </label>
                             <select
                               id="sell-category"
@@ -521,7 +521,7 @@ export const SellPage = () => {
                               ))}
                             </select>
                             {getFieldError('category') && (
-                              <p className="mt-1 text-xs text-rose-400">{getFieldError('category')}</p>
+                              <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{getFieldError('category')}</p>
                             )}
                           </div>
 
@@ -530,7 +530,7 @@ export const SellPage = () => {
                               htmlFor="sell-condition"
                               className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                             >
-                              Condition <span className="text-rose-400">*</span>
+                              Condition <span className="text-rose-600 dark:text-rose-400">*</span>
                             </label>
                             <select
                               id="sell-condition"
@@ -548,7 +548,7 @@ export const SellPage = () => {
                               ))}
                             </select>
                             {getFieldError('condition') && (
-                              <p className="mt-1 text-xs text-rose-400">{getFieldError('condition')}</p>
+                              <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{getFieldError('condition')}</p>
                             )}
                           </div>
                         </div>
@@ -576,7 +576,7 @@ export const SellPage = () => {
                             }`}
                           />
                           {getFieldError('description') && (
-                            <p className="mt-1 text-xs text-rose-400">{getFieldError('description')}</p>
+                            <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{getFieldError('description')}</p>
                           )}
                         </div>
 
@@ -618,7 +618,7 @@ export const SellPage = () => {
                               htmlFor="sell-price"
                               className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                             >
-                              Price (₹) <span className="text-rose-400">*</span>
+                              Price (₹) <span className="text-rose-600 dark:text-rose-400">*</span>
                             </label>
                             <div className="relative">
                               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-cx-text-muted">₹</span>
@@ -637,7 +637,7 @@ export const SellPage = () => {
                               />
                             </div>
                             {getFieldError('price') && (
-                              <p className="mt-1 text-xs text-rose-400">{getFieldError('price')}</p>
+                              <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{getFieldError('price')}</p>
                             )}
                           </div>
 
@@ -662,7 +662,7 @@ export const SellPage = () => {
                           <div className="flex items-baseline gap-2">
                             <Price amount={price ? Number(price) : null} className="text-2xl font-black" />
                             {isNegotiable && price && (
-                              <span className="text-xs font-medium text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                              <span className="text-xs font-medium text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
                                 Negotiable
                               </span>
                             )}
@@ -706,7 +706,7 @@ export const SellPage = () => {
                             <p className="font-medium text-cx-text flex items-baseline gap-2">
                               <Price amount={price ? Number(price) : null} className="text-xl font-extrabold" />
                               {isNegotiable && price && (
-                                <span className="text-xs font-medium text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                                <span className="text-xs font-medium text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
                                   Negotiable
                                 </span>
                               )}
@@ -831,7 +831,7 @@ export const SellPage = () => {
 
                     {isEditMode && existingStatus !== 'DRAFT' && (
                       <div className="absolute top-2 right-2">
-                        <span className="px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-medium border border-emerald-500/30">
+                        <span className="px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-medium border border-emerald-500/30">
                           Live
                         </span>
                       </div>
@@ -850,14 +850,14 @@ export const SellPage = () => {
                     <div className="flex items-baseline gap-2">
                       <Price amount={previewData.price} className="text-xl font-extrabold" />
                       {previewData.isNegotiable && previewData.price && (
-                        <span className="text-xs font-medium text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                        <span className="text-xs font-medium text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
                           Negotiable
                         </span>
                       )}
                     </div>
 
                     <div className="flex items-center gap-1.5 text-xs text-cx-text-muted">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">
                         <Tag className="w-3 h-3" />
                         {previewData.category?.name || 'Select category'}
                       </span>
@@ -873,24 +873,24 @@ export const SellPage = () => {
                 {/* Tips Card */}
                 <div className="p-4 rounded-xl bg-cx-surface/50 border border-cx-border/50 space-y-2">
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted flex items-center gap-1.5">
-                    <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
+                    <ShieldAlert className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                     Tips for Better Sales
                   </h4>
                   <ul className="space-y-1.5 text-xs text-cx-text-muted">
                     <li className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                       Clear, well-lit photos sell 3x faster
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                       Mention pickup location on campus
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                       Be honest about condition
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                       Respond quickly to buyer messages
                     </li>
                   </ul>

@@ -54,7 +54,7 @@ export const LoginPage = () => {
     <div className="max-w-md mx-auto px-4 py-14">
       <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-8 shadow-xl space-y-6">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center justify-center mx-auto">
             <LogIn className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-bold text-cx-text">Welcome back</h1>
@@ -67,9 +67,9 @@ export const LoginPage = () => {
             initial="initial"
             animate="animate"
             role="alert"
-            className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"
+            className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm"
           >
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
             <span>{displayError}</span>
           </m.div>
         )}
@@ -134,7 +134,7 @@ export const LoginPage = () => {
 
         <p className="text-center text-xs text-cx-text-muted">
           Don&apos;t have an account?{' '}
-          <Link to="/signup" className="text-blue-400 hover:text-blue-300 font-semibold">
+          <Link to="/signup" className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-semibold">
             Create one
           </Link>
         </p>

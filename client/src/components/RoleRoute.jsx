@@ -23,12 +23,12 @@ export const RoleRoute = ({ allowedRoles = [], children }) => {
   if (!allowedRoles.includes(user?.role)) {
     return (
       <div className="max-w-lg mx-auto my-16 p-8 rounded-2xl bg-cx-surface-raised/70 border border-rose-500/30 text-center space-y-4">
-        <div className="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 flex items-center justify-center mx-auto">
+        <div className="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 flex items-center justify-center mx-auto">
           <ShieldAlert className="w-6 h-6" />
         </div>
         <h2 className="text-xl font-bold text-cx-text">Access Denied</h2>
         <p className="text-sm text-cx-text-muted">
-          Your current role (<span className="font-mono text-rose-300">{user?.role}</span>) does not
+          Your current role (<span className="font-mono text-rose-700 dark:text-rose-300">{user?.role}</span>) does not
           have permission to view this page. Required: {allowedRoles.join(' or ')}.
         </p>
         <Link

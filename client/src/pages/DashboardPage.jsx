@@ -147,9 +147,9 @@ export const DashboardPage = () => {
       {!user?.isVerifiedStudent && (
         <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+            <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <div>
-              <h2 className="text-sm font-bold text-amber-200">
+              <h2 className="text-sm font-bold text-amber-800 dark:text-amber-200">
                 Verify your university email to unlock your Student Badge
               </h2>
               <p className="text-xs text-amber-200/80 mt-0.5">
@@ -188,7 +188,7 @@ export const DashboardPage = () => {
                 <h1 className="text-2xl font-bold text-cx-text">{user?.name}</h1>
                 {user?.isVerifiedStudent && <VerifiedBadge compact />}
                 {user?.authProvider === 'GOOGLE' && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/25 text-xs font-semibold">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/25 text-xs font-semibold">
                     <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
                       <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                       <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
@@ -222,7 +222,7 @@ export const DashboardPage = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">
               <Shield className="w-3.5 h-3.5" />
               ROLE: {user?.role}
             </span>
@@ -286,7 +286,7 @@ export const DashboardPage = () => {
                     <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted">
                       Account & Verification
                     </span>
-                    <p className="text-sm font-medium text-emerald-400 flex items-center gap-1.5">
+                    <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                       <UserCheck className="w-4 h-4" />
                       {user?.isVerifiedStudent
                         ? `Verified (${user?.collegeEmail})`
@@ -312,7 +312,7 @@ export const DashboardPage = () => {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-1">
                   <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
                     <span className="text-xs text-cx-text-muted flex items-center gap-1.5">
-                      <Package className="w-3.5 h-3.5 text-blue-400" /> Active Listings
+                      <Package className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" /> Active Listings
                     </span>
                     <div className="text-2xl font-bold text-cx-text">
                       <AnimatedCounter value={summary?.listingsByStatus?.ACTIVE || 0} duration={600} />
@@ -321,7 +321,7 @@ export const DashboardPage = () => {
 
                   <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
                     <span className="text-xs text-cx-text-muted flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Sold
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> Sold
                     </span>
                     <div className="text-2xl font-bold text-cx-text">
                       <AnimatedCounter value={summary?.listingsByStatus?.SOLD || 0} duration={600} />
@@ -330,7 +330,7 @@ export const DashboardPage = () => {
 
                   <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
                     <span className="text-xs text-cx-text-muted flex items-center gap-1.5">
-                      <Eye className="w-3.5 h-3.5 text-indigo-400" /> Total Views
+                      <Eye className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" /> Total Views
                     </span>
                     <div className="text-2xl font-bold text-cx-text">
                       <AnimatedCounter value={summary?.totalViews || 0} duration={600} />
@@ -339,7 +339,7 @@ export const DashboardPage = () => {
 
                   <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
                     <span className="text-xs text-cx-text-muted flex items-center gap-1.5">
-                      <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-500" /> Wishlist
+                      <Heart className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 fill-rose-500" /> Wishlist
                     </span>
                     <div className="text-2xl font-bold text-cx-text">
                       <AnimatedCounter value={summary?.wishlistCount || 0} duration={600} />
@@ -353,7 +353,7 @@ export const DashboardPage = () => {
                     to="/sell"
                     className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 hover:border-blue-500/50 transition text-center"
                   >
-                    <PlusCircle className="w-6 h-6 text-blue-400 mx-auto mb-2" />
+                    <PlusCircle className="w-6 h-6 text-blue-600 dark:text-blue-400 mx-auto mb-2" />
                     <p className="text-sm font-medium text-cx-text">Create Listing</p>
                     <p className="text-xs text-cx-text-muted">Sell something on campus</p>
                   </Link>
@@ -361,7 +361,7 @@ export const DashboardPage = () => {
                     to="/marketplace"
                     className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 hover:border-emerald-500/50 transition text-center"
                   >
-                    <Store className="w-6 h-6 text-emerald-400 mx-auto mb-2" />
+                    <Store className="w-6 h-6 text-emerald-600 dark:text-emerald-400 mx-auto mb-2" />
                     <p className="text-sm font-medium text-cx-text">Browse Marketplace</p>
                     <p className="text-xs text-cx-text-muted">Find great deals</p>
                   </Link>
@@ -369,7 +369,7 @@ export const DashboardPage = () => {
                     to="/profile"
                     className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 hover:border-indigo-500/50 transition text-center"
                   >
-                    <Settings className="w-6 h-6 text-indigo-400 mx-auto mb-2" />
+                    <Settings className="w-6 h-6 text-indigo-600 dark:text-indigo-400 mx-auto mb-2" />
                     <p className="text-sm font-medium text-cx-text">Edit Profile</p>
                     <p className="text-xs text-cx-text-muted">Update your information</p>
                   </Link>
@@ -393,7 +393,7 @@ export const DashboardPage = () => {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="text-lg font-bold text-cx-text flex items-center gap-2">
-                    <Package className="w-5 h-5 text-amber-400" />
+                    <Package className="w-5 h-5 text-amber-600 dark:text-amber-400" />
                     Your Listings
                   </h2>
                   <Link
@@ -423,7 +423,7 @@ export const DashboardPage = () => {
                 </div>
 
                 {listingsError && (
-                  <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm">
+                  <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm">
                     {listingsError}
                   </div>
                 )}
@@ -468,7 +468,7 @@ export const DashboardPage = () => {
 
                                 <Link
                                   to={`/products/${item.id}`}
-                                  className="block font-bold text-lg text-cx-text hover:text-blue-300 transition truncate"
+                                  className="block font-bold text-lg text-cx-text hover:text-blue-700 dark:hover:text-blue-300 transition truncate"
                                 >
                                   {item.title}
                                 </Link>
@@ -523,7 +523,7 @@ export const DashboardPage = () => {
                                       console.error(err);
                                     }
                                   }}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold transition"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-semibold transition"
                                 >
                                   <Bookmark className="w-3.5 h-3.5" />
                                   Reserve
@@ -542,7 +542,7 @@ export const DashboardPage = () => {
                                       console.error(err);
                                     }
                                   }}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition"
                                 >
                                   <CheckCircle2 className="w-3.5 h-3.5" />
                                   Sold
@@ -612,7 +612,7 @@ export const DashboardPage = () => {
                   </h2>
                   <Link
                     to="/marketplace"
-                    className="text-xs text-blue-400 hover:text-blue-300 transition flex items-center gap-1"
+                    className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition flex items-center gap-1"
                   >
                     <span>Browse Marketplace</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -654,7 +654,7 @@ export const DashboardPage = () => {
                             )}
                             {(item.status === 'SOLD' || item.status === 'RESERVED') && (
                               <div className="absolute inset-0 bg-cx-surface/60 flex items-center justify-center">
-                                <span className="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-medium border border-rose-500/30">
+                                <span className="px-3 py-1 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300 text-xs font-medium border border-rose-500/30">
                                   {item.status === 'SOLD' ? 'Sold' : 'Reserved'}
                                 </span>
                               </div>
@@ -675,13 +675,13 @@ export const DashboardPage = () => {
                           </div>
 
                           <div className="p-3.5 space-y-1.5">
-                            <span className="text-[10px] font-medium text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
+                            <span className="text-[10px] font-medium text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
                               {item.category?.name || 'Listing'}
                             </span>
                             <h3 className="text-xs font-bold text-cx-text line-clamp-1 group-hover:text-blue-300 transition">
                               {item.title}
                             </h3>
-                            <p className="text-sm font-extrabold text-emerald-400">
+                            <p className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
                               ₹{Number(item.price || 0).toLocaleString('en-IN')}
                             </p>
                           </div>
@@ -693,7 +693,7 @@ export const DashboardPage = () => {
                           </span>
                           <Link
                             to={`/products/${item.id}`}
-                            className="text-[11px] font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1"
+                            className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-1"
                           >
                             View <ArrowRight className="w-3 h-3" />
                           </Link>
@@ -760,7 +760,7 @@ export const DashboardPage = () => {
             <m.button
               whileTap={tapFeedback.whileTap}
               onClick={handleLogoutAll}
-              className="px-4 py-2 rounded-xl bg-cx-surface/80 hover:bg-rose-950 text-cx-text-muted hover:text-rose-200 border border-cx-border text-sm font-medium transition"
+              className="px-4 py-2 rounded-xl bg-cx-surface/80 hover:bg-rose-950 text-cx-text-muted hover:text-rose-800 dark:hover:text-rose-200 border border-cx-border text-sm font-medium transition"
             >
               Logout All Devices
             </m.button>
@@ -781,11 +781,11 @@ const NotificationsPanel = ({ notifications, unreadCount, markAsRead, removeNoti
 
   const getNotificationIcon = (type) => {
     switch (type) {
-      case 'LISTING_SOLD': return <CheckCircle2 className="w-4 h-4 text-emerald-400" />;
-      case 'LISTING_RESERVED': return <Bookmark className="w-4 h-4 text-amber-400" />;
-      case 'OFFER_RECEIVED': return <Tag className="w-4 h-4 text-blue-400" />;
-      case 'MESSAGE': return <MessageSquare className="w-4 h-4 text-indigo-400" />;
-      case 'VERIFICATION': return <Shield className="w-4 h-4 text-blue-400" />;
+      case 'LISTING_SOLD': return <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />;
+      case 'LISTING_RESERVED': return <Bookmark className="w-4 h-4 text-amber-600 dark:text-amber-400" />;
+      case 'OFFER_RECEIVED': return <Tag className="w-4 h-4 text-blue-600 dark:text-blue-400" />;
+      case 'MESSAGE': return <MessageSquare className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
+      case 'VERIFICATION': return <Shield className="w-4 h-4 text-blue-600 dark:text-blue-400" />;
       case 'SYSTEM': return <AlertCircle className="w-4 h-4 text-cx-text-muted" />;
       default: return <Bell className="w-4 h-4 text-cx-text-muted" />;
     }
@@ -811,7 +811,7 @@ const NotificationsPanel = ({ notifications, unreadCount, markAsRead, removeNoti
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-bold text-cx-text flex items-center gap-2">
           <Bell className="w-5 h-5" />
-          Notifications {unreadCount > 0 && <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 text-xs font-bold">{unreadCount}</span>}
+          Notifications {unreadCount > 0 && <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold">{unreadCount}</span>}
         </h2>
         <div className="flex items-center gap-2">
           <button
@@ -856,14 +856,14 @@ const NotificationsPanel = ({ notifications, unreadCount, markAsRead, removeNoti
                     {!notification.read && (
                       <button
                         onClick={() => markAsRead(notification.id)}
-                        className="text-xs text-blue-400 hover:text-blue-300 font-medium"
+                        className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium"
                       >
                         Mark as read
                       </button>
                     )}
                     <button
                       onClick={() => removeNotification(notification.id)}
-                      className="text-xs text-cx-text-subtle hover:text-rose-400 font-medium"
+                      className="text-xs text-cx-text-subtle hover:text-rose-600 dark:hover:text-rose-400 font-medium"
                     >
                       Dismiss
                     </button>

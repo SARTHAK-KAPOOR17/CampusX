@@ -8,7 +8,7 @@ export const HealthCard = ({ serverHealth, aiHealth, loading, onRefresh, lastChe
     <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-6 shadow-xl">
       <div className="flex items-center justify-between pb-4 border-b border-cx-border/60">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20">
+          <div className="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
             <Server className="w-5 h-5" />
           </div>
           <div>
@@ -33,7 +33,7 @@ export const HealthCard = ({ serverHealth, aiHealth, loading, onRefresh, lastChe
           <div>
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted flex items-center gap-1.5">
-                <Server className="w-3.5 h-3.5 text-blue-400" />
+                <Server className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                 Express API
               </span>
               <StatusBadge status={serverHealth?.status} />
@@ -57,7 +57,7 @@ export const HealthCard = ({ serverHealth, aiHealth, loading, onRefresh, lastChe
             </div>
           </div>
           <div className="mt-3 pt-2 border-t border-cx-border text-[11px] text-cx-text-muted">
-            Endpoint: <code className="text-blue-400">/api/health</code>
+            Endpoint: <code className="text-blue-600 dark:text-blue-400">/api/health</code>
           </div>
         </div>
 
@@ -66,7 +66,7 @@ export const HealthCard = ({ serverHealth, aiHealth, loading, onRefresh, lastChe
           <div>
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted flex items-center gap-1.5">
-                <Database className="w-3.5 h-3.5 text-indigo-400" />
+                <Database className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                 PostgreSQL DB
               </span>
               <StatusBadge status={serverHealth?.database?.status} />
@@ -88,7 +88,7 @@ export const HealthCard = ({ serverHealth, aiHealth, loading, onRefresh, lastChe
             </div>
           </div>
           <div className="mt-3 pt-2 border-t border-cx-border text-[11px] text-cx-text-muted">
-            Schema: <code className="text-indigo-400">users</code> (Placeholder Model)
+            Schema: <code className="text-indigo-600 dark:text-indigo-400">users</code> (Placeholder Model)
           </div>
         </div>
 
@@ -97,7 +97,7 @@ export const HealthCard = ({ serverHealth, aiHealth, loading, onRefresh, lastChe
           <div>
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted flex items-center gap-1.5">
-                <Cpu className="w-3.5 h-3.5 text-purple-400" />
+                <Cpu className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                 FastAPI AI Service
               </span>
               <StatusBadge status={aiHealth?.status} />
@@ -119,7 +119,7 @@ export const HealthCard = ({ serverHealth, aiHealth, loading, onRefresh, lastChe
             </div>
           </div>
           <div className="mt-3 pt-2 border-t border-cx-border text-[11px] text-cx-text-muted">
-            Endpoint: <code className="text-purple-400">:8000/health</code>
+            Endpoint: <code className="text-purple-600 dark:text-purple-400">:8000/health</code>
           </div>
         </div>
       </div>

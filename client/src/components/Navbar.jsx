@@ -61,7 +61,7 @@ export const Navbar = () => {
               to="/marketplace"
               className="text-xs sm:text-sm text-cx-text hover:text-cx-text hover:bg-cx-surface-raised px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
             >
-              <Store className="w-4 h-4 text-blue-400" />
+              <Store className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               <span className="hidden sm:inline">Marketplace</span>
             </Link>
 
@@ -69,7 +69,7 @@ export const Navbar = () => {
               to="/sell"
               className="text-xs sm:text-sm text-cx-text hover:text-cx-text hover:bg-cx-surface-raised px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
             >
-              <PlusCircle className="w-4 h-4 text-emerald-400" />
+              <PlusCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span className="hidden sm:inline">Sell</span>
             </Link>
 
@@ -79,21 +79,21 @@ export const Navbar = () => {
                   to="/my-listings"
                   className="text-xs sm:text-sm text-cx-text hover:text-cx-text hover:bg-cx-surface-raised px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
                 >
-                  <Package className="w-4 h-4 text-amber-400" />
+                  <Package className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                   <span className="hidden lg:inline">My Listings</span>
                 </Link>
                 <Link
                   to="/wishlist"
                   className="text-xs sm:text-sm text-cx-text hover:text-cx-text hover:bg-cx-surface-raised px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
                 >
-                  <Heart className="w-4 h-4 text-rose-400 fill-rose-500" />
+                  <Heart className="w-4 h-4 text-rose-600 dark:text-rose-400 fill-rose-500" />
                   <span className="hidden lg:inline">Wishlist</span>
                 </Link>
                 <Link
                   to="/notifications"
                   className="text-xs sm:text-sm text-cx-text hover:text-cx-text hover:bg-cx-surface-raised px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
                 >
-                  <Bell className="w-4 h-4 text-blue-400" />
+                  <Bell className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   <span className="hidden lg:inline">Notifications</span>
                 </Link>
               </>
@@ -120,14 +120,14 @@ export const Navbar = () => {
                 to="/dashboard"
                 className="text-xs sm:text-sm text-cx-text hover:text-cx-text bg-cx-surface-raised hover:bg-cx-border px-2.5 py-1.5 rounded-lg border border-cx-border transition flex items-center gap-1.5"
               >
-                <LayoutDashboard className="w-4 h-4 text-blue-400" />
+                <LayoutDashboard className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span className="hidden xl:inline">Dashboard</span>
               </Link>
               <Link
                 to="/profile"
                 className="text-xs sm:text-sm text-cx-text hover:text-cx-text bg-cx-surface-raised hover:bg-cx-border px-2.5 py-1.5 rounded-lg border border-cx-border transition flex items-center gap-1.5"
               >
-                <UserCircle className="w-4 h-4 text-indigo-400" />
+                <UserCircle className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span className="hidden xl:inline">Profile</span>
               </Link>
               {user?.isVerifiedStudent && <VerifiedBadge compact className="hidden xl:inline-flex" />}
