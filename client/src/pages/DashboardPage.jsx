@@ -11,7 +11,6 @@ import {
   UserCircle,
   ExternalLink,
   ArrowRight,
-  TrendingUp,
   Package,
   Users,
   Star,
@@ -124,10 +123,6 @@ export const DashboardPage = () => {
     { id: 'listings', label: 'My Listings', icon: <Package className="w-4 h-4" /> },
     { id: 'wishlist', label: `Wishlist (${wishlistItems.length})`, icon: <Heart className="w-4 h-4" /> },
     { id: 'notifications', label: `Notifications ${unreadCount > 0 ? `(${unreadCount})` : ''}`, icon: <Bell className="w-4 h-4" /> },
-    { id: 'sales', label: 'Sales', icon: <TrendingUp className="w-4 h-4" /> },
-    { id: 'purchases', label: 'Purchases', icon: <Store className="w-4 h-4" /> },
-    { id: 'offers', label: 'Offers', icon: <Tag className="w-4 h-4" /> },
-    { id: 'history', label: 'History', icon: <RotateCcw className="w-4 h-4" /> },
   ];
 
   const getStatusBadge = (status) => <ListingStatusBadge status={status} />;
@@ -724,27 +719,6 @@ export const DashboardPage = () => {
                 unreadCount={unreadCount}
                 markAsRead={markAsRead}
                 removeNotification={removeNotification}
-              />
-            </m.div>
-          )}
-
-          {/* Coming Soon Tabs */}
-          {['sales', 'purchases', 'offers', 'history'].includes(activeTab) && (
-            <m.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-              id={`panel-${activeTab}`}
-              role="tabpanel"
-              aria-labelledby={`tab-${activeTab}`}
-            >
-              <EmptyState
-                icon={<Activity className="w-12 h-12 text-cx-text-subtle" />}
-                title={`${tabs.find(t => t.id === activeTab)?.label} - Coming Soon`}
-                description="This feature is under development and will be available in a future update."
-                actions={[{ label: 'Browse Marketplace', onClick: () => navigate('/marketplace'), variant: 'secondary' }]}
               />
             </m.div>
           )}
