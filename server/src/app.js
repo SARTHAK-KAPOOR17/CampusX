@@ -12,10 +12,13 @@ const userRoutes = require('./modules/users/users.routes');
 const categoryRoutes = require('./modules/categories/categories.routes');
 const productRoutes = require('./modules/products/products.routes');
 const searchRoutes = require('./modules/search/search.routes');
+const wishlistRoutes = require('./modules/wishlist');
+const notificationRoutes = require('./modules/notifications');
+const dashboardRoutes = require('./modules/dashboard');
 
 const app = express();
 
-// Apply security middleware (Helmet, CORS, rate-limit, body limits)
+// Apply security middleware (Helmet, CORS, rate-limit, XSS, body limits)
 setupSecurityMiddleware(app);
 
 // Parse HTTP-only cookies for refresh token flows
@@ -31,6 +34,9 @@ app.use('/api/users', userRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/search', searchRoutes);
+app.use('/api/wishlist', wishlistRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 // Root route
 app.get('/', (req, res) => {

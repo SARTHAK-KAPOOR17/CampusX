@@ -37,6 +37,16 @@ enum ListingStatus {
   UNDER_REVIEW
 }
 
+enum NotificationType {
+  MESSAGE
+  OFFER
+  SALE
+  LISTING
+  TRANSACTION
+  ALERT
+  SYSTEM
+}
+
 model User {
   id                String         @id @default(uuid())
   name              String
@@ -62,6 +72,8 @@ model User {
   refreshTokens     RefreshToken[]
   emailOtps         EmailOtp[]
   products          Product[]
+  wishlistItems     WishlistItem[]
+  notifications     Notification[]
 
   @@map("users")
 }
@@ -130,6 +142,7 @@ model Product {
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
   images       ProductImage[]
+  wishlistItems WishlistItem[]
 
   @@index([sellerId])
   @@index([categoryId])
@@ -156,4 +169,33 @@ model ProductImage {
 
   @@index([productId])
   @@map("product_images")
+}
+
+model WishlistItem {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+  @@index([userId, createdAt])
+  @@index([productId])
+  @@map("wishlist_items")
+}
+
+model Notification {
+  id        String         @id @default(uuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      NotificationType
+  title     String         @db.VarChar(120)
+  body      String         @db.VarChar(300)
+  data      Json?
+  readAt    DateTime?
+  createdAt DateTime       @default(now())
+
+  @@index([userId, readAt, createdAt])
+  @@map("notifications")
 }

@@ -1,4 +1,3 @@
-// server/src/modules/search/search.service.js
 const crypto = require('crypto');
 const { prisma } = require('../../config/db');
 const config = require('../../config');
@@ -111,8 +110,33 @@ const getPopularSearches = async () => {
   });
 };
 
+/**
+ * Records an executed search term in the popular searches sorted set.
+ * Only records if totalResults > 0 (valid search with results).
+ * Deduplicates per IP + term per 60s window using Redis SET NX.
+ */
+const recordExecutedSearch = async (term, totalResults, clientIp = 'unknown') => {
+  if (!totalResults || totalResults < 1) return;
+  const normalized = String(term || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ');
+  if (!normalized || normalized.length < 2 || normalized.length > 50) return;
+  if (!/[a-z0-9]/i.test(normalized)) return;
+  if (normalized.includes('@') || /\d{9,}/.test(normalized)) return;
+
+  const ipHash = crypto.createHash('sha256').update(String(clientIp || 'unknown')).digest('hex').slice(0, 16);
+  const termHash = crypto.createHash('sha256').update(normalized).digest('hex').slice(0, 16);
+  const dedupeKey = `search:ip:${ipHash}:${termHash}`;
+  const allowed = await cache.setIfAbsent(dedupeKey, '1', 60);
+  if (!allowed) return;
+
+  await cache.zIncrBy('search:popular', normalized, 1, 200);
+};
+
 module.exports = {
   getSuggestions,
   getPopularSearches,
+  recordExecutedSearch,
   POPULAR_CACHE_KEY,
 };

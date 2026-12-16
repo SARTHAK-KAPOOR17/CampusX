@@ -12,6 +12,12 @@ const {
   formatProductImage,
   formatPrimaryImage,
 } = require('../product-images/productImages.service');
+const { recordExecutedSearch } = require('../search/search.service');
+const notifications = require('../notifications/notifications.service');
+const logger = require('../../utils/logger');
+
+// Notifications must never fail the write that caused them.
+const notify = (promise) => promise.catch((err) => logger.warn({ err: err.message }, 'Notification trigger failed'));
 
 const EDITABLE_STATUSES = ['DRAFT', 'ACTIVE', 'RESERVED'];
 const PUBLIC_VISIBLE_STATUSES = ['ACTIVE', 'RESERVED', 'SOLD'];
@@ -349,6 +355,11 @@ const updateProduct = async (productId, actorId, payload) => {
   });
 
   await invalidateProductCaches(productId);
+
+  if (existing.price !== null && updated.price !== null && Number(updated.price) < Number(existing.price)) {
+    await notify(notifications.triggerPriceDrop(productId, existing.price, updated.price));
+  }
+
   return formatProductDetail(updated);
 };
 
@@ -426,6 +437,11 @@ const updateSellerStatus = async (productId, actorId, targetStatus) => {
   });
 
   await invalidateProductCaches(productId);
+
+  if (targetStatus === 'SOLD') {
+    await notify(notifications.triggerItemSold(productId));
+  }
+
   return formatProductDetail(updated);
 };
 
@@ -443,6 +459,7 @@ const updateModeratorStatus = async (productId, targetStatus) => {
   });
 
   await invalidateProductCaches(productId);
+  await notify(notifications.triggerListingStatusChange(productId, existing.status, targetStatus));
   return formatProductDetail(updated);
 };
 
@@ -795,30 +812,6 @@ const runKeywordSearch = async (params) => {
   };
 };
 
-const shouldRecordPopularTerm = (term) => {
-  if (!term || term.length < 2 || term.length > 50) return false;
-  if (!/[a-z0-9]/i.test(term)) return false;
-  // Exclude email-like or long digit sequences (PII protection)
-  if (term.includes('@') || /\d{9,}/.test(term)) return false;
-  return true;
-};
-
-const recordExecutedSearch = async (rawTerm, totalResults, clientIp = 'unknown') => {
-  if (!totalResults || totalResults < 1) return;
-  const normalized = String(rawTerm || '')
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ');
-  if (!shouldRecordPopularTerm(normalized)) return;
-
-  const ipHash = crypto.createHash('sha256').update(String(clientIp || 'unknown')).digest('hex').slice(0, 16);
-  const termHash = crypto.createHash('sha256').update(normalized).digest('hex').slice(0, 16);
-  const allowed = await cache.setIfAbsent(`search:ip:${ipHash}:${termHash}`, '1', 60);
-  if (!allowed) return;
-
-  await cache.zIncrBy('search:popular', normalized, 1, 200);
-};
-
 /**
  * Public search, filter, sort & paginated marketplace feed (ACTIVE & RESERVED only).
  * Cached by version + normalized params hash (TTL 60s).
@@ -957,4 +950,6 @@ module.exports = {
   listPublicProducts,
   listMyProducts,
   normalizeProductQuery,
+  formatProductListItem,
+  PRODUCT_LIST_INCLUDE,
 };
