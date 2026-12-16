@@ -23,9 +23,8 @@ export const Avatar = ({ src, alt = 'Avatar', name = '', size = 'md', className 
 
   return (
     <div
-      className={`bg-gradient-to-tr from-blue-600 to-indigo-500 text-white font-bold flex items-center justify-center shadow-cx-sm select-none shrink-0 ${
-        sizes[size] || sizes.md
-      } ${className}`}
+      className={`bg-gradient-to-tr from-blue-600 to-indigo-500 text-white font-bold flex items-center justify-center shadow-cx-sm select-none shrink-0 ${sizes[size] || sizes.md
+        } ${className}`}
     >
       {initial}
     </div>

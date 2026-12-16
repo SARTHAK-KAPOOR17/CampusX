@@ -6,10 +6,22 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    host: true, // Listen on 0.0.0.0 for Docker container support
+    host: true,
   },
   preview: {
     port: 5173,
     host: true,
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-framer': ['framer-motion'],
+          'vendor-ui': ['lucide-react', 'zustand', 'axios'],
+        },
+      },
+    },
+    chunkSizeWarningLimit: 600,
   },
 });
