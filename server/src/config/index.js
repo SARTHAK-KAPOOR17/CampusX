@@ -85,4 +85,9 @@ const config = {
   },
 };
 
+// A missing secret would fall back to a public dev string anyone could sign tokens with.
+if (config.env === 'production' && !process.env.JWT_ACCESS_SECRET) {
+  throw new Error('JWT_ACCESS_SECRET must be set in production.');
+}
+
 module.exports = config;
