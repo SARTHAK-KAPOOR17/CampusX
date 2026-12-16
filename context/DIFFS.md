@@ -15,6 +15,12 @@ Read this instead of `git log` or scanning files. Add one entry per merged PR (n
 
 ---
 
+### Fix — Auth security (PR #71, 2026-12-16)
+- Server: `config/index.js` throws in production without `JWT_ACCESS_SECRET`; `auth.service.js` `setPassword` needs `currentPassword` when a password exists and revokes other sessions; `refresh` has a 10 s grace window for just-rotated tokens; removed global `xssProtectionMiddleware` from `middleware/security.js`; `utils/sanitize.js` regex now `\bon\w+=`; signup/Google names sanitized.
+- Env: `docker-compose.yml` no longer defaults `JWT_ACCESS_SECRET`.
+- Tests: `tests/sanitize.test.js` (new), multi-tab refresh test in `auth.test.js`, current-password checks in `googleAuth.test.js`. 59/59 passing.
+- Notes: also added `AGENTS.md`, `CLAUDE.md`, `context/`. Fixes B-15…B-18.
+
 ### Day 8 — UI-2 (PR #65)
 - Client: rebuilt Marketplace (hero, category tiles, Flipkart-style filter sidebar/drawer), ProductDetail (gallery + lightbox, sticky buy box, seller card, similar items), Dashboard (profile completeness, tabs), Profile, Wishlist, Notifications, MyListings (status tabs), Sell (stepper, live preview, drag-drop). Added `wishlistStore` (localStorage), `notificationStore` (client only), toasts, OG tags, a11y pass.
 - Server: demo seed script `npm run seed:demo` (~24 `[DEMO]` listings, 3 verified sellers, dev-only; `-- --clean` removes them).
