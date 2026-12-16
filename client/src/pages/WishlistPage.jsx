@@ -7,19 +7,12 @@ import {
   ArrowRight,
   PackageOpen,
   Trash2,
-  Eye,
-  RotateCcw,
 } from 'lucide-react';
-import { m, AnimatePresence } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useWishlistStore } from '../store';
-import { ConditionBadge, ListingStatusBadge } from '../components/ListingBadges';
-import { VerifiedBadge } from '../components/VerifiedBadge';
-import { SmartImage } from '../components/SmartImage';
-import { Price, formatIndianPrice } from '../components/ui/Price';
 import { EmptyState } from '../components/ui/EmptyState';
-import { Skeleton } from '../components/ui/Skeleton';
 import { toast } from 'react-hot-toast';
-import { staggerContainer, staggerItem, tapFeedback } from '../lib/motion';
+import { staggerContainer, staggerItem } from '../lib/motion';
 
 export const WishlistPage = () => {
   const navigate = useNavigate();

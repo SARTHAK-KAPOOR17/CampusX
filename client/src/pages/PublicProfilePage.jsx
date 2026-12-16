@@ -5,11 +5,10 @@ import { Star, GraduationCap, BookOpen, Calendar, AlertCircle, ArrowLeft, Packag
 import { usersApi, resolveAssetUrl } from '../services/api';
 import { VerifiedBadge } from '../components/VerifiedBadge';
 import { ConditionBadge, ListingStatusBadge } from '../components/ListingBadges';
-import { Price, formatIndianPrice } from '../components/ui/Price';
+import { Price } from '../components/ui/Price';
 import { SmartImage } from '../components/SmartImage';
 import { EmptyState } from '../components/ui/EmptyState';
 import { productsApi } from '../services/api';
-import { Skeleton } from '../components/ui/Skeleton';
 
 export const PublicProfilePage = () => {
   const { id } = useParams();

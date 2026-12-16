@@ -155,7 +155,7 @@ export const NotificationBell = ({ className = '' }) => {
                   <div className="w-10 h-10 rounded-full bg-cx-surface-raised mx-auto flex items-center justify-center mb-2 text-cx-text-muted">
                     <Bell className="w-5 h-5" />
                   </div>
-                  <p className="text-sm font-semibold text-cx-text">You're all caught up</p>
+                  <p className="text-sm font-semibold text-cx-text">You&apos;re all caught up</p>
                   <p className="text-xs text-cx-text-muted">
                     No new activity on your listings or bookmarks right now.
                   </p>

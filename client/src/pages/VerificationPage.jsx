@@ -6,7 +6,7 @@ import { m } from 'framer-motion';
 import { verificationApi } from '../services/api';
 import { useAuthStore } from '../store';
 import { VerifiedBadge } from '../components/VerifiedBadge';
-import { tapFeedback, MOTION_SPRINGS } from '../lib/motion';
+import {  MOTION_SPRINGS } from '../lib/motion';
 
 const ALLOWED_COLLEGE_DOMAIN = 'chitkara.edu.in';
 const COLLEGE_EMAIL_ERROR = 'Please use your college email ending with @chitkara.edu.in';

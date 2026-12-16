@@ -21,8 +21,7 @@ jest.setTimeout(30000);
 
 const app = require('../src/app');
 const { prisma } = require('../src/config/db');
-const { seedCategories, DEFAULT_CATEGORIES } = require('../prisma/seed');
-const { expireOverdueListings } = require('../src/jobs/expireListings');
+const { seedCategories } = require('../prisma/seed');
 
 const TEST_DOMAIN = '@wishlisttest.campusx.local';
 const STRONG_PASSWORD = 'Password123!';

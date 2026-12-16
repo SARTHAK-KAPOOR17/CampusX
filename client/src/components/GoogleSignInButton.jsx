@@ -36,7 +36,7 @@ export const GoogleSignInButton = ({ redirectTo = '/dashboard', onAvailabilityCh
   const containerRef = useRef(null);
   const [enabled, setEnabled] = useState(false);
   const [loadError, setLoadError] = useState(null);
-  const { googleLogin, isLoading } = useAuthStore();
+  const { googleLogin } = useAuthStore();
   const { googleButtonTheme } = useTheme();
   const navigate = useNavigate();
 

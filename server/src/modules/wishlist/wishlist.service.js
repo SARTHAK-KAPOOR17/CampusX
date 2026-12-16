@@ -3,9 +3,6 @@ const cache = require('../../services/cache');
 const AppError = require('../../utils/AppError');
 const { formatProductListItem, PRODUCT_LIST_INCLUDE } = require('../products/products.service');
 
-const WISHLIST_MAX_ITEMS = 200;
-const WISHLIST_IDS_CACHE_KEY = (userId) => `wishlist:ids:${userId}`;
-const WISHLIST_IDS_TTL = 300; // 5 minutes
 
 /**
  * Add a product to user's wishlist

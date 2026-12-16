@@ -6,14 +6,11 @@ import {
   UserCheck,
   Mail,
   LogOut,
-  RefreshCw,
   AlertTriangle,
   UserCircle,
   ExternalLink,
   ArrowRight,
   Package,
-  Users,
-  Star,
   Heart,
   Store,
   Activity,
@@ -22,21 +19,27 @@ import {
   CheckCircle2,
   Settings,
   Bell,
+  PlusCircle,
+  Edit3,
+  Send,
+  Bookmark,
+  Trash2,
+  Tag,
+  MessageSquare,
+  AlertCircle,
 } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 import { useAuthStore, useWishlistStore, useNotificationStore } from '../store';
-import { authApi, productsApi, usersApi, dashboardApi } from '../services/api';
+import {  productsApi,  dashboardApi, resolveAssetUrl } from '../services/api';
 import { VerifiedBadge } from '../components/VerifiedBadge';
 import { AnimatedCounter } from '../components/AnimatedCounter';
-import { Price, formatIndianPrice } from '../components/ui/Price';
 import { tapFeedback, staggerContainer, staggerItem } from '../lib/motion';
 import { EmptyState } from '../components/ui/EmptyState';
-import { Skeleton } from '../components/ui/Skeleton';
 import { ConditionBadge, ListingStatusBadge } from '../components/ListingBadges';
 import { SmartImage } from '../components/SmartImage';
 
 export const DashboardPage = () => {
-  const { user, logout, logoutAll, setAuth, accessToken } = useAuthStore();
+  const { user, logout, logoutAll } = useAuthStore();
   const { items: wishlistItems, toggle: toggleWishlist } = useWishlistStore();
   const { notifications, unreadCount, markAsRead, removeNotification } = useNotificationStore();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -48,7 +51,6 @@ export const DashboardPage = () => {
   const [listingsLoading, setListingsLoading] = useState(false);
   const [listingsError, setListingsError] = useState('');
   const [listingsStatusFilter, setListingsStatusFilter] = useState('');
-  const [syncMessage, setSyncMessage] = useState('');
   const isWishlistFirstLoad = useRef(true);
   const [profileCompleteness, setProfileCompleteness] = useState(0);
 
@@ -80,18 +82,23 @@ export const DashboardPage = () => {
       .catch(() => {});
 
     // The Listings tab manages these rows locally
+    setListingsLoading(true);
     productsApi.mine({})
       .then((res) => {
         if (active) setMyListings(res?.data?.products || []);
       })
-      .catch(() => {});
+      .catch((err) => {
+        if (active) setListingsError(err.message || 'Could not load your listings.');
+      })
+      .finally(() => {
+        if (active) setListingsLoading(false);
+      });
     return () => { active = false; };
   }, []);
 
   // Compute profile completeness
   useEffect(() => {
     if (!user) return;
-    let score = 0;
     const fields = [
       user.name,
       user.profilePictureUrl,
@@ -125,9 +132,6 @@ export const DashboardPage = () => {
     { id: 'notifications', label: `Notifications ${unreadCount > 0 ? `(${unreadCount})` : ''}`, icon: <Bell className="w-4 h-4" /> },
   ];
 
-  const getStatusBadge = (status) => <ListingStatusBadge status={status} />;
-
-  const getConditionBadge = (condition) => <ConditionBadge condition={condition} />;
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
@@ -723,11 +727,6 @@ export const DashboardPage = () => {
             </m.div>
           )}
 
-          {syncMessage && (
-            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs">
-              {syncMessage}
-            </div>
-          )}
 
           {/* Footer Actions */}
           <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-cx-border/60">

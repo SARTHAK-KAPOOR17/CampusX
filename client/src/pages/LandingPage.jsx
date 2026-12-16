@@ -6,13 +6,10 @@ import {
   Sparkles,
   BookOpen,
   Laptop,
-  Home,
   CheckCircle2,
   Lock,
   Boxes,
-  Activity,
-  ArrowRight,
-  GitPullRequest
+  ArrowRight
 } from 'lucide-react';
 
 export const LandingPage = () => {

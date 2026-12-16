@@ -1,7 +1,7 @@
 // client/src/pages/AboutPage.jsx
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Users, Sparkles, BookOpen, ArrowRight } from 'lucide-react';
+import { ShieldCheck, Users, Sparkles } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 

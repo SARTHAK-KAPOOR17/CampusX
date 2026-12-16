@@ -11,26 +11,18 @@ import {
   RotateCcw,
   Bookmark,
   AlertTriangle,
-  Eye,
-  Filter,
-  X,
 } from 'lucide-react';
 import { productsApi } from '../services/api';
-import { useAuthStore } from '../store';
 import { ConditionBadge, ListingStatusBadge } from '../components/ListingBadges';
 import { SmartImage } from '../components/SmartImage';
-import { Price, formatIndianPrice } from '../components/ui/Price';
 import { EmptyState } from '../components/ui/EmptyState';
-import { Skeleton } from '../components/ui/Skeleton';
 import { Modal } from '../components/ui/Modal';
 import { toast } from 'react-hot-toast';
-import { formatRelativeTime } from '../utils/dateUtils';
 
 const STATUS_TABS = ['', 'ACTIVE', 'DRAFT', 'RESERVED', 'SOLD', 'EXPIRED', 'UNDER_REVIEW'];
 
 export const MyListingsPage = () => {
   const navigate = useNavigate();
-  const { user } = useAuthStore();
   const [statusFilter, setStatusFilter] = useState('');
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -68,21 +60,6 @@ export const MyListingsPage = () => {
     } catch (err) {
       setError(err.message || 'Could not publish draft.');
       toast.error(err.message || 'Could not publish draft.');
-    } finally {
-      setBusyId(null);
-    }
-  };
-
-  const handleStatusChange = async (id, targetStatus) => {
-    setBusyId(id);
-    setError('');
-    try {
-      await productsApi.updateStatus(id, targetStatus);
-      toast(`Listing marked as ${targetStatus}`);
-      await loadMine(statusFilter);
-    } catch (err) {
-      setError(err.message || 'Could not update listing status.');
-      toast.error(err.message || 'Could not update listing status.');
     } finally {
       setBusyId(null);
     }

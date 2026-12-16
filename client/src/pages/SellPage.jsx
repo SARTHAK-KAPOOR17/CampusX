@@ -1,5 +1,5 @@
 // client/src/pages/SellPage.jsx
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   ShieldAlert,
@@ -8,7 +8,6 @@ import {
   Send,
   AlertCircle,
   PlusCircle,
-  X,
   Image,
   Tag,
   DollarSign,
@@ -16,18 +15,16 @@ import {
   ChevronRight,
   Loader2,
   Eye,
-  RotateCcw,
 } from 'lucide-react';
 import { categoriesApi, productsApi } from '../services/api';
 import { useAuthStore } from '../store';
 import { ProductImageUploader } from '../components/ProductImageUploader';
-import { Price, formatIndianPrice } from '../components/ui/Price';
+import { Price } from '../components/ui/Price';
 import { ConditionBadge } from '../components/ListingBadges';
 import { VerifiedBadge } from '../components/VerifiedBadge';
 import { SmartImage } from '../components/SmartImage';
 import { toast } from 'react-hot-toast';
 import { m, AnimatePresence } from 'framer-motion';
-import { MOTION_SPRINGS } from '../lib/motion';
 
 const CONDITIONS = [
   { value: 'NEW', label: 'New' },

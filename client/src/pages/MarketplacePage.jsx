@@ -1,22 +1,16 @@
 // client/src/pages/MarketplacePage.jsx
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import {
   PackageOpen,
   PlusCircle,
   Tag,
-  ChevronLeft,
-  ChevronRight,
-  ShoppingBag,
   SlidersHorizontal,
   X,
   ArrowUpDown,
   Heart,
-  Search,
-  TrendingUp,
   Users,
   Eye,
-  RotateCcw,
   BookOpen,
   Laptop,
   Home,
@@ -32,12 +26,11 @@ import { ConditionBadge, ListingStatusBadge } from '../components/ListingBadges'
 import { VerifiedBadge } from '../components/VerifiedBadge';
 import { SmartImage } from '../components/SmartImage';
 import { SearchBarAutocomplete } from '../components/SearchBarAutocomplete';
-import { Price, formatIndianPrice } from '../components/ui/Price';
-import { Skeleton } from '../components/ui/Skeleton';
+import { Price } from '../components/ui/Price';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ToastProvider, useToast } from '../components/ui/Toast';
 import { Pagination } from '../components/ui/Pagination';
-import { staggerContainer, staggerItem, tapFeedback, MOTION_SPRINGS } from '../lib/motion';
+import {  staggerItem,  MOTION_SPRINGS } from '../lib/motion';
 
 const CONDITIONS = [
   { value: 'NEW', label: 'New' },

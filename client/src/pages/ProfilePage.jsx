@@ -16,6 +16,7 @@ import {
   Key,
   Loader2,
   ArrowRight,
+  UserCheck,
 } from 'lucide-react';
 import { usersApi, authApi, resolveAssetUrl } from '../services/api';
 import { useAuthStore } from '../store';
@@ -213,23 +214,6 @@ export const ProfilePage = () => {
   const currentAvatarUrl = previewUrl || resolveAssetUrl(user?.profilePictureUrl);
 
   // Compute profile completeness
-  const computeCompleteness = () => {
-    if (!user) return 0;
-    const fields = [
-      user.name,
-      user.profilePictureUrl,
-      user.course,
-      user.branch,
-      user.year,
-      user.bio,
-      user.collegeEmail,
-      user.isVerifiedStudent,
-    ];
-    const filled = fields.filter(Boolean).length;
-    return Math.round((filled / fields.length) * 100);
-  };
-
-  const completeness = computeCompleteness();
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">

@@ -1,6 +1,5 @@
 // client/src/pages/NotificationsPage.jsx
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
 import {
   Bell,
   CheckCircle2,
@@ -10,18 +9,12 @@ import {
   Shield,
   AlertCircle,
   X,
-  Mail,
-  RotateCcw,
-  Store,
-  ArrowRight,
-  Filter,
 } from 'lucide-react';
 import { useNotificationStore } from '../store';
 import { EmptyState } from '../components/ui/EmptyState';
 import { formatRelativeTime } from '../utils/dateUtils';
 
 export const NotificationsPage = () => {
-  const navigate = useNavigate();
   const { notifications, unreadCount, markAsRead, removeNotification, markAllAsRead } = useNotificationStore();
   const [filter, setFilter] = useState('all'); // 'all' | 'unread'
 

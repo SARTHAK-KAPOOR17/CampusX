@@ -1,6 +1,6 @@
 // client/src/pages/ProductDetailPage.jsx
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   ShoppingBag,
@@ -26,24 +26,24 @@ import {
   User,
   MapPin,
   Shield,
+  BookOpen,
 } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
-import { productsApi, usersApi, resolveAssetUrl } from '../services/api';
+import { productsApi,  resolveAssetUrl } from '../services/api';
 import { useAuthStore, useWishlistStore } from '../store';
 import { ConditionBadge, ListingStatusBadge } from '../components/ListingBadges';
 import { VerifiedBadge } from '../components/VerifiedBadge';
 import { SmartImage } from '../components/SmartImage';
-import { Price, formatIndianPrice } from '../components/ui/Price';
+import { Price } from '../components/ui/Price';
 import { Button } from '../components/ui/Button';
 import { Tooltip } from '../components/ui/Tooltip';
 import { Dropdown, DropdownItem } from '../components/ui/Dropdown';
-import { MOTION_SPRINGS, tapFeedback } from '../lib/motion';
+import { MOTION_SPRINGS, tapFeedback, staggerItem } from '../lib/motion';
 import { toast } from 'react-hot-toast';
 
 export const ProductDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
   const { user } = useAuthStore();
   const { has: isInWishlist, toggle: toggleWishlistInStore } = useWishlistStore();
 
@@ -54,7 +54,6 @@ export const ProductDetailPage = () => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [similarProducts, setSimilarProducts] = useState([]);
   const [similarLoading, setSimilarLoading] = useState(false);
-  const [ownerActionsOpen, setOwnerActionsOpen] = useState(false);
   const isSaved = product ? isInWishlist(product.id) : false;
   const isOwner = user && product?.seller?.id === user.id;
 
@@ -148,7 +147,6 @@ export const ProductDetailPage = () => {
 
   const handleOwnerAction = async (action) => {
     if (!product) return;
-    setOwnerActionsOpen(false);
     try {
       switch (action) {
         case 'edit':

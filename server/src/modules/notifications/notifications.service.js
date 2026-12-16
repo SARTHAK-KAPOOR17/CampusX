@@ -301,7 +301,7 @@ const triggerPriceDrop = async (productId, oldPrice, newPrice) => {
 
   // Dedupe: check Redis for each userId+productId
   for (const userId of wishlisters) {
-    const dedupeKey = `price-drop-notif:${userId}:${productId}`;
+    const dedupeKey = `${PRICE_DROP_DEDUPE_PREFIX}${userId}:${productId}`;
     const sent = await cache.setIfAbsent(dedupeKey, '1', 21600); // 6 hours = 21600 seconds
 
     if (!sent) continue; // Already notified within 6 hours

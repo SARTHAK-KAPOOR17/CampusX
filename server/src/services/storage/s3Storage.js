@@ -161,7 +161,8 @@ const ensureStorageReady = async () => {
 
     if (config.env === 'production') {
       throw new Error(
-        `Object storage unavailable or bucket '${bucket}' missing in production: ${err.message}`
+        `Object storage unavailable or bucket '${bucket}' missing in production: ${err.message}`,
+        { cause: err }
       );
     }
 
@@ -171,7 +172,7 @@ const ensureStorageReady = async () => {
       return;
     }
 
-    throw new Error(`Object storage initialization failed for bucket '${bucket}': ${err.message}`);
+    throw new Error(`Object storage initialization failed for bucket '${bucket}': ${err.message}`, { cause: err });
   }
 };
 

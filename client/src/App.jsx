@@ -18,8 +18,6 @@ import { MarketplacePage } from './pages/MarketplacePage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { SellPage } from './pages/SellPage';
 import { MyListingsPage } from './pages/MyListingsPage';
-import { WishlistPage } from './pages/WishlistPage';
-import { NotificationsPage } from './pages/NotificationsPage';
 import { useAuthStore, useWishlistStore, useNotificationStore } from './store';
 
 const WishlistPageLazy = lazy(() => import('./pages/WishlistPage'));
