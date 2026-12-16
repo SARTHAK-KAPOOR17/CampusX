@@ -15,7 +15,7 @@ Read this instead of `git log` or scanning files. Add one entry per merged PR (n
 
 ---
 
-### Day 9 — Fix pass (2026-12-16)
+### Day 9 — Fix pass (PR #73, 2026-12-16)
 - Client: design tokens (`tokens.css`, `tailwind.config.js`, Button/Avatar); 833 `slate-*` classes and 108 `text-white` on plain surfaces mapped to `cx-*` tokens (B-05); Sales/Purchases/Offers/History dashboard tabs hidden (B-06); missing imports that crashed Dashboard/Product/Profile added (B-26); `CategoryStrip` hook order (B-27); Dashboard listings loading/error state wired; dead code removed.
 - Tooling: ESLint 9 (client, + react, react-hooks) and ESLint 10 (server) flat configs; `npm run lint` is real in both and clean (B-07). Vendor `manualChunks` in `vite.config.js` (B-10).
 - Docs: README roadmap matches `Roadmap.md`, `@chitkara.edu.in` copy (B-08).

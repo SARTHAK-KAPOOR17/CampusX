@@ -4,7 +4,7 @@
 
 ## Current state (2026-12-16, end of session)
 - Merged to `main` this session: **#71** auth security (B-15…B-18), **#72** Day 10 wishlist + notifications backend (B-01…B-04, B-12…B-14, B-19…B-22, B-25).
-- Open: the **Day 9 fix pass PR** on `fix/day-9-ui2-bugs` (B-05…B-08, B-10, B-26, B-27). If it isn't merged when you read this, check its CI first and merge only if green.
+- Open: the **Day 9 fix pass PR #73** on `fix/day-9-ui2-bugs` (B-05…B-08, B-10, B-26, B-27). If it isn't merged when you read this, check its CI first and merge only if green.
 - Tests: server 11/11 suites, 97/97 tests (local Postgres + Redis via `docker compose up -d postgres redis minio`). Client: `npm run build` and `npm run lint` clean. Server: `npm run lint` clean.
 - Light theme verified by eye on Marketplace, Dashboard (overview + listings) and Login. Product page, Sell, Profile and the other pages were not checked by eye.
 - The old Day 7 work is still in `git stash` (`day7-wip`) and on branch `backup/day7-wip`. Everything useful from it has landed; the UI-2 screenshots in it were all login-redirect captures and were dropped. Delete both once you've confirmed nothing else is needed.
@@ -18,7 +18,7 @@ See `Bugs.md`. Open ones worth knowing:
 - B-23, B-24: deliberately left (see plan); B-24 must be fixed before deploy.
 
 ## Next action
-1. Make sure the Day 9 PR is merged (green CI), then `git checkout main; git pull`.
+1. Make sure #73 is merged (green CI), then `git checkout main; git pull`.
 2. Day 11: real-time chat (`Roadmap.md`).
 
 ## Open questions for Sarthak
@@ -32,4 +32,4 @@ See `Bugs.md`. Open ones worth knowing:
 |---|---|---|---|
 | 2026-12-16 | Claude (chat) | Audited repo, wrote context files, listed bugs | — |
 | 2026-12-16 | Claude Code | Read-through + audit; removed `window.__` hooks; fixed screenshot script; added `CLAUDE.md` + `context/`; added B-12…B-25 to `Bugs.md`. | `feature/day-7-wishlist-dashboard-notifications` (uncommitted, later stashed) |
-| 2026-12-16 | Claude Code | Auth security fixes; Day 10 backend + client stores + triggers; unread-count cache bug; Day 9 fix pass (tokens, ESLint, README); found B-26…B-30. | #71, #72, Day 9 PR |
+| 2026-12-16 | Claude Code | Auth security fixes; Day 10 backend + client stores + triggers; unread-count cache bug; Day 9 fix pass (tokens, ESLint, README); found B-26…B-30. | #71, #72, #73 |
