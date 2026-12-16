@@ -10,7 +10,7 @@
 **CampusX** solves the fragmentation, security, and trust deficits of general public marketplaces (Facebook Marketplace, Craigslist, Reddit) by restricting commerce and exchange to verified university students, faculty, and campus organizations. Students can securely buy, sell, rent, and trade textbooks, electronics, dorm essentials, lab equipment, and subleases within their verified campus network.
 
 ### Key Pillars
-- **Campus Trust Boundary**: University email (.edu) authentication and student verification.
+- **Campus Trust Boundary**: Chitkara University email (`@chitkara.edu.in`) authentication and student verification.
 - **AI-Powered Intelligence**: Automatic item categorization, pricing recommendations based on condition, AI-driven visual similarity search, and automated fraud/content moderation.
 - **Modular Monolith Backend**: Clean Node.js + Express backend modularized by domain with Prisma ORM and PostgreSQL.
 - **Dedicated AI Microservice**: Fast, isolated Python FastAPI microservice handling vector embeddings, pricing intelligence, and vision tasks.
@@ -30,20 +30,18 @@
 | **Day 6** | **Search Engine, Filters, Sorting & Redis Caching** | ✅ Done | PostgreSQL `tsvector` (`A`/`B`/`C`) + `pg_trgm` GIN search & typo fallback, multi-facet filters, stable `id` tie-broken sorting, Redis (`ioredis`) fail-open cache (`SCAN`, stampede lock, versioned invalidation), Redis-backed rate limiting, 60s auth cache with immediate invalidation, autocomplete & `search:popular` tracking, responsive Client search/filter UI. |
 | **Day 7B** | **Google Sign-In & UI Animation System** | ✅ Done | Google Identity Services ID-token auth, account linking security, `@chitkara.edu.in` auto-student verification, Framer Motion (`LazyMotion` + `domAnimation`), route transitions, staggered grid, card hover lift, sliding tab underline (`layoutId`), modal springs, notification bell badge pop & animated dropdown, wishlist heart pop & fill transition, first-load stagger, count-up stats, `prefers-reduced-motion`. |
 | **Day 8** | **UI-2: Marketplace, Product Page, Account Pages** | ✅ Done | Hero banner, category tiles, listing cards (wishlist heart, condition chips, price, seller badge), Flipkart-style filters (sidebar/drawer), breadcrumbs, image gallery with lightbox, sticky buy box, seller card with ratings, safety tips, similar items, dashboard with profile completeness & tabs, profile page with avatar uploader & verification gate, wishlist page (greyed sold items), notifications page (All/Unread tabs), my listings (status filter tabs, confirm delete), sell page (stepper form, live preview, drag-drop uploader), toast notifications, OG meta tags, accessibility pass. |
-| **Day 8B** | **AI Service: Auto-Categorization & Tagging** | ⏳ Planned | FastAPI text processing, zero-shot/embedding-based category prediction, auto-tagging of item condition and academic course codes. |
-| **Day 8** | **AI Service: Price Recommendation Engine** | ⏳ Planned | Pricing algorithms analyzing historical campus transactions, MSRP depreciation models, fair-market price badges. |
-| **Day 9** | **Real-Time Buyer-Seller Messaging** | ⏳ Planned | WebSocket / Socket.io architecture, instant direct messaging, chat history persistence, unread badge counts. |
-| **Day 10** | **In-App & Email Notifications** | ⏳ Planned | Event-based notifications for new messages, price drops on saved items, offer updates, and university email alerts. |
-| **Day 11** | **Offer Negotiation & Escrow/Hold System** | ⏳ Planned | Formal offer workflow (Make Offer, Counter, Accept, Decline), campus meeting-point suggestions, hold timer before re-listing. |
-| **Day 12** | **Trust, Reviews & Reputation Scores** | ⏳ Planned | Post-transaction review system, 5-star ratings, verified transaction badges, anti-fraud community reporting flags. |
-| **Day 13** | **Redis Caching & Performance Layer** | ⏳ Planned | Redis caching for hot marketplace listings, user session storage, distributed rate limiting with Redis store. |
-| **Day 14** | **Event-Driven Architecture with Kafka** | ⏳ Planned | Kafka event bus for async events: `listing.created`, `offer.accepted`, `user.registered`, audit logging, and search index updates. |
-| **Day 15** | **AI Service: Visual Search & Duplicate Detection** | ⏳ Planned | Vector search using CLIP image embeddings, "find similar items" visual search, duplicate listing prevention. |
-| **Day 16** | **Content Safety & Moderation Pipeline** | ⏳ Planned | Automated scanning for prohibited items (weapons, drugs, unauthorized exam materials), profanity masking, admin moderation dashboard. |
-| **Day 17** | **Observability, Telemetry & Logging** | ⏳ Planned | Prometheus metrics exporter (`/metrics`), Grafana dashboard provisioning, structured Pino logging with trace IDs. |
-| **Day 18** | **Testing & Performance Benchmarking** | ⏳ Planned | End-to-end integration test suites (Supertest, Jest, Playwright), k6 load testing for peak campus back-to-school traffic. |
-| **Day 19** | **Hardening & Security Audits** | ⏳ Planned | OWASP Top 10 compliance audit, database connection pooling tuning, secrets rotation strategy, production Docker builds. |
-| **Day 20** | **Campus Launch Readiness & Demo** | ⏳ Planned | Staging dry-run, seed data generator for university campuses, API documentation (Swagger/OpenAPI), launch checklist. |
+| **Day 9** | **Fix Pass** | ✅ Done | Light theme on design tokens, real ESLint for client and server, "Coming soon" tabs hidden, auth security fixes (production JWT secret, current password for set-password, multi-tab refresh). |
+| **Day 10** | **Wishlist + Notifications Backend** | ✅ Done | `WishlistItem` and `Notification` models and APIs, triggers for price drops, sold items, moderation, expiry, verification and welcome; client stores synced with the API. |
+| **Day 11** | **Real-Time Chat** | ⏳ Planned | Socket.IO, `Conversation`/`Message` models, unread counts, chat UI on product page and dashboard. |
+| **Day 12** | **Offers + Hold** | ⏳ Planned | `Offer` model (make, counter, accept, decline), RESERVED hold timer, offer UI. |
+| **Day 13** | **Reviews + Reports** | ⏳ Planned | One review per side per sale, rating recalculation, reports for listings and users. |
+| **Day 14** | **AI v1** | ⏳ Planned | FastAPI `/categorize` and `/price`, Sell stepper suggestions, fair-price badge. |
+| **Day 15** | **Kafka Events** | ⏳ Planned | `listing.created`, `offer.accepted`, `message.sent` events, notifications consumer, audit log. |
+| **Day 16** | **Moderation + Admin** | ⏳ Planned | AI moderation before publish (prohibited items, profanity), admin moderation dashboard. |
+| **Day 17** | **Payments + Invoice** | ⏳ Planned | Payment gateway in test mode, webhook, PDF invoice and email. |
+| **Day 18** | **Observability** | ⏳ Planned | `prom-client` `/metrics`, Prometheus + Grafana, pino trace IDs. |
+| **Day 19** | **WhatsApp + Visual Search** | ⏳ Planned | WhatsApp notifications; CLIP "similar items" search if time allows. |
+| **Day 20** | **Launch** | ⏳ Planned | Playwright e2e, k6 load test, OWASP pass, Swagger docs, deploy, demo seed data. |
 
 ---
 

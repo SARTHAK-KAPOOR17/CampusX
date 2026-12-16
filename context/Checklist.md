@@ -15,13 +15,13 @@
 - [ ] Issue(s) created, branch pushed, PR opened, squash-merged
 
 ## Day 9 — Fix pass (`fix/day-9-ui2-bugs`)
-- [ ] B-01 NotificationsPage uses `deleteNotification`
-- [ ] B-02 Unread filter uses `n.unread`
-- [ ] B-05 Replace hardcoded `slate-9xx` with tokens: Sell, Marketplace, Dashboard, ProductDetail first, then Profile, PublicProfile, Signup, Wishlist, Notifications, Login, Verification, Landing, MyListings
-- [ ] B-06 "Coming soon" buttons: hide or disable them clearly until the feature ships
-- [ ] B-07 Real ESLint for client and server (replace the `console.log` lint)
-- [ ] B-08 README: fix duplicate Day 8, add Day 7 note, mark Day 13 Redis as done in Day 6, replace ".edu" with `@chitkara.edu.in`
-- [ ] Bundle: code-split routes with `React.lazy` (build warns about chunks > 500 kB)
+- [x] B-01 NotificationsPage uses the store's `removeNotification` (#72)
+- [x] B-02 Unread filter: store normalizes `readAt` to `read`/`unread` (#72)
+- [x] B-05 Replace hardcoded `slate-9xx` with tokens: Sell, Marketplace, Dashboard, ProductDetail first, then Profile, PublicProfile, Signup, Wishlist, Notifications, Login, Verification, Landing, MyListings
+- [x] B-06 "Coming soon" buttons: hide or disable them clearly until the feature ships
+- [x] B-07 Real ESLint for client and server (replace the `console.log` lint)
+- [x] B-08 README: fix duplicate Day 8, add Day 7 note, mark Day 13 Redis as done in Day 6, replace ".edu" with `@chitkara.edu.in`
+- [x] Bundle: vendor `manualChunks` removed the > 500 kB warning, so `React.lazy` was not needed
 
 ## Day 10 — Wishlist + Notifications backend
 - [x] `WishlistItem` model + `/api/wishlist` (GET, POST `/:productId`, DELETE `/:productId`)

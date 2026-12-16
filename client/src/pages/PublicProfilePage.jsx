@@ -5,11 +5,10 @@ import { Star, GraduationCap, BookOpen, Calendar, AlertCircle, ArrowLeft, Packag
 import { usersApi, resolveAssetUrl } from '../services/api';
 import { VerifiedBadge } from '../components/VerifiedBadge';
 import { ConditionBadge, ListingStatusBadge } from '../components/ListingBadges';
-import { Price, formatIndianPrice } from '../components/ui/Price';
+import { Price } from '../components/ui/Price';
 import { SmartImage } from '../components/SmartImage';
 import { EmptyState } from '../components/ui/EmptyState';
 import { productsApi } from '../services/api';
-import { Skeleton } from '../components/ui/Skeleton';
 
 export const PublicProfilePage = () => {
   const { id } = useParams();
@@ -59,22 +58,22 @@ export const PublicProfilePage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center text-slate-300 gap-3">
+      <div className="min-h-[60vh] flex flex-col items-center justify-center text-cx-text-muted gap-3">
         <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm text-slate-400">Loading public profile...</p>
+        <p className="text-sm text-cx-text-muted">Loading public profile...</p>
       </div>
     );
   }
 
   if (error || !profile) {
     return (
-      <div className="max-w-lg mx-auto my-14 p-8 rounded-2xl bg-slate-800/80 border border-rose-500/30 text-center space-y-4">
+      <div className="max-w-lg mx-auto my-14 p-8 rounded-2xl bg-cx-surface-raised/80 border border-rose-500/30 text-center space-y-4">
         <AlertCircle className="w-10 h-10 text-rose-400 mx-auto" />
-        <h2 className="text-xl font-bold text-white">Profile Unavailable</h2>
-        <p className="text-sm text-slate-400">{error || 'This user profile was not found.'}</p>
+        <h2 className="text-xl font-bold text-cx-text">Profile Unavailable</h2>
+        <p className="text-sm text-cx-text-muted">{error || 'This user profile was not found.'}</p>
         <Link
           to="/marketplace"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm text-white transition"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cx-border hover:bg-cx-border text-sm text-cx-text transition"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Marketplace
@@ -89,13 +88,13 @@ export const PublicProfilePage = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-6 sm:p-8 shadow-xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-700/60">
+      <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 p-6 sm:p-8 shadow-xl space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-cx-border/60">
           {avatarUrl ? (
             <img
               src={avatarUrl}
               alt={profile.name}
-              className="w-24 h-24 rounded-2xl object-cover border-2 border-slate-600 shadow-lg shrink-0"
+              className="w-24 h-24 rounded-2xl object-cover border-2 border-cx-border shadow-lg shrink-0"
             />
           ) : (
             <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-bold text-3xl shrink-0">
@@ -105,13 +104,13 @@ export const PublicProfilePage = () => {
 
           <div className="space-y-2 flex-1">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="text-2xl font-bold text-white">{profile.name}</h1>
+              <h1 className="text-2xl font-bold text-cx-text">{profile.name}</h1>
               {profile.isVerifiedStudent && <VerifiedBadge />}
             </div>
 
             {/* Rating - only show if real ratings exist */}
             {hasRatings && (
-              <div className="flex items-center gap-2 text-sm text-slate-300">
+              <div className="flex items-center gap-2 text-sm text-cx-text-muted">
                 <div className="flex items-center gap-0.5" aria-label="User rating">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <Star
@@ -119,77 +118,77 @@ export const PublicProfilePage = () => {
                       className={`w-4 h-4 ${
                         star <= Math.round(avgRating)
                           ? 'text-amber-400 fill-amber-400'
-                          : 'text-slate-600'
+                          : 'text-cx-text-subtle'
                       }`}
                     />
                   ))}
                 </div>
-                <span className="font-semibold text-white">
+                <span className="font-semibold text-cx-text">
                   {avgRating.toFixed(1)}
                 </span>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-cx-text-muted">
                   ({profile.ratingCount} {profile.ratingCount === 1 ? 'review' : 'reviews'})
                 </span>
               </div>
             )}
 
             {!hasRatings && (
-              <p className="text-xs text-slate-400">No ratings yet</p>
+              <p className="text-xs text-cx-text-muted">No ratings yet</p>
             )}
           </div>
         </div>
 
         {/* Academic Info */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/50 space-y-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+          <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted flex items-center gap-1.5">
               <GraduationCap className="w-3.5 h-3.5 text-blue-400" />
               Course
             </span>
-            <p className="text-sm font-medium text-slate-200">
+            <p className="text-sm font-medium text-cx-text">
               {profile.course || 'Not specified'}
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/50 space-y-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+          <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5 text-indigo-400" />
               Branch
             </span>
-            <p className="text-sm font-medium text-slate-200">
+            <p className="text-sm font-medium text-cx-text">
               {profile.branch || 'Not specified'}
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/50 space-y-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+          <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-emerald-400" />
               Year
             </span>
-            <p className="text-sm font-medium text-slate-200">
+            <p className="text-sm font-medium text-cx-text">
               {profile.year ? `Year ${profile.year}` : 'Not specified'}
             </p>
           </div>
         </div>
 
         {/* Bio */}
-        <div className="p-5 rounded-xl bg-slate-900/50 border border-slate-700/40 space-y-1.5">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <div className="p-5 rounded-xl bg-cx-surface/50 border border-cx-border/40 space-y-1.5">
+          <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted">
             About
           </span>
-          <p className="text-sm text-slate-200 leading-relaxed whitespace-pre-line">
+          <p className="text-sm text-cx-text leading-relaxed whitespace-pre-line">
             {profile.bio || 'This student has not added a bio yet.'}
           </p>
         </div>
 
         {/* Listings/Reviews Tabs */}
-        <div className="border-t border-slate-700/60 pt-6 space-y-4">
-          <div className="flex items-center gap-2 p-1.5 rounded-xl bg-slate-900/80 border border-slate-700/60 w-fit">
+        <div className="border-t border-cx-border/60 pt-6 space-y-4">
+          <div className="flex items-center gap-2 p-1.5 rounded-xl bg-cx-surface/80 border border-cx-border/60 w-fit">
             <button
               type="button"
               onClick={() => setActiveTab('listings')}
               className={`px-4 py-2 text-xs font-semibold rounded-lg transition ${
-                activeTab === 'listings' ? 'bg-slate-800/90 text-white' : 'text-slate-400 hover:text-slate-200'
+                activeTab === 'listings' ? 'bg-cx-surface-raised/90 text-cx-text' : 'text-cx-text-muted hover:text-cx-text'
               }`}
             >
               Listings ({listings.length})
@@ -198,7 +197,7 @@ export const PublicProfilePage = () => {
               type="button"
               onClick={() => setActiveTab('reviews')}
               className={`px-4 py-2 text-xs font-semibold rounded-lg transition ${
-                activeTab === 'reviews' ? 'bg-slate-800/90 text-white' : 'text-slate-400 hover:text-slate-200'
+                activeTab === 'reviews' ? 'bg-cx-surface-raised/90 text-cx-text' : 'text-cx-text-muted hover:text-cx-text'
               }`}
             >
               Reviews
@@ -213,7 +212,7 @@ export const PublicProfilePage = () => {
                 </div>
               ) : listings.length === 0 ? (
                 <EmptyState
-                  icon={<PackageOpen className="w-12 h-12 text-slate-500" />}
+                  icon={<PackageOpen className="w-12 h-12 text-cx-text-subtle" />}
                   title="No active listings"
                   description="This user doesn't have any active listings at the moment."
                 />
@@ -229,7 +228,7 @@ export const PublicProfilePage = () => {
 
           {activeTab === 'reviews' && (
             <EmptyState
-              icon={<Star className="w-12 h-12 text-slate-500" />}
+              icon={<Star className="w-12 h-12 text-cx-text-subtle" />}
               title="No reviews yet"
               description={hasRatings ? 'This user has ratings but detailed reviews are not available yet.' : 'This user has not received any reviews yet.'}
             />
@@ -244,10 +243,10 @@ const PublicListingCard = ({ item, index }) => {
   return (
     <Link
       to={`/products/${item.id}`}
-      className="group bg-slate-800/80 hover:bg-slate-800 rounded-2xl border border-slate-700/80 hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/10 overflow-hidden transition flex flex-col justify-between shadow-lg h-full"
+      className="group bg-cx-surface-raised/80 hover:bg-cx-surface-raised rounded-2xl border border-cx-border/80 hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/10 overflow-hidden transition flex flex-col justify-between shadow-lg h-full"
     >
       <div>
-        <div className="aspect-[4/3] w-full bg-gradient-to-br from-slate-700/50 via-slate-800 to-slate-900 relative border-b border-slate-700/60 overflow-hidden">
+        <div className="aspect-[4/3] w-full bg-gradient-to-br from-cx-surface-raised/50 via-cx-surface-raised to-cx-surface relative border-b border-cx-border/60 overflow-hidden">
           <SmartImage
             src={item.primaryImage?.thumbUrl}
             blurDataUrl={item.primaryImage?.blurDataUrl}
@@ -275,7 +274,7 @@ const PublicListingCard = ({ item, index }) => {
             </span>
           </div>
 
-          <h3 className="font-bold text-white text-sm sm:text-base line-clamp-2 group-hover:text-blue-300 transition">
+          <h3 className="font-bold text-cx-text text-sm sm:text-base line-clamp-2 group-hover:text-blue-300 transition">
             {item.title}
           </h3>
 
@@ -288,9 +287,9 @@ const PublicListingCard = ({ item, index }) => {
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
+          <div className="flex items-center gap-1.5 text-xs text-cx-text-muted">
             <span>{item.viewCount} views</span>
-            <span className="text-slate-600 dark:text-slate-500">•</span>
+            <span className="text-cx-text-subtle dark:text-cx-text-subtle">•</span>
             <span>{formatRelativeTime(item.createdAt)}</span>
           </div>
         </div>
@@ -300,7 +299,7 @@ const PublicListingCard = ({ item, index }) => {
 };
 
 const ListingCardSkeleton = () => (
-  <div className="h-full flex flex-col bg-slate-800/60 rounded-2xl border border-slate-700/60 overflow-hidden">
+  <div className="h-full flex flex-col bg-cx-surface-raised/60 rounded-2xl border border-cx-border/60 overflow-hidden">
     <div className="aspect-[4/3] w-full skeleton-shimmer" />
     <div className="p-4 space-y-3">
       <div className="h-5 w-20 skeleton-shimmer rounded" />

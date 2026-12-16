@@ -1,6 +1,6 @@
 // client/src/pages/SafetyPage.jsx
 import React from 'react';
-import { ShieldAlert, MapPin, Eye, CreditCard, AlertTriangle } from 'lucide-react';
+import {  MapPin, Eye, CreditCard, AlertTriangle } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '../components/ui/Card';
 
 export const SafetyPage = () => {

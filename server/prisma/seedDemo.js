@@ -317,8 +317,6 @@ const DEMO_LISTINGS = [
   },
 ];
 
-const CONDITIONS = ['NEW', 'LIKE_NEW', 'GOOD', 'FAIR', 'USED'];
-
 function getRandomColor() {
   const hue = Math.floor(Math.random() * 360);
   return `hsl(${hue}, 70%, 50%)`;
@@ -358,24 +356,6 @@ async function generateGradientImage(text, width = 800, height = 600) {
     .toBuffer();
 
   return pngBuffer;
-}
-
-async function uploadImage(prismaClient, productId, imageBuffer, filename, sortOrder = 0) {
-  // Create a mock upload - in reality this would use the image upload API
-  // For demo purposes, we'll store the image data directly
-  return prismaClient.productImage.create({
-    data: {
-      productId,
-      originalUrl: `/uploads/demo/${filename}.png`,
-      largeUrl: `/uploads/demo/${filename}.png`,
-      mediumUrl: `/uploads/demo/${filename}.png`,
-      thumbUrl: `/uploads/demo/${filename}.png`,
-      blurDataUrl: `data:image/png;base64,${imageBuffer.toString('base64').substring(0, 50)}...`,
-      sortOrder,
-      fileSize: imageBuffer.length,
-      mimeType: 'image/png',
-    },
-  });
 }
 
 async function main() {

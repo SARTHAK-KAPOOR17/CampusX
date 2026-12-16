@@ -135,10 +135,10 @@ export const ProductImageUploader = ({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted">
           Product Photos * ({totalCount}/{MAX_IMAGES})
         </label>
-        <span className="text-[11px] text-slate-400">
+        <span className="text-[11px] text-cx-text-muted">
           JPEG, PNG, or WebP • Max 5MB each • First photo is Cover
         </span>
       </div>
@@ -163,7 +163,7 @@ export const ProductImageUploader = ({
         className={`rounded-2xl border-2 border-dashed p-6 text-center transition cursor-pointer ${
           dragOver
             ? 'border-blue-400 bg-blue-500/10'
-            : 'border-slate-700 bg-slate-900/50 hover:border-slate-500'
+            : 'border-cx-border bg-cx-surface/50 hover:border-cx-border'
         } ${busy || remainingSlots <= 0 ? 'opacity-60 cursor-not-allowed' : ''}`}
       >
         <input
@@ -185,12 +185,12 @@ export const ProductImageUploader = ({
           ) : (
             <UploadCloud className="w-8 h-8 text-blue-400" />
           )}
-          <p className="text-sm font-medium text-slate-200">
+          <p className="text-sm font-medium text-cx-text">
             {remainingSlots <= 0
               ? 'Maximum of 8 images reached'
               : 'Drag & drop photos here, or click to browse'}
           </p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-cx-text-muted">
             {remainingSlots > 0
               ? `${remainingSlots} slot${remainingSlots === 1 ? '' : 's'} remaining • EXIF & GPS metadata stripped automatically`
               : 'Remove an image to upload another'}
@@ -199,7 +199,7 @@ export const ProductImageUploader = ({
 
         {uploadProgress !== null && (
           <div className="mt-4 max-w-xs mx-auto space-y-1">
-            <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div className="h-2 rounded-full bg-cx-surface-raised overflow-hidden">
               <div
                 className="h-full bg-blue-500 transition-all duration-150"
                 style={{ width: `${uploadProgress}%` }}
@@ -237,12 +237,12 @@ export const ProductImageUploader = ({
                 setDragIndex(null);
               }}
               onDragEnd={() => setDragIndex(null)}
-              className={`group relative rounded-xl overflow-hidden border bg-slate-900 ${
-                item.isPrimary ? 'border-amber-400/70 ring-1 ring-amber-400/40' : 'border-slate-700'
+              className={`group relative rounded-xl overflow-hidden border bg-cx-surface ${
+                item.isPrimary ? 'border-amber-400/70 ring-1 ring-amber-400/40' : 'border-cx-border'
               }`}
             >
               <div
-                className="aspect-[4/3] bg-slate-900 overflow-hidden"
+                className="aspect-[4/3] bg-cx-surface overflow-hidden"
                 style={
                   item.blurDataUrl
                     ? { backgroundImage: `url("${item.blurDataUrl}")`, backgroundSize: 'cover' }
@@ -268,7 +268,7 @@ export const ProductImageUploader = ({
                     type="button"
                     disabled={busy}
                     onClick={() => setAsCover(idx)}
-                    className="px-2 py-0.5 rounded-md bg-slate-950/80 hover:bg-amber-500 hover:text-slate-950 text-slate-200 font-semibold text-[10px] border border-slate-600 transition"
+                    className="px-2 py-0.5 rounded-md bg-cx-bg/80 hover:bg-amber-500 hover:text-slate-950 text-cx-text font-semibold text-[10px] border border-cx-border transition"
                   >
                     Set as Cover
                   </button>
@@ -283,13 +283,13 @@ export const ProductImageUploader = ({
                 onClick={() =>
                   isExistingMode ? onDeleteExisting?.(item.id) : onRemoveQueued?.(idx)
                 }
-                className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-950/85 hover:bg-rose-600 text-white flex items-center justify-center border border-slate-600 transition"
+                className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-cx-bg/85 hover:bg-rose-600 text-white flex items-center justify-center border border-cx-border transition"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
 
               {/* Reorder Bar */}
-              <div className="px-2 py-1.5 bg-slate-950/80 border-t border-slate-800 flex items-center justify-between text-slate-400">
+              <div className="px-2 py-1.5 bg-cx-bg/80 border-t border-cx-border flex items-center justify-between text-cx-text-muted">
                 <span className="inline-flex items-center gap-1 text-[10px] font-mono">
                   <GripVertical className="w-3 h-3" />#{idx + 1}
                 </span>
@@ -299,7 +299,7 @@ export const ProductImageUploader = ({
                     disabled={busy || idx === 0}
                     aria-label="Move photo earlier"
                     onClick={() => moveItem(idx, idx - 1)}
-                    className="p-0.5 rounded hover:bg-slate-800 disabled:opacity-30 text-slate-300"
+                    className="p-0.5 rounded hover:bg-cx-surface-raised disabled:opacity-30 text-cx-text-muted"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                   </button>
@@ -308,7 +308,7 @@ export const ProductImageUploader = ({
                     disabled={busy || idx === items.length - 1}
                     aria-label="Move photo later"
                     onClick={() => moveItem(idx, idx + 1)}
-                    className="p-0.5 rounded hover:bg-slate-800 disabled:opacity-30 text-slate-300"
+                    className="p-0.5 rounded hover:bg-cx-surface-raised disabled:opacity-30 text-cx-text-muted"
                   >
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>

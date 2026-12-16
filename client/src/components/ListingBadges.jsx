@@ -2,7 +2,7 @@
 import React from 'react';
 
 const STATUS_STYLES = {
-  DRAFT: 'bg-slate-600/20 text-slate-300 border-slate-500/40',
+  DRAFT: 'bg-cx-border/20 text-cx-text-muted border-cx-border/40',
   ACTIVE: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
   RESERVED: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
   SOLD: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
@@ -15,7 +15,7 @@ const CONDITION_STYLES = {
   LIKE_NEW: 'bg-teal-500/15 text-teal-300 border-teal-500/30',
   GOOD: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
   FAIR: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-  USED: 'bg-slate-600/25 text-slate-300 border-slate-500/40',
+  USED: 'bg-cx-border/25 text-cx-text-muted border-cx-border/40',
 };
 
 const CONDITION_LABELS = {

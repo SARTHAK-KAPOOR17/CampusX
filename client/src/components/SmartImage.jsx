@@ -27,8 +27,8 @@ export const SmartImage = ({
   if (!src || failed) {
     return (
       fallback || (
-        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-700/50 via-slate-800 to-slate-900">
-          <ShoppingBag className="w-10 h-10 text-slate-500" />
+        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-cx-surface-raised/50 via-cx-surface-raised to-cx-surface">
+          <ShoppingBag className="w-10 h-10 text-cx-text-subtle" />
         </div>
       )
     );
@@ -45,7 +45,7 @@ export const SmartImage = ({
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden bg-slate-900"
+      className="relative w-full h-full overflow-hidden bg-cx-surface"
       style={
         blurDataUrl && !loaded
           ? {

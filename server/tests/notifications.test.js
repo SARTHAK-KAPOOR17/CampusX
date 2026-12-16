@@ -22,7 +22,7 @@ jest.setTimeout(30000);
 const app = require('../src/app');
 const { prisma } = require('../src/config/db');
 const cache = require('../src/services/cache');
-const { seedCategories, DEFAULT_CATEGORIES } = require('../prisma/seed');
+const { seedCategories } = require('../prisma/seed');
 const { expireOverdueListings } = require('../src/jobs/expireListings');
 const notificationsService = require('../src/modules/notifications/notifications.service');
 
@@ -116,10 +116,6 @@ describe('Notifications API Suite', () => {
     return createUserWithRole({ prefix, role: 'MODERATOR', verified: true });
   };
 
-  const createAdmin = async (prefix) => {
-    return createUserWithRole({ prefix, role: 'ADMIN', verified: true });
-  };
-
   beforeAll(async () => {
     await seedCategories(prisma);
     categories = await prisma.category.findMany({ orderBy: { name: 'asc' } });
@@ -138,7 +134,6 @@ describe('Notifications API Suite', () => {
     let seller;
     let buyer;
     let category;
-    let productId;
 
     beforeAll(async () => {
       const sellerData = await createVerifiedSeller('seller');
@@ -149,16 +144,6 @@ describe('Notifications API Suite', () => {
       const cat = categories.find(c => c.slug === 'books');
       if (!cat) throw new Error('Books category not found');
       category = cat;
-
-      // Create a published product
-      const pubRes = await createPublishedProduct(seller.token, {
-        title: 'Test Book for Notifications',
-        description: 'A test book',
-        price: 100,
-        categoryId: category.id,
-        condition: 'NEW',
-      });
-      productId = productId;
     });
 
     afterAll(async () => {
@@ -448,7 +433,6 @@ describe('Notifications API Suite', () => {
           categoryId: category.id,
           condition: 'NEW',
         });
-        const productId = product.body.data.product.id;
 
         // Seller lowers own price
         await request(app)
@@ -553,7 +537,6 @@ describe('Notifications API Suite', () => {
 
     describe('Cache invalidation', () => {
       it('should invalidate unread count cache on create', async () => {
-        const before = await cache.get(`notifications:unread:${buyer.user.id}`);
         await notificationsService.createNotification(buyer.user.id, 'SYSTEM', 'Test', 'Body');
         // Cache should be invalidated (version bumped)
         const version = await cache.getVersion(`notifications:unread:v:${buyer.user.id}`);

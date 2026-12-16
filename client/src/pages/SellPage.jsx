@@ -1,5 +1,5 @@
 // client/src/pages/SellPage.jsx
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   ShieldAlert,
@@ -8,7 +8,6 @@ import {
   Send,
   AlertCircle,
   PlusCircle,
-  X,
   Image,
   Tag,
   DollarSign,
@@ -16,18 +15,16 @@ import {
   ChevronRight,
   Loader2,
   Eye,
-  RotateCcw,
 } from 'lucide-react';
 import { categoriesApi, productsApi } from '../services/api';
 import { useAuthStore } from '../store';
 import { ProductImageUploader } from '../components/ProductImageUploader';
-import { Price, formatIndianPrice } from '../components/ui/Price';
+import { Price } from '../components/ui/Price';
 import { ConditionBadge } from '../components/ListingBadges';
 import { VerifiedBadge } from '../components/VerifiedBadge';
 import { SmartImage } from '../components/SmartImage';
 import { toast } from 'react-hot-toast';
 import { m, AnimatePresence } from 'framer-motion';
-import { MOTION_SPRINGS } from '../lib/motion';
 
 const CONDITIONS = [
   { value: 'NEW', label: 'New' },
@@ -103,12 +100,12 @@ export const SellPage = () => {
   if (!user?.isVerifiedStudent) {
     return (
       <div className="max-w-lg mx-auto px-4 py-16">
-        <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-amber-500/30 p-8 text-center space-y-4 shadow-xl">
+        <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-amber-500/30 p-8 text-center space-y-4 shadow-xl">
           <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center mx-auto">
             <ShieldAlert className="w-6 h-6" />
           </div>
-          <h1 className="text-xl font-bold text-white">Student Verification Required</h1>
-          <p className="text-sm text-slate-300">
+          <h1 className="text-xl font-bold text-cx-text">Student Verification Required</h1>
+          <p className="text-sm text-cx-text-muted">
             Only verified university students can create or publish listings on CampusX. Verify your
             college email in under a minute to start selling.
           </p>
@@ -325,9 +322,9 @@ export const SellPage = () => {
 
   if (loadingInitial) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center text-slate-300 gap-3">
+      <div className="min-h-[60vh] flex flex-col items-center justify-center text-cx-text-muted gap-3">
         <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm text-slate-400">Loading listing...</p>
+        <p className="text-sm text-cx-text-muted">Loading listing...</p>
       </div>
     );
   }
@@ -350,17 +347,17 @@ export const SellPage = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div className="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 overflow-hidden shadow-xl">
+      <div className="bg-cx-surface-raised/80 backdrop-blur rounded-2xl border border-cx-border/80 overflow-hidden shadow-xl">
         {/* Stepper Header */}
-        <div className="bg-slate-900/50 border-b border-slate-700/60 px-6 py-4">
+        <div className="bg-cx-surface/50 border-b border-cx-border/60 px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center">
                 <PlusCircle className="w-5 h-5" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-white">{isEditMode ? 'Edit Listing' : 'Create a Listing'}</h1>
-                <p className="text-xs text-slate-400">Step {currentStep + 1} of {STEPS.length}</p>
+                <h1 className="text-xl font-bold text-cx-text">{isEditMode ? 'Edit Listing' : 'Create a Listing'}</h1>
+                <p className="text-xs text-cx-text-muted">Step {currentStep + 1} of {STEPS.length}</p>
               </div>
             </div>
             {isEditMode && (
@@ -394,7 +391,7 @@ export const SellPage = () => {
                         ? 'bg-emerald-500 border-emerald-500 text-white'
                         : idx === currentStep
                         ? 'bg-blue-500 border-blue-500 text-white'
-                        : 'bg-slate-800 border-slate-600 text-slate-500'
+                        : 'bg-cx-surface-raised border-cx-border text-cx-text-subtle'
                     }`}>
                       {idx < currentStep ? (
                         <CheckCircle2 className="w-4 h-4" />
@@ -404,12 +401,12 @@ export const SellPage = () => {
                     </div>
                   </div>
                   <span className={`text-[10px] font-medium text-center transition ${
-                    idx <= currentStep ? 'text-white' : 'text-slate-500'
+                    idx <= currentStep ? 'text-cx-text' : 'text-cx-text-subtle'
                   }`}>
                     {step.label}
                   </span>
                   {idx < STEPS.length - 1 && (
-                    <div className="absolute top-4 left-1/2 right-1/2 h-0.5 bg-slate-700 z-0" />
+                    <div className="absolute top-4 left-1/2 right-1/2 h-0.5 bg-cx-border z-0" />
                   )}
                 </button>
               </React.Fragment>
@@ -444,8 +441,8 @@ export const SellPage = () => {
                     >
                       <div className="space-y-4">
                         <div>
-                          <h2 className="text-lg font-semibold text-white mb-2">Product Photos</h2>
-                          <p className="text-xs text-slate-400">Upload up to 8 photos. Drag to reorder. First photo becomes the cover.</p>
+                          <h2 className="text-lg font-semibold text-cx-text mb-2">Product Photos</h2>
+                          <p className="text-xs text-cx-text-muted">Upload up to 8 photos. Drag to reorder. First photo becomes the cover.</p>
                         </div>
                         <ProductImageUploader
                           existingImages={isEditMode ? existingImages : []}
@@ -478,7 +475,7 @@ export const SellPage = () => {
                         <div>
                           <label
                             htmlFor="sell-title"
-                            className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                            className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                           >
                             Title <span className="text-rose-400">*</span>
                           </label>
@@ -490,7 +487,7 @@ export const SellPage = () => {
                             onChange={(e) => setTitle(e.target.value)}
                             onBlur={() => markFieldTouched('title')}
                             placeholder="e.g., Engineering Mathematics Textbook (6th Ed.)"
-                            className={`w-full px-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                            className={`w-full px-4 py-2.5 rounded-xl bg-cx-surface/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                               getFieldError('title') ? 'border-rose-500' : ''
                             }`}
                           />
@@ -503,7 +500,7 @@ export const SellPage = () => {
                           <div>
                             <label
                               htmlFor="sell-category"
-                              className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                              className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                             >
                               Category <span className="text-rose-400">*</span>
                             </label>
@@ -512,7 +509,7 @@ export const SellPage = () => {
                               value={categoryId}
                               onChange={(e) => setCategoryId(e.target.value)}
                               onBlur={() => markFieldTouched('category')}
-                              className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                              className={`w-full px-3.5 py-2.5 rounded-xl bg-cx-surface/70 border border-cx-border text-cx-text text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                                 getFieldError('category') ? 'border-rose-500' : ''
                               }`}
                             >
@@ -531,7 +528,7 @@ export const SellPage = () => {
                           <div>
                             <label
                               htmlFor="sell-condition"
-                              className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                              className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                             >
                               Condition <span className="text-rose-400">*</span>
                             </label>
@@ -540,7 +537,7 @@ export const SellPage = () => {
                               value={condition}
                               onChange={(e) => setCondition(e.target.value)}
                               onBlur={() => markFieldTouched('condition')}
-                              className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                              className={`w-full px-3.5 py-2.5 rounded-xl bg-cx-surface/70 border border-cx-border text-cx-text text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                                 getFieldError('condition') ? 'border-rose-500' : ''
                               }`}
                             >
@@ -560,11 +557,11 @@ export const SellPage = () => {
                           <div className="flex justify-between mb-1.5">
                             <label
                               htmlFor="sell-description"
-                              className="block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                              className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted"
                             >
                               Description
                             </label>
-                            <span className="text-xs font-mono text-slate-400">{description.length}/2000</span>
+                            <span className="text-xs font-mono text-cx-text-muted">{description.length}/2000</span>
                           </div>
                           <textarea
                             id="sell-description"
@@ -574,7 +571,7 @@ export const SellPage = () => {
                             onChange={(e) => setDescription(e.target.value)}
                             onBlur={() => markFieldTouched('description')}
                             placeholder="Describe item condition, pickup location on campus, and accessories included..."
-                            className={`w-full px-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                            className={`w-full px-4 py-2.5 rounded-xl bg-cx-surface/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                               getFieldError('description') ? 'border-rose-500' : ''
                             }`}
                           />
@@ -586,7 +583,7 @@ export const SellPage = () => {
                         <div>
                           <label
                             htmlFor="sell-tags"
-                            className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                            className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                           >
                             Tags (comma-separated, max 10)
                           </label>
@@ -596,7 +593,7 @@ export const SellPage = () => {
                             value={tagsInput}
                             onChange={(e) => setTagsInput(e.target.value)}
                             placeholder="textbook, cs101, calculus"
-                            className="w-full px-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full px-4 py-2.5 rounded-xl bg-cx-surface/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                           />
                         </div>
                       </div>
@@ -619,12 +616,12 @@ export const SellPage = () => {
                           <div>
                             <label
                               htmlFor="sell-price"
-                              className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
+                              className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5"
                             >
                               Price (₹) <span className="text-rose-400">*</span>
                             </label>
                             <div className="relative">
-                              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">₹</span>
+                              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-cx-text-muted">₹</span>
                               <input
                                 id="sell-price"
                                 type="number"
@@ -634,7 +631,7 @@ export const SellPage = () => {
                                 onChange={(e) => setPrice(e.target.value)}
                                 onBlur={() => markFieldTouched('price')}
                                 placeholder="450"
-                                className={`w-full pl-8 pr-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                                className={`w-full pl-8 pr-4 py-2.5 rounded-xl bg-cx-surface/70 border border-cx-border text-cx-text placeholder-cx-text-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                                   getFieldError('price') ? 'border-rose-500' : ''
                                 }`}
                               />
@@ -645,23 +642,23 @@ export const SellPage = () => {
                           </div>
 
                           <div>
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                            <label className="block text-xs font-semibold uppercase tracking-wider text-cx-text-muted mb-1.5">
                               Pricing Options
                             </label>
-                            <label className="inline-flex items-center gap-2.5 cursor-pointer text-sm text-slate-200">
+                            <label className="inline-flex items-center gap-2.5 cursor-pointer text-sm text-cx-text">
                               <input
                                 type="checkbox"
                                 checked={isNegotiable}
                                 onChange={(e) => setIsNegotiable(e.target.checked)}
-                                className="w-4 h-4 rounded bg-slate-900 border-slate-600 text-blue-600 focus:ring-blue-500"
+                                className="w-4 h-4 rounded bg-cx-surface border-cx-border text-blue-600 focus:ring-blue-500"
                               />
                               <span>Price is negotiable</span>
                             </label>
                           </div>
                         </div>
 
-                        <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-700/50">
-                          <h3 className="text-sm font-semibold text-white mb-2">Price Preview</h3>
+                        <div className="p-4 rounded-xl bg-cx-surface/50 border border-cx-border/50">
+                          <h3 className="text-sm font-semibold text-cx-text mb-2">Price Preview</h3>
                           <div className="flex items-baseline gap-2">
                             <Price amount={price ? Number(price) : null} className="text-2xl font-black" />
                             {isNegotiable && price && (
@@ -687,26 +684,26 @@ export const SellPage = () => {
                       transition={{ duration: 0.2 }}
                     >
                       <div className="space-y-6">
-                        <h2 className="text-lg font-semibold text-white">Review Your Listing</h2>
+                        <h2 className="text-lg font-semibold text-cx-text">Review Your Listing</h2>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-700/50 space-y-3">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Title</span>
-                            <p className="font-medium text-white">{title || '—'}</p>
+                          <div className="p-4 rounded-xl bg-cx-surface/50 border border-cx-border/50 space-y-3">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted">Title</span>
+                            <p className="font-medium text-cx-text">{title || '—'}</p>
                           </div>
-                          <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-700/50 space-y-3">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Category</span>
-                            <p className="font-medium text-white">{categories.find(c => c.id === categoryId)?.name || '—'}</p>
+                          <div className="p-4 rounded-xl bg-cx-surface/50 border border-cx-border/50 space-y-3">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted">Category</span>
+                            <p className="font-medium text-cx-text">{categories.find(c => c.id === categoryId)?.name || '—'}</p>
                           </div>
-                          <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-700/50 space-y-3">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Condition</span>
-                            <p className="font-medium text-white">
+                          <div className="p-4 rounded-xl bg-cx-surface/50 border border-cx-border/50 space-y-3">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted">Condition</span>
+                            <p className="font-medium text-cx-text">
                               <ConditionBadge condition={condition} />
                             </p>
                           </div>
-                          <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-700/50 space-y-3">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Price</span>
-                            <p className="font-medium text-white flex items-baseline gap-2">
+                          <div className="p-4 rounded-xl bg-cx-surface/50 border border-cx-border/50 space-y-3">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted">Price</span>
+                            <p className="font-medium text-cx-text flex items-baseline gap-2">
                               <Price amount={price ? Number(price) : null} className="text-xl font-extrabold" />
                               {isNegotiable && price && (
                                 <span className="text-xs font-medium text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
@@ -715,31 +712,31 @@ export const SellPage = () => {
                               )}
                             </p>
                           </div>
-                          <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-700/50 space-y-3 sm:col-span-2">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Description</span>
-                            <p className="text-sm text-slate-300 whitespace-pre-line">{description || '—'}</p>
+                          <div className="p-4 rounded-xl bg-cx-surface/50 border border-cx-border/50 space-y-3 sm:col-span-2">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted">Description</span>
+                            <p className="text-sm text-cx-text-muted whitespace-pre-line">{description || '—'}</p>
                           </div>
-                          <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-700/50 space-y-3 sm:col-span-2">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Tags</span>
+                          <div className="p-4 rounded-xl bg-cx-surface/50 border border-cx-border/50 space-y-3 sm:col-span-2">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted">Tags</span>
                             <div className="flex flex-wrap gap-1">
                               {parseTags().length > 0 ? (
                                 parseTags().map((tag) => (
-                                  <span key={tag} className="px-2 py-1 rounded bg-slate-800 text-xs text-slate-300 border border-slate-700">
+                                  <span key={tag} className="px-2 py-1 rounded bg-cx-surface-raised text-xs text-cx-text-muted border border-cx-border">
                                     #{tag}
                                   </span>
                                 ))
                               ) : (
-                                <span className="text-xs text-slate-500">No tags</span>
+                                <span className="text-xs text-cx-text-subtle">No tags</span>
                               )}
                             </div>
                           </div>
                         </div>
 
-                        <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-700/50">
-                          <h3 className="text-sm font-semibold text-white mb-2">Photos ({isEditMode ? existingImages.length : queuedFiles.length})</h3>
+                        <div className="p-4 rounded-xl bg-cx-surface/50 border border-cx-border/50">
+                          <h3 className="text-sm font-semibold text-cx-text mb-2">Photos ({isEditMode ? existingImages.length : queuedFiles.length})</h3>
                           <div className="flex gap-2 overflow-x-auto pb-2">
                             {(isEditMode ? existingImages : queuedFiles).slice(0, 6).map((img, idx) => (
-                              <div key={`${img.id}-${idx}`} className="w-16 h-16 shrink-0 rounded-lg overflow-hidden border border-slate-700">
+                              <div key={`${img.id}-${idx}`} className="w-16 h-16 shrink-0 rounded-lg overflow-hidden border border-cx-border">
                                 {isEditMode ? (
                                   <SmartImage
                                     src={img.thumbUrl}
@@ -759,12 +756,12 @@ export const SellPage = () => {
                 )}
 
                 {/* Navigation Buttons */}
-                <div className="flex flex-wrap items-center gap-3 pt-6 border-t border-slate-700/60">
+                <div className="flex flex-wrap items-center gap-3 pt-6 border-t border-cx-border/60">
                   {currentStep > 0 && (
                     <button
                       type="button"
                       onClick={handlePrevStep}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 font-semibold text-sm transition"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cx-border hover:bg-cx-border text-cx-text font-semibold text-sm transition"
                     >
                       <ChevronRight className="w-4 h-4 rotate-180" />
                       Back
@@ -788,7 +785,7 @@ export const SellPage = () => {
                           type="button"
                           disabled={submitting}
                           onClick={() => handleAction(true)}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 disabled:opacity-50 text-slate-100 font-semibold text-sm transition"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cx-border hover:bg-cx-border disabled:opacity-50 text-cx-text font-semibold text-sm transition"
                         >
                           <Save className="w-4 h-4" />
                           Save as Draft
@@ -814,8 +811,8 @@ export const SellPage = () => {
             {/* Live Preview - 1/3 width */}
             <div className="lg:col-span-1">
               <div className="sticky top-24 space-y-4">
-                <div className="bg-slate-900/50 border border-slate-700/50 rounded-2xl overflow-hidden">
-                  <div className="aspect-[4/3] w-full bg-gradient-to-br from-slate-700/50 via-slate-800 to-slate-900 relative overflow-hidden">
+                <div className="bg-cx-surface/50 border border-cx-border/50 rounded-2xl overflow-hidden">
+                  <div className="aspect-[4/3] w-full bg-gradient-to-br from-cx-surface-raised/50 via-cx-surface-raised to-cx-surface relative overflow-hidden">
                     {previewData.primaryImage?.thumbUrl ? (
                       <SmartImage
                         src={previewData.primaryImage.thumbUrl}
@@ -823,7 +820,7 @@ export const SellPage = () => {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-slate-500">
+                      <div className="w-full h-full flex items-center justify-center text-cx-text-subtle">
                         <Image className="w-12 h-12" />
                       </div>
                     )}
@@ -841,14 +838,14 @@ export const SellPage = () => {
                     )}
 
                     {!title && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-slate-900/50">
-                        <span className="text-slate-500 text-sm">Add a title to see preview</span>
+                      <div className="absolute inset-0 flex items-center justify-center bg-cx-surface/50">
+                        <span className="text-cx-text-subtle text-sm">Add a title to see preview</span>
                       </div>
                     )}
                   </div>
 
-                  <div className="p-4 space-y-3 border-t border-slate-700/50">
-                    <h3 className="font-bold text-white text-base line-clamp-2">{previewData.title}</h3>
+                  <div className="p-4 space-y-3 border-t border-cx-border/50">
+                    <h3 className="font-bold text-cx-text text-base line-clamp-2">{previewData.title}</h3>
 
                     <div className="flex items-baseline gap-2">
                       <Price amount={previewData.price} className="text-xl font-extrabold" />
@@ -859,27 +856,27 @@ export const SellPage = () => {
                       )}
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-xs text-slate-400">
+                    <div className="flex items-center gap-1.5 text-xs text-cx-text-muted">
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">
                         <Tag className="w-3 h-3" />
                         {previewData.category?.name || 'Select category'}
                       </span>
                     </div>
 
-                    <div className="pt-2 border-t border-slate-700/50 flex items-center justify-between">
-                      <span className="text-xs text-slate-400">Your listing</span>
+                    <div className="pt-2 border-t border-cx-border/50 flex items-center justify-between">
+                      <span className="text-xs text-cx-text-muted">Your listing</span>
                       {user?.isVerifiedStudent && <VerifiedBadge compact />}
                     </div>
                   </div>
                 </div>
 
                 {/* Tips Card */}
-                <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-700/50 space-y-2">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                <div className="p-4 rounded-xl bg-cx-surface/50 border border-cx-border/50 space-y-2">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted flex items-center gap-1.5">
                     <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
                     Tips for Better Sales
                   </h4>
-                  <ul className="space-y-1.5 text-xs text-slate-300">
+                  <ul className="space-y-1.5 text-xs text-cx-text-muted">
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                       Clear, well-lit photos sell 3x faster

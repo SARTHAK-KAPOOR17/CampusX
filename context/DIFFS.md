@@ -15,7 +15,15 @@ Read this instead of `git log` or scanning files. Add one entry per merged PR (n
 
 ---
 
-### Day 10 — Wishlist + notifications backend (PR 2, 2026-12-16)
+### Day 9 — Fix pass (PR #73, 2026-12-16)
+- Client: design tokens (`tokens.css`, `tailwind.config.js`, Button/Avatar); 833 `slate-*` classes and 108 `text-white` on plain surfaces mapped to `cx-*` tokens (B-05); Sales/Purchases/Offers/History dashboard tabs hidden (B-06); missing imports that crashed Dashboard/Product/Profile added (B-26); `CategoryStrip` hook order (B-27); Dashboard listings loading/error state wired; dead code removed.
+- Tooling: ESLint 9 (client, + react, react-hooks) and ESLint 10 (server) flat configs; `npm run lint` is real in both and clean (B-07). Vendor `manualChunks` in `vite.config.js` (B-10).
+- Docs: README roadmap matches `Roadmap.md`, `@chitkara.edu.in` copy (B-08).
+- Not included: the stashed `docs/screenshots/ui-2/*.png`. They were all captures of the login redirect (dashboard = profile byte-for-byte), so they are dropped, not committed.
+
+---
+
+### Day 10 — Wishlist + notifications backend (PR #72, 2026-12-16)
 - Server: modules `wishlist`, `notifications`, `dashboard`; notification triggers called from `products.service` (price drop, SOLD, moderator status), `jobs/expireListings` (reads ids before update), `verification.service` (`confirmOtp`), `auth.service` (signup + new Google user). Trigger errors are logged, never fail the write. Unread count cache key now includes the version.
 - Client: `wishlistStore` / `notificationStore` use `wishlistApi` / `notificationsApi`; `App.jsx` loads both on login, clears on logout, polls unread count; `WishlistPage` reads the store; Dashboard reads `/api/dashboard/summary`.
 - DB: `20261130070000_add_wishlist_notification_dashboard` (WishlistItem, Notification, NotificationType).

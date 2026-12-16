@@ -44,14 +44,14 @@ export const Navbar = () => {
   };
 
   return (
-    <nav className="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+    <nav className="border-b border-cx-border bg-cx-surface/80 backdrop-blur sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 sm:gap-5 shrink-0">
           <Link to="/" className="flex items-center space-x-2">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-blue-500/20 text-white font-bold text-lg">
               CX
             </div>
-            <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+            <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-cx-text via-cx-text to-cx-text-muted bg-clip-text text-transparent">
               CampusX
             </span>
           </Link>
@@ -59,7 +59,7 @@ export const Navbar = () => {
           <div className="flex items-center gap-1">
             <Link
               to="/marketplace"
-              className="text-xs sm:text-sm text-slate-200 hover:text-white hover:bg-slate-800 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
+              className="text-xs sm:text-sm text-cx-text hover:text-cx-text hover:bg-cx-surface-raised px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
             >
               <Store className="w-4 h-4 text-blue-400" />
               <span className="hidden sm:inline">Marketplace</span>
@@ -67,7 +67,7 @@ export const Navbar = () => {
 
             <Link
               to="/sell"
-              className="text-xs sm:text-sm text-slate-200 hover:text-white hover:bg-slate-800 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
+              className="text-xs sm:text-sm text-cx-text hover:text-cx-text hover:bg-cx-surface-raised px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
             >
               <PlusCircle className="w-4 h-4 text-emerald-400" />
               <span className="hidden sm:inline">Sell</span>
@@ -77,21 +77,21 @@ export const Navbar = () => {
               <>
                 <Link
                   to="/my-listings"
-                  className="text-xs sm:text-sm text-slate-200 hover:text-white hover:bg-slate-800 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
+                  className="text-xs sm:text-sm text-cx-text hover:text-cx-text hover:bg-cx-surface-raised px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
                 >
                   <Package className="w-4 h-4 text-amber-400" />
                   <span className="hidden lg:inline">My Listings</span>
                 </Link>
                 <Link
                   to="/wishlist"
-                  className="text-xs sm:text-sm text-slate-200 hover:text-white hover:bg-slate-800 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
+                  className="text-xs sm:text-sm text-cx-text hover:text-cx-text hover:bg-cx-surface-raised px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
                 >
                   <Heart className="w-4 h-4 text-rose-400 fill-rose-500" />
                   <span className="hidden lg:inline">Wishlist</span>
                 </Link>
                 <Link
                   to="/notifications"
-                  className="text-xs sm:text-sm text-slate-200 hover:text-white hover:bg-slate-800 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
+                  className="text-xs sm:text-sm text-cx-text hover:text-cx-text hover:bg-cx-surface-raised px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
                 >
                   <Bell className="w-4 h-4 text-blue-400" />
                   <span className="hidden lg:inline">Notifications</span>
@@ -118,14 +118,14 @@ export const Navbar = () => {
             <>
               <Link
                 to="/dashboard"
-                className="text-xs sm:text-sm text-slate-200 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1.5"
+                className="text-xs sm:text-sm text-cx-text hover:text-cx-text bg-cx-surface-raised hover:bg-cx-border px-2.5 py-1.5 rounded-lg border border-cx-border transition flex items-center gap-1.5"
               >
                 <LayoutDashboard className="w-4 h-4 text-blue-400" />
                 <span className="hidden xl:inline">Dashboard</span>
               </Link>
               <Link
                 to="/profile"
-                className="text-xs sm:text-sm text-slate-200 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1.5"
+                className="text-xs sm:text-sm text-cx-text hover:text-cx-text bg-cx-surface-raised hover:bg-cx-border px-2.5 py-1.5 rounded-lg border border-cx-border transition flex items-center gap-1.5"
               >
                 <UserCircle className="w-4 h-4 text-indigo-400" />
                 <span className="hidden xl:inline">Profile</span>
@@ -143,7 +143,7 @@ export const Navbar = () => {
             <>
               <Link
                 to="/login"
-                className="text-xs sm:text-sm text-slate-200 hover:text-white bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1.5"
+                className="text-xs sm:text-sm text-cx-text hover:text-cx-text bg-cx-surface-raised hover:bg-cx-border px-3 py-1.5 rounded-lg border border-cx-border transition flex items-center gap-1.5"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Login</span>

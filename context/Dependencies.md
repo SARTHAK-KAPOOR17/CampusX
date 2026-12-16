@@ -19,6 +19,7 @@ Don't add a package if an existing one already does the job. Note every new depe
 | pino 9, pino-http, pino-pretty | logging |
 | dotenv | env loading |
 | jest 29, supertest 7, cross-env, nodemon (dev) | tests + dev server |
+| eslint 10, @eslint/js, globals (dev) | lint (`eslint.config.js`) |
 
 ## Client (`client/package.json`)
 | Package | Used for |
@@ -32,6 +33,7 @@ Don't add a package if an existing one already does the job. Note every new depe
 | @fontsource/inter | font |
 | tailwindcss 3, postcss, autoprefixer, vite 6, @vitejs/plugin-react (dev) | build + styling |
 | vitest, @testing-library/react, jest-dom, jsdom (dev) | client tests |
+| eslint 9, @eslint/js, globals, eslint-plugin-react, eslint-plugin-react-hooks (dev) | lint (`eslint.config.js`); eslint 9 because eslint-plugin-react does not support 10 yet |
 
 ## AI service (`ai-service/requirements.txt`, Python 3.11)
 fastapi, uvicorn[standard], pydantic 2, pydantic-settings, python-dotenv
@@ -42,7 +44,6 @@ postgres · redis · minio · server · client · ai-service
 ## Planned (add only when the day comes)
 | Day | Package / service | Why |
 |---|---|---|
-| 9 | eslint, eslint-plugin-react, eslint-plugin-react-hooks | real lint (B-07) |
 | 11 | socket.io (server), socket.io-client (client), @socket.io/redis-adapter | chat |
 | 14 | httpx + an LLM SDK (ai-service) | categorize / price |
 | 15 | kafkajs + kafka (KRaft) container | event bus |
