@@ -86,7 +86,8 @@ class ResilientRedisRateLimitStore {
 const createRateLimiter = ({ windowMs, max, prefix, message, skipInTest = true }) =>
   rateLimit({
     windowMs,
-    max: skipInTest && config.env === 'test' ? 1000 : max,
+    // Effectively off in tests: one full run makes more than 1000 requests from the same IP.
+    max: skipInTest && config.env === 'test' ? 100000 : max,
     standardHeaders: true,
     legacyHeaders: false,
     passOnStoreError: true,
