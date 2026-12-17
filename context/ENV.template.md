@@ -41,6 +41,10 @@ Real values go in `.env` (never committed). Keep `*.env.example` in sync with th
 | PRODUCT_DETAIL_CACHE_TTL_SECONDS | 30 | |
 | GOOGLE_CLIENT_ID | — | Google ID token audience |
 | GOOGLE_AUTO_VERIFY_COLLEGE | true | |
+| ENABLE_AI | false | turns on `POST /api/ai/categorize` (off = it answers null) |
+| AI_SERVICE_URL | http://localhost:8000 (compose: http://ai-service:8000) | where the server calls the ai-service |
+| AI_SERVICE_TOKEN | long random string | sent as `X-Internal-Token`; must equal the ai-service value; the server refuses to start with ENABLE_AI=true and this empty in production |
+| AI_TIMEOUT_MS | 12000 | must exceed twice the ai-service `LLM_TIMEOUT_SECONDS` (one retry) plus about 1 s |
 
 ## Client (`client/.env`)
 | Var | Example |
@@ -56,13 +60,14 @@ Real values go in `.env` (never committed). Keep `*.env.example` in sync with th
 | ENV | development |
 | APP_NAME | CampusX AI Microservice |
 | CORS_ORIGIN | http://localhost:5173,http://localhost:3000,http://localhost:5000 (REST and Socket.IO) |
+| AI_SERVICE_TOKEN | same value as the server | required whenever `ANTHROPIC_API_KEY` is set (any `ENV`); calls without it get 401 |
+| ANTHROPIC_API_KEY | — | provider key, `ai-service/.env` only, never a `VITE_*` var. Empty = AI off |
+| LLM_MODEL | claude-opus-5-5 | provider model id |
+| LLM_TIMEOUT_SECONDS | 5 | per provider call |
 
 ## Planned (add when the feature is built)
 | Var | Day | Purpose |
 |---|---|---|
-| OFFER_HOLD_HOURS | 12 | reserve timer |
-| AI_SERVICE_URL, AI_SERVICE_TOKEN, ENABLE_AI | 14 | server → AI calls |
-| LLM_API_KEY, LLM_MODEL (ai-service) | 14 | LLM provider |
 | KAFKA_BROKERS, KAFKA_CLIENT_ID, ENABLE_KAFKA | 15 | events |
 | PAYMENT_KEY_ID, PAYMENT_KEY_SECRET, PAYMENT_WEBHOOK_SECRET | 17 | gateway (D-18) |
 | METRICS_ENABLED, GRAFANA_ADMIN_PASSWORD | 18 | observability |

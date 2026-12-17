@@ -7,7 +7,7 @@ const {
   optionalAuthenticate,
   requireVerifiedStudent,
 } = require('../../middleware/auth');
-const { uploadLimiter } = require('../../middleware/security');
+const { uploadLimiter, searchLimiter } = require('../../middleware/security');
 const { MAX_IMAGE_SIZE_BYTES } = require('../../services/images');
 const {
   createProductValidation,
@@ -16,6 +16,7 @@ const {
   sellerStatusValidation,
   listProductsValidation,
   listMyProductsValidation,
+  priceStatsValidation,
 } = require('./products.validators');
 const productsController = require('./products.controller');
 const {
@@ -42,6 +43,9 @@ router.get(
   validate(listMyProductsValidation),
   productsController.listMyProducts
 );
+
+// Public price range for a category (must be registered BEFORE /:id)
+router.get('/price-stats', searchLimiter, validate(priceStatsValidation), productsController.priceStats);
 
 // Public marketplace feed & detail
 router.get('/', validate(listProductsValidation), productsController.listPublicProducts);

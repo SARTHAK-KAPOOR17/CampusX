@@ -5,9 +5,9 @@
 ## Current state (2026-12-19, end of session)
 - Merged to `main` this session: **#71** auth security (B-15…B-18), **#72** Day 10 wishlist + notifications backend (B-01…B-04, B-12…B-14, B-19…B-22, B-25), **#73** Day 9 fix pass (B-05…B-08, B-10, B-26, B-27).
 - Also merged: **#74** light-theme accents, dev rate limits, demo images (B-28…B-31).
-- Merged: **#76**, **#77** Day 11 chat, **#78** handover, **#79** Day 12 offers + hold.
-- Open: **#80** Day 13 reviews + reports (`feature/day-13-reviews-reports`): `/api/reviews`, `/api/reports`, review box in the chat thread, reviews on the public profile, Report dialog.
-- Tests: server 15/15 suites, 139/139 tests (local Postgres + Redis via `docker compose up -d postgres redis minio`). Client: `npm run build`, `npm run lint` and `npm test` (10 chat store tests, run in CI) clean. Server: `npm run lint` clean.
+- Merged: **#76**, **#77** Day 11 chat, **#78** handover, **#79** Day 12 offers + hold, **#80** Day 13 reviews + reports.
+- Open: **#81** Day 14 AI v1 (`feature/day-14-ai-v1`): ai-service `/categorize` (Anthropic API), `/api/ai/categorize`, `/api/products/price-stats`, Sell suggestions, Fair price badge.
+- Tests: server 16/16 suites, 149/149 tests; ai-service 18 pytest tests (in CI) (local Postgres + Redis via `docker compose up -d postgres redis minio`). Client: `npm run build`, `npm run lint` and `npm test` (10 chat store tests, run in CI) clean. Server: `npm run lint` clean.
 - Light theme verified by eye on Marketplace, Dashboard (overview + listings) and Login. Product page, Sell, Profile and the other pages were not checked by eye (the product lightbox overlay is theme-based, so it is fine by code reading).
 - The old Day 7 stash and `backup/day7-wip` branch were deleted after #73 merged (everything useful had landed; its UI-2 screenshots were login-redirect captures).
 - `.claude/launch.json` (local, uncommitted) starts server + client for the in-app browser.
@@ -19,15 +19,17 @@ See `Bugs.md`. Open ones worth knowing:
 - B-23, B-24: deliberately left (see plan); B-24 must be fixed before deploy.
 
 ## Next action
-1. Merge #80 when CI is green, then `git checkout main; git pull`.
-2. Day 14: AI v1 (`Roadmap.md`). Day 13 left reports readable only through `GET /api/admin/reports`; the moderator UI and resolve flow are Day 16.
-3. Worth doing soon: B-36 (client logs the user out on the "just rotated, retry" refresh 401: retry once). Small items: B-35 (Messages item in `MobileBottomNav`), B-34.
+1. Merge #81 when CI is green, then `git checkout main; git pull`.
+2. To try the live AI: put `ANTHROPIC_API_KEY=...` and a long random `AI_SERVICE_TOKEN=...` in `ai-service/.env`, the same `AI_SERVICE_TOKEN` and `ENABLE_AI=true` in `server/.env`, run the ai-service (`uvicorn app.main:app --port 8000` in `ai-service/`), restart the server, then use Sell > Details > Suggest category. I could not run this (no key), so the live provider call is untested.
+3. Day 15: Kafka events (`Roadmap.md`).
+4. Worth doing soon: B-36 (client logs the user out on the "just rotated, retry" refresh 401: retry once). Small items: B-35 (Messages item in `MobileBottomNav`), B-34.
 
 ## Open questions for Sarthak
 1. Was Day 7 skipped, or merged into 7B? (The README still has no Day 7 row.)
 2. Payment gateway for invoices: Razorpay test mode? (D-18)
 3. WhatsApp provider: Cloud API or Twilio? (D-19)
 4. Deploy host for server + AI service (D-20).
+5. Confirm the LLM provider (D-17). Day 14 is built on the Anthropic API, default model `claude-opus-5-5`; `claude-haiku-5-5` is far cheaper for one small classification, so say if you want it as the default.
 
 ## Session log
 | Date | Who | What | Branch/PR |

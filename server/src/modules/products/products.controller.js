@@ -2,6 +2,7 @@
 const asyncHandler = require('../../utils/asyncHandler');
 const { successResponse } = require('../../utils/response');
 const productsService = require('./products.service');
+const { getPriceStats } = require('./priceStats.service');
 
 const createProduct = asyncHandler(async (req, res) => {
   const product = await productsService.createProduct(req.user.id, req.body);
@@ -75,7 +76,13 @@ const listMyProducts = asyncHandler(async (req, res) => {
   return successResponse(res, result, 'Your listings retrieved.', 200);
 });
 
+const priceStats = asyncHandler(async (req, res) => {
+  const stats = await getPriceStats(req.query.categoryId, req.query.excludeId);
+  return successResponse(res, { stats }, 'Price range retrieved.', 200);
+});
+
 module.exports = {
+  priceStats,
   createProduct,
   updateProduct,
   publishProduct,

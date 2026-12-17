@@ -19,6 +19,7 @@ const chatRoutes = require('./modules/chat');
 const offerRoutes = require('./modules/offers');
 const reviewRoutes = require('./modules/reviews');
 const reportRoutes = require('./modules/reports');
+const aiRoutes = require('./modules/ai');
 
 const app = express();
 
@@ -44,6 +45,7 @@ app.use('/api/chat', chatRoutes);
 app.use('/api/offers', offerRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/reports', reportRoutes);
+app.use('/api/ai', aiRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 
 // Root route

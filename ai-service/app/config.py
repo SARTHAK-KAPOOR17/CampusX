@@ -10,6 +10,12 @@ class Settings(BaseSettings):
     host: str = "0.0.0.0"
     env: str = "development"
     cors_origins: str = "http://localhost:5173,http://localhost:3000,http://localhost:5000"
+    # Shared secret the CampusX server sends in X-Internal-Token. Required outside development.
+    ai_service_token: str = ""
+    # Provider key. Empty means AI is off and /categorize answers null.
+    anthropic_api_key: str = ""
+    llm_model: str = "claude-opus-5-5"
+    llm_timeout_seconds: float = 5.0
 
     class Config:
         env_file = ".env"

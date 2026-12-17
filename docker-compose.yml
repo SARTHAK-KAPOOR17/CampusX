@@ -111,6 +111,9 @@ services:
       EMAIL_FROM: ${EMAIL_FROM:-CampusX <noreply@campusx.edu>}
       LISTING_EXPIRY_DAYS: ${LISTING_EXPIRY_DAYS:-60}
       ENABLE_CRON: ${ENABLE_CRON:-true}
+      ENABLE_AI: ${ENABLE_AI:-false}
+      AI_SERVICE_URL: http://ai-service:8000
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-}  # must match the ai-service; required when ENABLE_AI=true in production
       STORAGE_ENDPOINT: http://minio:9000
       STORAGE_PUBLIC_ENDPOINT: ${STORAGE_PUBLIC_ENDPOINT:-http://localhost:9000}
       STORAGE_REGION: ${STORAGE_REGION:-us-east-1}
@@ -190,6 +193,9 @@ services:
       PORT: 8000
       HOST: 0.0.0.0
       ENV: ${AI_SERVICE_ENV:-development}
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}  # no default on purpose; empty = AI off
+      LLM_MODEL: ${LLM_MODEL:-claude-opus-5-5}
       CORS_ORIGINS: http://localhost:5173,http://localhost:3000,http://localhost:5000
     ports:
       - "8000:8000"

@@ -289,7 +289,13 @@ const listMyProductsValidation = [
     .withMessage(`status must be one of: ${VALID_STATUSES.join(', ')}`),
 ];
 
+const priceStatsValidation = [
+  query('categoryId').isUUID().withMessage('categoryId must be a valid UUID'),
+  query('excludeId').optional({ values: 'falsy' }).isUUID().withMessage('excludeId must be a valid UUID'),
+];
+
 module.exports = {
+  priceStatsValidation,
   VALID_CONDITIONS,
   VALID_STATUSES,
   VALID_AVAILABILITY,

@@ -5,7 +5,7 @@
 |---|---|---|---|
 | `client` | React 18 + Vite + Tailwind | 5173 | Live |
 | `server` | Node 20 + Express + Prisma | 5000 | Live |
-| `ai-service` | FastAPI (Python 3.11) | 8000 | **Only `/health`** |
+| `ai-service` | FastAPI (Python 3.11) | 8000 | `/health`, `POST /categorize` (token-protected, called by the server only) |
 | `postgres` | PostgreSQL (tsvector + pg_trgm) | 5432 | Live |
 | `redis` | Redis (cache, rate limit) | 6379 | Live |
 | `minio` | S3-compatible storage | 9000 | Live |
@@ -69,6 +69,6 @@ lib/motion.js  Framer Motion variants · styles/tokens.css  theme tokens
 
 ## Planned additions (see Roadmap.md)
 - `modules/offers`, `modules/reviews`, `modules/reports`, `modules/payments` (+ invoice PDF)
-- `services/events` (Kafka producer/consumer), `services/ai` (HTTP client to ai-service)
-- `ai-service/app/routers/` for categorize, price and moderation
+- `services/events` (Kafka producer/consumer)
+- `ai-service` moderation (Day 16); categorize is built (`app/categorize.py`, server `modules/ai`)
 - `/metrics` (prom-client) + Prometheus + Grafana in docker-compose

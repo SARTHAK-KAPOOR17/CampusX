@@ -16,7 +16,7 @@ import {
   Loader2,
   Eye,
 } from 'lucide-react';
-import { categoriesApi, productsApi } from '../services/api';
+import { aiApi, categoriesApi, productsApi } from '../services/api';
 import { useAuthStore } from '../store';
 import { ProductImageUploader } from '../components/ProductImageUploader';
 import { Price } from '../components/ui/Price';
@@ -66,6 +66,10 @@ export const SellPage = () => {
   const [error, setError] = useState('');
   const [currentStep, setCurrentStep] = useState(0);
   const [touchedFields, setTouchedFields] = useState({});
+  // null = not asked yet, {categoryId: null} = asked and nothing came back
+  const [suggestion, setSuggestion] = useState(null);
+  const [suggesting, setSuggesting] = useState(false);
+  const [priceStats, setPriceStats] = useState(null);
 
   useEffect(() => {
     categoriesApi
@@ -95,6 +99,27 @@ export const SellPage = () => {
       .catch((err) => setError(err.message || 'Could not load listing.'))
       .finally(() => setLoadingInitial(false));
   }, [id, isEditMode]);
+
+  useEffect(() => {
+    setPriceStats(null);
+    if (!categoryId) return;
+    productsApi
+      .priceStats(categoryId, id)
+      .then((res) => setPriceStats(res?.data?.stats || null))
+      .catch(() => {});
+  }, [categoryId, id]);
+
+  const handleSuggestCategory = async () => {
+    setSuggesting(true);
+    try {
+      const res = await aiApi.categorize(title, description);
+      setSuggestion(res?.data?.suggestion || { categoryId: null });
+    } catch {
+      setSuggestion({ categoryId: null }); // AI is optional: a failure just means no suggestion
+    } finally {
+      setSuggesting(false);
+    }
+  };
 
   // Verification gate - check if user is verified
   if (!user?.isVerifiedStudent) {
@@ -523,6 +548,30 @@ export const SellPage = () => {
                             {getFieldError('category') && (
                               <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{getFieldError('category')}</p>
                             )}
+                            {title.trim() && (
+                              <div className="mt-1.5 text-xs">
+                                <button
+                                  type="button"
+                                  onClick={handleSuggestCategory}
+                                  disabled={suggesting}
+                                  className="font-medium text-blue-700 dark:text-blue-300 hover:underline disabled:opacity-60"
+                                >
+                                  {suggesting ? 'Thinking...' : 'Suggest category'}
+                                </button>
+                                {suggestion?.categoryId && suggestion.categoryId !== categoryId && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setCategoryId(suggestion.categoryId)}
+                                    className="ml-2 px-2 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300"
+                                  >
+                                    Use {suggestion.name}
+                                  </button>
+                                )}
+                                {suggestion && !suggestion.categoryId && (
+                                  <span className="ml-2 text-cx-text-muted">No suggestion</span>
+                                )}
+                              </div>
+                            )}
                           </div>
 
                           <div>
@@ -638,6 +687,12 @@ export const SellPage = () => {
                             </div>
                             {getFieldError('price') && (
                               <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{getFieldError('price')}</p>
+                            )}
+                            {priceStats && (
+                              <p className="mt-1.5 text-xs text-cx-text-muted">
+                                Similar items: ₹{priceStats.p25.toLocaleString('en-IN')} to ₹
+                                {priceStats.p75.toLocaleString('en-IN')} ({priceStats.count} listings)
+                              </p>
                             )}
                           </div>
 
