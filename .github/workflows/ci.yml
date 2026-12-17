@@ -180,7 +180,12 @@ jobs:
         run: |
           cd ai-service
           pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: AI Service tests (no network, provider call is mocked)
+        run: |
+          cd ai-service
+          python -m pytest -q tests
 
       - name: Verify AI Service Module Imports & Config
         run: |

@@ -3,6 +3,7 @@ import time
 from datetime import datetime, timezone
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.categorize import router as categorize_router
 from app.config import settings
 
 start_time = time.time()
@@ -21,6 +22,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(categorize_router)
 
 @app.get("/")
 def read_root():
