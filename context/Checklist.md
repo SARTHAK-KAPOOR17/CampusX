@@ -38,7 +38,7 @@
 - [x] Server tests: 13 (REST + one real socket)
 - [x] Client: chat store + socket, Messages tab on Dashboard, header unread badge (not on `MobileBottomNav`)
 - [x] Client: enable "Chat with Seller" on the product page (2 places); chat notifications link to the conversation
-- [x] Client tests: `chatStore.test.js` (4), run in CI
+- [x] Client tests: `chatStore.test.js` (10), run in CI
 
 ## Pre-deploy
 - [ ] All env vars set; secrets are not the example values

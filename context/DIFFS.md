@@ -17,10 +17,12 @@ Read this instead of `git log` or scanning files. Add one entry per merged PR (n
 
 ### Day 11 — Real-time chat, client (PR 2, 2026-12-17)
 - Client: `services/chatSocket.js` (token in handshake `auth`, read fresh on every reconnect, at most one token refresh per rejected handshake), `store/chatStore.js` (inbox, threads, unread; duplicates dropped by id), `components/ChatPanel.jsx` (Dashboard Messages tab), Navbar Messages link with unread badge, "Chat with Seller" enabled on the product page (desktop and mobile bar), chat notifications link to the conversation (`notificationStore`). `App.jsx` connects only for verified students and disconnects on logout.
-- Tests: `store/chatStore.test.js` (4: ordering, dedupe, mark-read with a stale count, no socket for unverified). `npm test` added and run in CI.
+- Tests: `store/chatStore.test.js` (10: ordering, dedupe, mark-read with a stale count, no socket for unverified, in-place inbox updates, reconnect re-sync, mark-read echo). `npm test` added and run in CI.
+- Rate limit: pushes update the inbox in place (no refetch per message): 0 requests while on another tab, 1 (mark-read) with the thread open. A refetch costs 2 requests and production allows 100 per 15 min per IP.
+- Reconnect: every (re)connect re-syncs the inbox and the open thread's newest page (pushes are not replayed). Verified by restarting the server with the thread open.
 - Verified in the browser as a real buyer against a seller driven by script: start chat from a listing, send, live push, unread badge, offline notification, bell click opens the conversation.
 - Found and fixed while testing: `markRead` skipped the server when the local count was 0 (a pushed message is not counted yet), leaving open threads unread.
-- Notes: message text is rendered as text (React), never as HTML; the `c` URL param is only used if it is one of my own conversations. New: B-34, B-35.
+- Notes: message text is rendered as text (React), never as HTML; the `c` URL param is only used if it is one of my own conversations. New: B-34, B-35, B-36.
 
 ---
 
