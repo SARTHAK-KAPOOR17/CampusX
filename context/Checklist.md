@@ -49,6 +49,15 @@
 - [x] Server tests: `offers.test.js` (13)
 - [ ] Not built: live offer push, expiry of old pending offers (see DIFFS)
 
+## Day 13 — Reviews + reports
+- [x] `Review`, `Report` models + migration `add_reviews_reports` (trimmed per B-33; GIN indexes checked)
+- [x] `/api/reviews`: create (sale = SOLD + one ACCEPTED offer, reviewee derived on the server), sale status, public list per user
+- [x] Rating average and count recalculated in the same transaction under a row lock; tested with a lock-dependent test
+- [x] `/api/reports`: listing or user, one per reporter per target; `GET /api/admin/reports` read-only for moderators
+- [x] Client: review box in the chat thread, reviews on the public profile, Report dialog on product page and profile
+- [x] Server tests: `reviews.test.js` (11), `reports.test.js` (4); test-mode rate limit cap lifted
+- [ ] Not built: review edit/delete, review notifications, report resolve flow (Day 16), reviewing sales made without an offer (B-37)
+
 ## Pre-deploy
 - [ ] All env vars set; secrets are not the example values
 - [ ] `prisma migrate deploy` run

@@ -30,18 +30,12 @@ Indexes: sellerId, categoryId, status, price, createdAt, (status, categoryId, pr
 
 **Offer** (`offers`, migration `add_offers`): id, productId → Product (cascade), buyerId → User (cascade), sellerId → User (cascade), amount Decimal(10,2), proposedBy `OfferProposer` (BUYER | SELLER; a counter is SELLER), status `OfferStatus` (PENDING | COUNTERED | ACCEPTED | DECLINED | EXPIRED | WITHDRAWN), parentOfferId? (the offer a counter answers, no FK), holdUntil? (set on accept, 48 h), createdAt, updatedAt · idx (productId, status), (buyerId, createdAt), (sellerId, createdAt)
 
+**Review** (`reviews`, migration `add_reviews_reports`): id, productId → Product (cascade), reviewerId → User (cascade), revieweeId → User (cascade; set by the server from the sale), rating Int 1..5, comment? (500), createdAt · unique (productId, reviewerId) · idx (revieweeId, createdAt)
+
+**Report** (`reports`, same migration): id, reporterId → User (cascade), targetType `ReportTarget` (LISTING | USER), targetId (no FK; a product or user id), reason `ReportReason` (SPAM | PROHIBITED_ITEM | SCAM | HARASSMENT | OTHER), details? (500), status `ReportStatus` (OPEN | RESOLVED | DISMISSED), createdAt · unique (reporterId, targetType, targetId) · idx (status, createdAt), (targetType, targetId)
+
 ## Planned models (draft — confirm before migrating)
 ```prisma
-model Review {                  // Day 13 — one per reviewer per product
-  id String @id @default(uuid()); productId String; reviewerId String; revieweeId String
-  rating Int; comment String? @db.VarChar(500); createdAt DateTime @default(now())
-  @@unique([productId, reviewerId])
-}
-model Report {                  // Day 13
-  id String @id @default(uuid()); reporterId String
-  targetType String; targetId String; reason String; status String @default("OPEN")
-  createdAt DateTime @default(now())
-}
 model Payment {                 // Day 17
   id String @id @default(uuid()); productId String; buyerId String; sellerId String
   amount Decimal @db.Decimal(10,2); gatewayOrderId String @unique; gatewayPaymentId String?

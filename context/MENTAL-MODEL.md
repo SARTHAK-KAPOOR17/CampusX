@@ -12,7 +12,7 @@ OLX/Flipkart for **one campus**. Only verified Chitkara students can sell, chat,
 | Discover (search, filters, cache) | ✅ built |
 | Talk (chat) | ✅ built (Day 11) |
 | Deal (offers, reserve, payment, invoice) | ❌ Days 12, 17 |
-| Review (ratings, reports) | ❌ Day 13 |
+| Review (ratings, reports) | ✅ built (Day 13) |
 Right now the loop **stops after Discover**. A buyer can find an item but can't contact the seller. Closing this loop matters more than anything else.
 
 ## How to think about the code
