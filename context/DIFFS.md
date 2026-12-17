@@ -15,6 +15,15 @@ Read this instead of `git log` or scanning files. Add one entry per merged PR (n
 
 ---
 
+### Day 11 — Real-time chat, server (PR 1, 2026-12-17)
+- Server: `modules/chat` (routes, validators, controller, service, `chat.socket.js`); `loadAuthUser` exported from `middleware/auth.js`; `messageLimiter` in `middleware/security.js`; `index.js` attaches Socket.IO and disconnects sockets on shutdown.
+- DB: `20261217120000_add_chat` (Conversation, Message). Hand-trimmed: the generated SQL also tried to drop the search GIN indexes (B-33).
+- Env: none new (sockets reuse `CORS_ORIGIN`).
+- Tests: `chat.test.js` (13). Full server suite 110/110.
+- Notes: sending is REST, Socket.IO only pushes (D-15). Sending stays allowed after a listing is SOLD (pickup arrangements); starting a conversation needs an ACTIVE/RESERVED listing that isn't yours. New bugs B-32, B-33.
+
+---
+
 ### Fix — Light-theme accents, dev rate limits, demo images (PR #74, 2026-12-16)
 - Client: 222 pastel accent text classes (`text-*-200/300/400`) now darker in light theme with the pastel kept as `dark:` (B-28).
 - Server: `prisma/seedDemo.js` uploads demo images through the real image pipeline, valid blur placeholders, working `escapeXml`, no duplicate listings on re-run (B-30); `--clean` only removes the three demo sellers (B-31).

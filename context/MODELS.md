@@ -24,18 +24,12 @@ Indexes: sellerId, categoryId, status, price, createdAt, (status, categoryId, pr
 
 **Notification** (`notifications`, same migration): id, userId → User (cascade), type `NotificationType` (MESSAGE | OFFER | SALE | LISTING | TRANSACTION | ALERT | SYSTEM), title (120), body (300), data Json? (e.g. `{ productId, status }`), readAt?, createdAt · idx (userId, readAt, createdAt)
 
+**Conversation** (`conversations`, migration `20261217120000_add_chat`): id, productId → Product (cascade), buyerId → User (cascade), sellerId → User (cascade), lastMessageAt?, createdAt · unique (productId, buyerId) · idx (buyerId, lastMessageAt), (sellerId, lastMessageAt). Cascade on Product is safe: only never-published DRAFTs are hard-deleted, and nothing moves back to DRAFT.
+
+**Message** (`messages`, same migration): id, conversationId → Conversation (cascade), senderId → User (cascade), body (2000), readAt?, createdAt · idx (conversationId, createdAt)
+
 ## Planned models (draft — confirm before migrating)
 ```prisma
-model Conversation {            // Day 11 — one per (product, buyer)
-  id String @id @default(uuid()); productId String; buyerId String; sellerId String
-  lastMessageAt DateTime?; createdAt DateTime @default(now())
-  @@unique([productId, buyerId])
-}
-model Message {                 // Day 11
-  id String @id @default(uuid()); conversationId String; senderId String
-  body String @db.VarChar(2000); readAt DateTime?; createdAt DateTime @default(now())
-  @@index([conversationId, createdAt])
-}
 enum OfferStatus { PENDING COUNTERED ACCEPTED DECLINED EXPIRED WITHDRAWN }
 model Offer {                   // Day 12
   id String @id @default(uuid()); productId String; buyerId String

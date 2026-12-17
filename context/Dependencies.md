@@ -16,9 +16,11 @@ Don't add a package if an existing one already does the job. Note every new depe
 | multer 2, sharp 0.35 | uploads + image processing |
 | nodemailer 10 | OTP email |
 | node-cron 4 | listing expiry job |
+| socket.io 4 | chat push (rooms per user) |
 | pino 9, pino-http, pino-pretty | logging |
 | dotenv | env loading |
 | jest 29, supertest 7, cross-env, nodemon (dev) | tests + dev server |
+| socket.io-client 4 (dev) | socket test |
 | eslint 10, @eslint/js, globals (dev) | lint (`eslint.config.js`) |
 
 ## Client (`client/package.json`)
@@ -44,7 +46,8 @@ postgres · redis · minio · server · client · ai-service
 ## Planned (add only when the day comes)
 | Day | Package / service | Why |
 |---|---|---|
-| 11 | socket.io (server), socket.io-client (client), @socket.io/redis-adapter | chat |
+| 11 | socket.io-client (client) | chat UI (PR 2) |
+| later | @socket.io/redis-adapter | only when running more than one server instance; add re-auth + fail-open handling with it |
 | 14 | httpx + an LLM SDK (ai-service) | categorize / price |
 | 15 | kafkajs + kafka (KRaft) container | event bus |
 | 17 | gateway SDK (D-18), pdfkit | payments + invoice PDF |

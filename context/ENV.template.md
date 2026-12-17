@@ -60,7 +60,6 @@ Real values go in `.env` (never committed). Keep `*.env.example` in sync with th
 ## Planned (add when the feature is built)
 | Var | Day | Purpose |
 |---|---|---|
-| SOCKET_CORS_ORIGIN | 11 | Socket.IO origins |
 | OFFER_HOLD_HOURS | 12 | reserve timer |
 | AI_SERVICE_URL, AI_SERVICE_TOKEN, ENABLE_AI | 14 | server → AI calls |
 | LLM_API_KEY, LLM_MODEL (ai-service) | 14 | LLM provider |

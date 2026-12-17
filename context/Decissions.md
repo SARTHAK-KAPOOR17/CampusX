@@ -18,7 +18,7 @@ Format: **ID · Decision · Why · Status**. Add new ones at the bottom. Never e
 | D-12 | Redis-backed rate limiting (`rate-limit-redis`) | Works across multiple server instances | Accepted |
 | D-13 | Python only in `ai-service` (FastAPI) | Sarthak's rule: MERN + Python for AI only | Accepted |
 | D-14 | Theme via Tailwind `darkMode: 'class'` + `cx-*` tokens | Light/dark/system switcher | Accepted, **not fully applied** (see B-05) |
-| D-15 | Chat over Socket.IO, authenticated with the access token in the handshake | Real-time; reuses the JWT | Proposed |
+| D-15 | Chat: Socket.IO pushes, REST sends. Socket authenticated with the access token in the handshake `auth` (never the URL); each user joins room `user:<id>` | Real-time; reuses the JWT; sending over REST keeps `express-validator` + `sanitize.js` + rate limits + supertest coverage. No redis adapter yet: it doesn't fail open and there is one instance | Accepted (Day 11) |
 | D-16 | Kafka as the event bus (`listing.created`, `offer.accepted`, `message.sent`, `user.registered`) | Async notifications, audit, AI jobs | Proposed |
 | D-17 | AI features call an LLM API from FastAPI (categorize, price suggestion, moderation) | Fast to build; avoids training models | Proposed |
 | D-18 | Payment gateway for the invoice feature | **Open:** Razorpay test mode suggested; Sarthak to confirm | Open |
