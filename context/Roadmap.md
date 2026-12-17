@@ -17,7 +17,7 @@
 | 12 | Offers + hold: `Offer`, `/api/offers`, atomic accept, 48 h hold, offer strip in chat | #79 |
 | 13 | Reviews + reports: `Review`, `Report`, `/api/reviews`, `/api/reports`, atomic rating recalculation | #80 |
 | 14 | AI v1: ai-service `POST /categorize` (Anthropic API), server proxy `POST /api/ai/categorize`, price range + fair-price badge from our own listings, Sell suggestions | #81 |
-| 15 | Kafka events: `services/events` (fail-open, `ENABLE_KAFKA`), `listing.created` / `offer.accepted` / `message.sent`, in-process audit consumer, `AuditEvent` table, Kafka (KRaft) in compose | PR_NUM |
+| 15 | Kafka events: `services/events` (fail-open, `ENABLE_KAFKA`), `listing.created` / `offer.accepted` / `message.sent`, in-process audit consumer, `AuditEvent` table, Kafka (KRaft) in compose | #84 |
 
 ## ⏳ Pending (in order)
 | Day | Focus | Main deliverables |

@@ -15,7 +15,7 @@ Read this instead of `git log` or scanning files. Add one entry per merged PR (n
 
 ---
 
-### Day 15 — Kafka events + audit log (PR PR_NUM, 2026-12-17)
+### Day 15 — Kafka events + audit log (PR #84, 2026-12-17)
 - Server: new `services/events` adapter. `publish(type, {actorId, entityId, data})` returns at once, is not awaited at the call sites, never throws, and does nothing (kafkajs is not even loaded) unless `ENABLE_KAFKA=true`. After a failed send it drops events for 30 s instead of retrying on every request, and logs the failure once.
 - Events (topic = type): `listing.created` (means "first published": `createProduct` without `saveAsDraft`, and `publishProduct`; never a draft, and not a relist from EXPIRED, a released hold or a moderator restore, because those listings were already public), `offer.accepted` (emitted after the `$transaction` commits; a 409 emits nothing), `message.sent` (ids only, never the text). Payload `{eventId, type, occurredAt, actorId, entityId, data}`, message key = `entityId`, `data` holds ids only.
 - Audit: new `AuditEvent` model (`audit_events`; id = the producer's `eventId`, so a redelivered message cannot insert twice; no foreign keys, so rows outlive a deleted user or listing). Consumer `services/events/consumer.js` runs inside the server process (started from `index.js`, never `app.js`, so supertest never starts it), group id `campusx-audit`, creates the 3 topics itself, retries every 30 s if the broker is down, stops on SIGTERM. Bad JSON or a wrong shape is logged and skipped.
