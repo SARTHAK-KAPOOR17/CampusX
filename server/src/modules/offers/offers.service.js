@@ -67,6 +67,8 @@ const createOffer = async (user, { productId, amount }) => {
   });
 
   const conversation = await chatService.startConversation(user, productId); // sellers find offers in the thread
+  // Sellers only list conversations with activity: an offer counts, so it shows up in their inbox.
+  await prisma.conversation.update({ where: { id: conversation.id }, data: { lastMessageAt: new Date() } });
   await tell(offer, product.sellerId, 'New offer', `You received an offer of ₹${amount} on "${product.title}".`);
   return { ...formatOffer(offer), conversationId: conversation.id };
 };

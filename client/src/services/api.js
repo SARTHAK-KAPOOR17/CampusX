@@ -203,6 +203,15 @@ export const chatApi = {
   markRead: (id) => apiClient.patch(`/api/chat/conversations/${id}/read`),
 };
 
+export const offersApi = {
+  create: (productId, amount) => apiClient.post('/api/offers', { productId, amount }),
+  list: (conversationId) => apiClient.get('/api/offers', { params: { conversationId } }),
+  accept: (id) => apiClient.patch(`/api/offers/${id}/accept`),
+  decline: (id) => apiClient.patch(`/api/offers/${id}/decline`),
+  withdraw: (id) => apiClient.patch(`/api/offers/${id}/withdraw`),
+  counter: (id, amount) => apiClient.post(`/api/offers/${id}/counter`, { amount }),
+};
+
 export const dashboardApi = {
   summary: () => apiClient.get('/api/dashboard/summary'),
 };

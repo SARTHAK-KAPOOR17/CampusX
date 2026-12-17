@@ -108,6 +108,8 @@ describe('Offers Suite', () => {
       expect(res.body.data.offer).toMatchObject({ amount: 800, status: 'PENDING', proposedBy: 'BUYER', buyerId: buyer.user.id });
       expect(res.body.data.offer.conversationId).toBeTruthy();
       expect(await offerNotifications(seller.user.id)).toBe(before + 1);
+      const inbox = await request(app).get('/api/chat/conversations').set(auth(seller));
+      expect(inbox.body.data.conversations.some((c) => c.id === res.body.data.offer.conversationId)).toBe(true);
     });
 
     it('rejects bad amounts, own listings, above-asking offers and non-negotiable listings', async () => {

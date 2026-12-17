@@ -590,17 +590,16 @@ export const ProductDetailPage = () => {
                     <MessageSquare className="w-4 h-4" />
                     Chat with Seller
                   </Button>
-                  <Tooltip content="Coming soon - make an offer on this item">
-                    <Button
-                      variant="outline"
-                      className="w-full"
-                      disabled
-                      aria-disabled="true"
-                    >
-                      <Tag className="w-4 h-4" />
-                      Make an Offer
-                    </Button>
-                  </Tooltip>
+                  <Button
+                    variant="outline"
+                    className="w-full"
+                    onClick={handleChat}
+                    disabled={chatBusy || product.status !== 'ACTIVE' || product.isNegotiable === false}
+                    title={product.isNegotiable === false ? 'The seller is not taking offers on this item' : undefined}
+                  >
+                    <Tag className="w-4 h-4" />
+                    Make an Offer
+                  </Button>
                 </div>
               )}
 
@@ -696,7 +695,13 @@ export const ProductDetailPage = () => {
             <Button variant="secondary" className="w-10 h-10 p-0" aria-label="Chat with seller" onClick={handleChat} disabled={isOwner || chatBusy}>
               <MessageSquare className="w-5 h-5" />
             </Button>
-            <Button variant="primary" className="w-10 h-10 p-0" aria-label="Make offer" disabled>
+            <Button
+              variant="primary"
+              className="w-10 h-10 p-0"
+              aria-label="Make offer"
+              onClick={handleChat}
+              disabled={isOwner || chatBusy || product.status !== 'ACTIVE' || product.isNegotiable === false}
+            >
               <Tag className="w-5 h-5" />
             </Button>
           </div>
