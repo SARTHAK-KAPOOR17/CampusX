@@ -63,7 +63,7 @@
 - [x] Server `POST /api/ai/categorize` proxy (login, verified, limiter, validators), fails open, production token check
 - [x] `GET /api/products/price-stats` (median, p25, p75; null under 5 listings)
 - [x] Client: Suggest category chip, price range hint on Sell, Fair price badge on the product page
-- [x] Tests: ai-service pytest (17) added to CI; server `ai.test.js` (10); no test uses the network or demo data
+- [x] Tests: ai-service pytest (18) added to CI; server `ai.test.js` (10); no test uses the network or demo data
 - [x] Browser-checked with AI off: Suggest category shows "No suggestion", price hint and badge render
 - [ ] Not run: the real provider call (needs `ANTHROPIC_API_KEY` in `ai-service/.env`, set by Sarthak)
 - [ ] Not built: moderation (Day 16), badge on listing cards

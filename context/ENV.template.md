@@ -44,7 +44,7 @@ Real values go in `.env` (never committed). Keep `*.env.example` in sync with th
 | ENABLE_AI | false | turns on `POST /api/ai/categorize` (off = it answers null) |
 | AI_SERVICE_URL | http://localhost:8000 (compose: http://ai-service:8000) | where the server calls the ai-service |
 | AI_SERVICE_TOKEN | long random string | sent as `X-Internal-Token`; must equal the ai-service value; the server refuses to start with ENABLE_AI=true and this empty in production |
-| AI_TIMEOUT_MS | 12000 | must stay longer than the ai-service `LLM_TIMEOUT_SECONDS` |
+| AI_TIMEOUT_MS | 12000 | must exceed twice the ai-service `LLM_TIMEOUT_SECONDS` (one retry) plus about 1 s |
 
 ## Client (`client/.env`)
 | Var | Example |
@@ -60,7 +60,7 @@ Real values go in `.env` (never committed). Keep `*.env.example` in sync with th
 | ENV | development |
 | APP_NAME | CampusX AI Microservice |
 | CORS_ORIGIN | http://localhost:5173,http://localhost:3000,http://localhost:5000 (REST and Socket.IO) |
-| AI_SERVICE_TOKEN | same value as the server | required unless ENV=development; calls without it get 401 |
+| AI_SERVICE_TOKEN | same value as the server | required whenever `ANTHROPIC_API_KEY` is set (any `ENV`); calls without it get 401 |
 | ANTHROPIC_API_KEY | — | provider key, `ai-service/.env` only, never a `VITE_*` var. Empty = AI off |
 | LLM_MODEL | claude-opus-5-5 | provider model id |
 | LLM_TIMEOUT_SECONDS | 5 | per provider call |

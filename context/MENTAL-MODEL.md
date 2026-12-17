@@ -19,12 +19,12 @@ Right now the loop **stops after Discover**. A buyer can find an item but can't 
 - **Each domain is a module** (`server/src/modules/<x>`): routes → controller → service → Prisma. If you need a new thing, it's a new module, not edits across five modules.
 - **The service owns the rules.** Status changes only go through the state machine in `products.service.js`.
 - **Infra sits behind adapters**: `services/storage`, `services/cache`, and later `services/events` and `services/ai`. Modules never talk to S3, Redis or Kafka directly.
-- **Everything optional fails open**: Redis now; AI, Kafka and WhatsApp later get `ENABLE_*` flags so the core marketplace runs without them.
+- **Everything optional fails open**: Redis and AI now (`ENABLE_AI`); Kafka and WhatsApp later get `ENABLE_*` flags so the core marketplace runs without them.
 - **The client mirrors the server**: one page per flow, a Zustand store per concern, and all HTTP calls through `services/api.js`.
 
 ## What "AI-powered" will mean (keep it small)
-1. Auto-category + tags from the title and description.
-2. Fair-price suggestion.
+1. Auto-category from the title and description (built, Day 14; tags not built).
+2. Fair-price hint (built, Day 14, plain statistics over our listings, not an LLM).
 3. Moderation before publish.
 4. (Optional) Visual "similar items".
 All of these live behind the FastAPI service, and the server calls them over HTTP.

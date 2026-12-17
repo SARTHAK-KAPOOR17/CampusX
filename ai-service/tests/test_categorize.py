@@ -18,7 +18,6 @@ AUTH = {"X-Internal-Token": "secret-token"}
 def configured(monkeypatch):
     monkeypatch.setattr(settings, "ai_service_token", "secret-token")
     monkeypatch.setattr(settings, "anthropic_api_key", "test-key")
-    monkeypatch.setattr(settings, "env", "production")
 
 
 def llm_says(monkeypatch, text):
@@ -42,16 +41,18 @@ def test_missing_or_wrong_token_is_401(monkeypatch):
     assert post(headers={"X-Internal-Token": "nope"}).status_code == 401
 
 
-def test_empty_server_token_is_refused_outside_development(monkeypatch):
+@pytest.mark.parametrize("env", ["development", "production"])
+def test_a_key_without_a_server_token_is_refused_in_every_env(monkeypatch, env):
     monkeypatch.setattr(settings, "ai_service_token", "")
+    monkeypatch.setattr(settings, "env", env)
+    llm_says(monkeypatch, json.dumps({"categoryId": "c-books"}))
     assert post(headers={}).status_code == 401
 
 
-def test_empty_server_token_is_allowed_in_development(monkeypatch):
+def test_no_key_and_no_token_is_just_null(monkeypatch):
     monkeypatch.setattr(settings, "ai_service_token", "")
-    monkeypatch.setattr(settings, "env", "development")
-    llm_says(monkeypatch, json.dumps({"categoryId": "c-books"}))
-    assert post(headers={}).json() == {"categoryId": "c-books"}
+    monkeypatch.setattr(settings, "anthropic_api_key", "")
+    assert post(headers={}).json() == {"categoryId": None}
 
 
 @pytest.mark.parametrize(

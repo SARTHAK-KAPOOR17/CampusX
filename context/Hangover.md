@@ -7,7 +7,7 @@
 - Also merged: **#74** light-theme accents, dev rate limits, demo images (B-28…B-31).
 - Merged: **#76**, **#77** Day 11 chat, **#78** handover, **#79** Day 12 offers + hold, **#80** Day 13 reviews + reports.
 - Open: **#81** Day 14 AI v1 (`feature/day-14-ai-v1`): ai-service `/categorize` (Anthropic API), `/api/ai/categorize`, `/api/products/price-stats`, Sell suggestions, Fair price badge.
-- Tests: server 16/16 suites, 149/149 tests; ai-service 17 pytest tests (in CI) (local Postgres + Redis via `docker compose up -d postgres redis minio`). Client: `npm run build`, `npm run lint` and `npm test` (10 chat store tests, run in CI) clean. Server: `npm run lint` clean.
+- Tests: server 16/16 suites, 149/149 tests; ai-service 18 pytest tests (in CI) (local Postgres + Redis via `docker compose up -d postgres redis minio`). Client: `npm run build`, `npm run lint` and `npm test` (10 chat store tests, run in CI) clean. Server: `npm run lint` clean.
 - Light theme verified by eye on Marketplace, Dashboard (overview + listings) and Login. Product page, Sell, Profile and the other pages were not checked by eye (the product lightbox overlay is theme-based, so it is fine by code reading).
 - The old Day 7 stash and `backup/day7-wip` branch were deleted after #73 merged (everything useful had landed; its UI-2 screenshots were login-redirect captures).
 - `.claude/launch.json` (local, uncommitted) starts server + client for the in-app browser.

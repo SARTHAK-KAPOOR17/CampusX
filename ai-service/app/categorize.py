@@ -44,10 +44,11 @@ class CategorizeResponse(BaseModel):
 def require_token(x_internal_token: str = Header(default="")) -> None:
     expected = settings.ai_service_token
     if not expected:
-        # An unset token is only acceptable on a developer machine.
-        if settings.env == "development":
-            return
-        raise HTTPException(status_code=401, detail="Unauthorized")
+        # No token is fine only while there is no key to spend (then /categorize answers null).
+        # With a key the token is always required: port 8000 may be reachable from the network.
+        if settings.anthropic_api_key:
+            raise HTTPException(status_code=401, detail="Unauthorized")
+        return
     if not hmac.compare_digest(x_internal_token.encode(), expected.encode()):
         raise HTTPException(status_code=401, detail="Unauthorized")
 
