@@ -465,6 +465,8 @@ const updateModeratorStatus = async (productId, targetStatus) => {
   });
 
   await invalidateProductCaches(productId);
+  // Same rule as the seller path: a listing leaving RESERVED has no hold any more.
+  if (existing.status === 'RESERVED') await closeAcceptedOffer(productId);
   await notify(notifications.triggerListingStatusChange(productId, existing.status, targetStatus));
   return formatProductDetail(updated);
 };

@@ -130,10 +130,18 @@ const accept = async (user, offerId) => {
   });
 
   await bustProductCaches(offer.productId);
-  await tell(offer, otherParty(offer, user), 'Offer accepted', `Your offer on "${offer.product.title}" was accepted. The item is held for you for ${HOLD_HOURS} hours.`);
+  const acceptedByBuyer = user.id === offer.buyerId; // the buyer accepts a counter; otherwise the seller accepts an offer
+  await tell(
+    offer,
+    otherParty(offer, user),
+    'Offer accepted',
+    acceptedByBuyer
+      ? `The buyer accepted your counter on "${offer.product.title}". The item is reserved for ${HOLD_HOURS} hours.`
+      : `Your offer on "${offer.product.title}" was accepted. The item is held for you for ${HOLD_HOURS} hours.`
+  );
   for (const lost of losers) {
-    const owner = lost.proposedBy === 'BUYER' ? lost.buyerId : lost.sellerId;
-    await tell(lost, owner, 'Offer declined', `Your offer on "${offer.product.title}" was declined because the item was reserved.`);
+    // A lost offer or counter always sits in some buyer's thread: tell that buyer.
+    await tell(lost, lost.buyerId, 'Offer declined', `Your offer on "${offer.product.title}" was declined because the item was reserved.`);
   }
   return reload(offerId);
 };
@@ -195,13 +203,13 @@ const counter = async (user, offerId, amount) => {
  */
 const releaseExpiredHolds = async (now = new Date()) => {
   const due = await prisma.offer.findMany({
-    where: { status: 'ACCEPTED', holdUntil: { lte: now }, product: { status: 'RESERVED' } },
+    where: { status: 'ACCEPTED', holdUntil: { lte: now }, product: { status: 'RESERVED', deletedAt: null } },
     include: { product: { select: { title: true } } },
   });
   let released = 0;
   for (const offer of due) {
     const done = await prisma.$transaction(async (tx) => {
-      const freed = await tx.product.updateMany({ where: { id: offer.productId, status: 'RESERVED' }, data: { status: 'ACTIVE' } });
+      const freed = await tx.product.updateMany({ where: { id: offer.productId, status: 'RESERVED', deletedAt: null }, data: { status: 'ACTIVE' } });
       if (freed.count !== 1) return false;
       await tx.offer.updateMany({ where: { id: offer.id, status: 'ACCEPTED' }, data: { status: 'EXPIRED' } });
       return true;

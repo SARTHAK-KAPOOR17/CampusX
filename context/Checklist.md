@@ -44,9 +44,9 @@
 - [x] `Offer` model + migration `add_offers` (trimmed per B-33; GIN indexes checked)
 - [x] `/api/offers`: make, list per conversation, accept, decline, withdraw, counter; verified students only
 - [x] Accept is atomic: listing RESERVED + 48 h hold + other pending offers declined; two simultaneous accepts → one 409
-- [x] Hold release in the hourly job; SOLD / UNDER_REVIEW / manually released listings untouched
+- [x] Hold release in the hourly job; SOLD / UNDER_REVIEW / deleted / released-by-seller-or-moderator listings untouched
 - [x] Client: offer strip in the chat thread, "Make an Offer" enabled on the product page, `OFFER` notifications open the thread
-- [x] Server tests: `offers.test.js` (11)
+- [x] Server tests: `offers.test.js` (13)
 - [ ] Not built: live offer push, expiry of old pending offers (see DIFFS)
 
 ## Pre-deploy

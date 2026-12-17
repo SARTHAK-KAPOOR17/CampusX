@@ -31,8 +31,9 @@ describe('Offers Suite', () => {
   let buyer2;
   let outsider;
   let unverified;
+  let moderator;
 
-  const createUser = async (prefix, verified = true) => {
+  const createUser = async (prefix, verified = true, role = 'STUDENT') => {
     const email = `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}${TEST_DOMAIN}`.toLowerCase();
     createdEmails.push(email);
     const user = await prisma.user.create({
@@ -40,7 +41,7 @@ describe('Offers Suite', () => {
         name: `Offer ${prefix}`,
         email,
         passwordHash: await bcrypt.hash(STRONG_PASSWORD, 12),
-        role: 'STUDENT',
+        role,
         isActive: true,
         isVerifiedStudent: verified,
         ...(verified
@@ -86,6 +87,7 @@ describe('Offers Suite', () => {
     buyer2 = await createUser('buyer2');
     outsider = await createUser('outsider');
     unverified = await createUser('unverified', false);
+    moderator = await createUser('moderator', true, 'MODERATOR');
   });
 
   afterAll(async () => {
@@ -232,6 +234,34 @@ describe('Offers Suite', () => {
       await prisma.offer.update({ where: { id: manualOffer.id }, data: { holdUntil: new Date(Date.now() - 1000) } });
       await releaseExpiredHolds();
       expect(await productStatus(manual)).toBe('RESERVED');
+    });
+
+    it('does not let an old hold free a listing a moderator reviewed and the seller reserved again', async () => {
+      const productId = await publishProduct(seller, 'Offer hold moderator item');
+      const first = (await offer(buyer, productId, 900)).body.data.offer;
+      await act(seller, first.id, 'accept');
+      const review = (status) =>
+        request(app).patch(`/api/admin/products/${productId}/status`).set(auth(moderator)).send({ status });
+      expect((await review('UNDER_REVIEW')).statusCode).toBe(200);
+      expect((await review('ACTIVE')).statusCode).toBe(200);
+      expect((await prisma.offer.findUnique({ where: { id: first.id } })).status).toBe('EXPIRED');
+
+      const second = (await offer(buyer2, productId, 950)).body.data.offer;
+      await act(seller, second.id, 'accept');
+      await prisma.offer.update({ where: { id: first.id }, data: { holdUntil: new Date(Date.now() - 1000) } });
+      await releaseExpiredHolds();
+      expect(await productStatus(productId)).toBe('RESERVED');
+      expect((await prisma.offer.findUnique({ where: { id: second.id } })).status).toBe('ACCEPTED');
+    });
+
+    it('leaves a deleted listing alone', async () => {
+      const productId = await publishProduct(seller, 'Offer hold deleted item');
+      const made = (await offer(buyer, productId, 900)).body.data.offer;
+      await act(seller, made.id, 'accept');
+      expect((await request(app).delete(`/api/products/${productId}`).set(auth(seller))).statusCode).toBe(200);
+      await prisma.offer.update({ where: { id: made.id }, data: { holdUntil: new Date(Date.now() - 1000) } });
+      await releaseExpiredHolds();
+      expect(await productStatus(productId)).toBe('RESERVED');
     });
   });
 });
