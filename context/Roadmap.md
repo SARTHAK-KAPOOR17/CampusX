@@ -13,7 +13,7 @@
 | 8 (UI-2) | Marketplace, product page, dashboard, profile, wishlist, notifications, sell stepper UI | #65 |
 | 9 | Fix pass: light theme on tokens, real ESLint, README, bugs B-01…B-10 | #73, #74 |
 | 10 | Wishlist + notifications backend (models, APIs, triggers, synced stores) | #72 |
-| 11 | Real-time chat: Conversation/Message, `/api/chat`, Socket.IO push, Messages tab, header badge, Chat with Seller | #76, PR 2 |
+| 11 | Real-time chat: Conversation/Message, `/api/chat`, Socket.IO push, Messages tab, header badge, Chat with Seller | #76, #77 |
 
 ## ⏳ Pending (in order)
 | Day | Focus | Main deliverables |

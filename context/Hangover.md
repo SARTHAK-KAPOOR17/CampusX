@@ -5,7 +5,7 @@
 ## Current state (2026-12-17, end of session)
 - Merged to `main` this session: **#71** auth security (B-15…B-18), **#72** Day 10 wishlist + notifications backend (B-01…B-04, B-12…B-14, B-19…B-22, B-25), **#73** Day 9 fix pass (B-05…B-08, B-10, B-26, B-27).
 - Also merged: **#74** light-theme accents, dev rate limits, demo images (B-28…B-31).
-- Merged: **#76** Day 11 chat server. Open: Day 11 PR 2 (client chat) on `feature/day-11-chat-client`.
+- Merged: **#76** Day 11 chat server. Open: **#77** Day 11 client chat (`feature/day-11-chat-client`).
 - Tests: server 12/12 suites, 110/110 tests (local Postgres + Redis via `docker compose up -d postgres redis minio`). Client: `npm run build`, `npm run lint` and `npm test` (10 chat store tests, run in CI) clean. Server: `npm run lint` clean.
 - Light theme verified by eye on Marketplace, Dashboard (overview + listings) and Login. Product page, Sell, Profile and the other pages were not checked by eye (the product lightbox overlay is theme-based, so it is fine by code reading).
 - The old Day 7 stash and `backup/day7-wip` branch were deleted after #73 merged (everything useful had landed; its UI-2 screenshots were login-redirect captures).
@@ -34,5 +34,5 @@ See `Bugs.md`. Open ones worth knowing:
 | 2026-12-16 | Claude (chat) | Audited repo, wrote context files, listed bugs | — |
 | 2026-12-16 | Claude Code | Read-through + audit; removed `window.__` hooks; fixed screenshot script; added `CLAUDE.md` + `context/`; added B-12…B-25 to `Bugs.md`. | `feature/day-7-wishlist-dashboard-notifications` (uncommitted, later stashed) |
 | 2026-12-17 | Claude Code | Day 11 chat, server side: models + migration, `/api/chat`, Socket.IO push, offline notification, 13 tests (110 total). Found B-32, B-33. | #76 |
-| 2026-12-17 | Claude Code | Day 11 chat client: store, socket service, Messages tab, header badge, Chat with Seller, 4 client tests (now in CI); browser-verified end to end. Found B-34, B-35, B-36. | Day 11 client PR |
+| 2026-12-17 | Claude Code | Day 11 chat client: store, socket service, Messages tab, header badge, Chat with Seller, 4 client tests (now in CI); browser-verified end to end. Found B-34, B-35, B-36. | #77 |
 | 2026-12-16 | Claude Code | Auth security fixes; Day 10 backend + client stores + triggers; unread-count cache bug; Day 9 fix pass (tokens, ESLint, README); found and fixed B-26…B-31. | #71, #72, #73, #74 |
