@@ -158,6 +158,16 @@ export const ChatPanel = () => {
 
   useEffect(() => () => closeConversation(), [closeConversation]);
 
+  // Messages that arrived while the tab was in the background count as read once the user is back on the open thread.
+  useEffect(() => {
+    const onVisible = () => {
+      const id = useChatStore.getState().activeId;
+      if (!document.hidden && id) useChatStore.getState().markRead(id);
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, []);
+
   const select = (id) => {
     const next = new URLSearchParams(searchParams);
     next.set('c', id);

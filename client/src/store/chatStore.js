@@ -46,7 +46,7 @@ export const useChatStore = create((set, get) => ({
         }
         const me = useAuthStore.getState().user?.id;
         if (message.senderId !== me && get().activeId === conversationId && !document.hidden) {
-          get().markRead(conversationId); // already looking at it
+          get().markRead(conversationId).then(get().refreshInbox); // already looking at it; refresh once the server has it
         } else {
           get().refreshInbox();
         }
@@ -116,11 +116,14 @@ export const useChatStore = create((set, get) => ({
 
   markRead: async (id) => {
     const conv = get().conversations.find((c) => c.id === id);
-    if (!conv || conv.unreadCount === 0) return;
-    set({
-      conversations: get().conversations.map((c) => (c.id === id ? { ...c, unreadCount: 0 } : c)),
-      unreadCount: Math.max(0, get().unreadCount - conv.unreadCount),
-    });
+    if (!conv) return;
+    // The local count can be stale (a pushed message is not counted yet), so always tell the server.
+    if (conv.unreadCount > 0) {
+      set({
+        conversations: get().conversations.map((c) => (c.id === id ? { ...c, unreadCount: 0 } : c)),
+        unreadCount: Math.max(0, get().unreadCount - conv.unreadCount),
+      });
+    }
     try {
       await chatApi.markRead(id);
     } catch {
