@@ -19,7 +19,7 @@ const HighlightMatch = ({ text, query }) => {
         part.toLowerCase() === cleanQuery.toLowerCase() ? (
           <mark
             key={idx}
-            className="bg-blue-500/30 text-blue-200 rounded px-0.5 font-semibold"
+            className="bg-blue-500/30 text-blue-800 dark:text-blue-200 rounded px-0.5 font-semibold"
           >
             {part}
           </mark>
@@ -160,9 +160,9 @@ export const SearchBarAutocomplete = ({
   };
 
   const renderIcon = (type) => {
-    if (type === 'category') return <Tag className="w-3.5 h-3.5 text-indigo-400 shrink-0" />;
-    if (type === 'popular') return <TrendingUp className="w-3.5 h-3.5 text-amber-400 shrink-0" />;
-    return <ShoppingBag className="w-3.5 h-3.5 text-blue-400 shrink-0" />;
+    if (type === 'category') return <Tag className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />;
+    if (type === 'popular') return <TrendingUp className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />;
+    return <ShoppingBag className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />;
   };
 
   return (
@@ -238,7 +238,7 @@ export const SearchBarAutocomplete = ({
                 {showingPopular ? 'Popular searches' : 'Suggestions'}
               </span>
               {loadingSuggest && (
-                <span className="text-[11px] text-blue-400">Searching...</span>
+                <span className="text-[11px] text-blue-600 dark:text-blue-400">Searching...</span>
               )}
             </div>
 

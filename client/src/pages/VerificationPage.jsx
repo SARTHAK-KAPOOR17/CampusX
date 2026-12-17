@@ -187,7 +187,7 @@ export const VerificationPage = () => {
         </div>
 
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center mx-auto">
             {step === 'verified' ? (
               <ShieldCheck className="w-6 h-6" />
             ) : (
@@ -203,16 +203,16 @@ export const VerificationPage = () => {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"
+            className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm"
           >
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
             <span>{error}</span>
           </div>
         )}
 
         {infoMessage && step !== 'verified' && (
-          <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-200 text-sm">
-            <MailCheck className="w-4 h-4 shrink-0 mt-0.5 text-blue-400" />
+          <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-800 dark:text-blue-200 text-sm">
+            <MailCheck className="w-4 h-4 shrink-0 mt-0.5 text-blue-600 dark:text-blue-400" />
             <span>{infoMessage}</span>
           </div>
         )}
@@ -224,12 +224,12 @@ export const VerificationPage = () => {
               animate={{ scale: 1, rotate: 0 }}
               transition={MOTION_SPRINGS.pop}
             >
-              <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto" />
+              <CheckCircle2 className="w-12 h-12 text-emerald-600 dark:text-emerald-400 mx-auto" />
             </m.div>
             <h2 className="text-lg font-bold text-cx-text">You&apos;re a Verified Student!</h2>
             <p className="text-sm text-cx-text-muted">
               Verified college email:{' '}
-              <span className="font-mono text-emerald-300">
+              <span className="font-mono text-emerald-700 dark:text-emerald-300">
                 {user?.collegeEmail || collegeEmail}
               </span>
             </p>
@@ -339,7 +339,7 @@ export const VerificationPage = () => {
                   type="button"
                   disabled={loading}
                   onClick={() => handleRequestOtp()}
-                  className="text-blue-400 hover:text-blue-300 font-semibold"
+                  className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-semibold"
                 >
                   Resend OTP
                 </button>

@@ -10,8 +10,8 @@ Real values go in `.env` (never committed). Keep `*.env.example` in sync with th
 | NODE_ENV | development | env |
 | DATABASE_URL | postgresql://campusx_user:***@localhost:5432/campusx_db?schema=public | Postgres |
 | CORS_ORIGIN | http://localhost:5173,http://localhost:3000 | allowed origins |
-| RATE_LIMIT_WINDOW_MS / RATE_LIMIT_MAX | 900000 / 100 | global limit |
-| AUTH_RATE_LIMIT_WINDOW_MS / AUTH_RATE_LIMIT_MAX | 900000 / 20 | auth limit |
+| RATE_LIMIT_WINDOW_MS / RATE_LIMIT_MAX | 900000 / 100 (dev example: 1000) | global limit |
+| AUTH_RATE_LIMIT_WINDOW_MS / AUTH_RATE_LIMIT_MAX | 900000 / 20 (dev example: 200) | auth limit |
 | BODY_LIMIT | 10mb | body size |
 | LOG_LEVEL | info | pino |
 | JWT_ACCESS_SECRET | 64+ random chars | access token signing |

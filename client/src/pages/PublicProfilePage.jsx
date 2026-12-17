@@ -68,7 +68,7 @@ export const PublicProfilePage = () => {
   if (error || !profile) {
     return (
       <div className="max-w-lg mx-auto my-14 p-8 rounded-2xl bg-cx-surface-raised/80 border border-rose-500/30 text-center space-y-4">
-        <AlertCircle className="w-10 h-10 text-rose-400 mx-auto" />
+        <AlertCircle className="w-10 h-10 text-rose-600 dark:text-rose-400 mx-auto" />
         <h2 className="text-xl font-bold text-cx-text">Profile Unavailable</h2>
         <p className="text-sm text-cx-text-muted">{error || 'This user profile was not found.'}</p>
         <Link
@@ -117,7 +117,7 @@ export const PublicProfilePage = () => {
                       key={star}
                       className={`w-4 h-4 ${
                         star <= Math.round(avgRating)
-                          ? 'text-amber-400 fill-amber-400'
+                          ? 'text-amber-600 dark:text-amber-400 fill-amber-400'
                           : 'text-cx-text-subtle'
                       }`}
                     />
@@ -142,7 +142,7 @@ export const PublicProfilePage = () => {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted flex items-center gap-1.5">
-              <GraduationCap className="w-3.5 h-3.5 text-blue-400" />
+              <GraduationCap className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
               Course
             </span>
             <p className="text-sm font-medium text-cx-text">
@@ -152,7 +152,7 @@ export const PublicProfilePage = () => {
 
           <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5 text-indigo-400" />
+              <BookOpen className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
               Branch
             </span>
             <p className="text-sm font-medium text-cx-text">
@@ -162,7 +162,7 @@ export const PublicProfilePage = () => {
 
           <div className="p-4 rounded-xl bg-cx-surface/60 border border-cx-border/50 space-y-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-cx-text-muted flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-emerald-400" />
+              <Calendar className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               Year
             </span>
             <p className="text-sm font-medium text-cx-text">
@@ -268,7 +268,7 @@ const PublicListingCard = ({ item, index }) => {
 
         <div className="p-3 sm:p-4 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-md">
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-700 dark:text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-md">
               <Tag className="w-3 h-3" />
               {item.category?.name || 'General'}
             </span>
@@ -281,7 +281,7 @@ const PublicListingCard = ({ item, index }) => {
           <div className="flex items-baseline gap-2">
             <Price amount={item.price} className="text-lg sm:text-xl font-extrabold" />
             {item.isNegotiable && (
-              <span className="text-[11px] font-medium text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+              <span className="text-[11px] font-medium text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
                 Negotiable
               </span>
             )}
