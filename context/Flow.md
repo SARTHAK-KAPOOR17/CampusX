@@ -31,7 +31,7 @@ Product create/update/status/delete → bump version key → old list keys becom
 
 ## 8. Planned flows (not built)
 - **Chat:** client connects Socket.IO with the JWT in `auth.token` (verified students only) → joins room `user:<id>`. Send = `POST /api/chat/conversations/:id/messages` (validated, sanitized, rate limited) → saved with `lastMessageAt` in one transaction → `message:new` emitted to both users' rooms (the client drops duplicates by message id) → if the recipient has no live socket, one `MESSAGE` notification per conversation per 10 min. Reading = `PATCH .../read` → `conversation:read` to the reader's other tabs.
-- **Offer:** buyer `POST /offers` → seller accept/counter/decline → on accept, listing → RESERVED with a hold timer → SOLD or back to ACTIVE.
+- **Offer (built, Day 12):** buyer `POST /api/offers` (also opens the chat thread) → seller accept/counter/decline → buyer accepts/declines a counter → on accept, listing → RESERVED with a 48 h hold → SOLD, or back to ACTIVE when the seller releases it or the hourly job ends the hold.
 - **Review:** after SOLD, buyer and seller can each review once → recalculate `ratingAverage`/`ratingCount` in the same transaction.
 - **Events:** service emits a Kafka event → consumers handle notifications, audit log and AI jobs.
 - **AI:** on listing create → server calls `ai-service /categorize` and `/price` → suggestions shown in the Sell stepper. Moderation runs before publish.

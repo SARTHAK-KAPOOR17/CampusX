@@ -5,6 +5,7 @@ const { prisma } = require('../config/db');
 const cache = require('../services/cache');
 const logger = require('../utils/logger');
 const notifications = require('../modules/notifications/notifications.service');
+const { releaseExpiredHolds } = require('../modules/offers/offers.service');
 
 /**
  * Marks ACTIVE non-deleted listings whose expiresAt has passed as EXPIRED.
@@ -58,6 +59,8 @@ const startExpiryCron = () => {
 
   const task = cron.schedule('0 * * * *', async () => {
     try {
+      const { released } = await releaseExpiredHolds();
+      if (released > 0) logger.info({ released }, 'Released expired offer holds');
       const { expiredCount } = await expireOverdueListings();
       if (expiredCount > 0) {
         logger.info({ expiredCount }, 'Hourly listing expiry job marked overdue listings EXPIRED');

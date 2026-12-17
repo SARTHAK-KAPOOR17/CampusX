@@ -40,6 +40,15 @@
 - [x] Client: enable "Chat with Seller" on the product page (2 places); chat notifications link to the conversation
 - [x] Client tests: `chatStore.test.js` (10), run in CI
 
+## Day 12 — Offers + hold
+- [x] `Offer` model + migration `add_offers` (trimmed per B-33; GIN indexes checked)
+- [x] `/api/offers`: make, list per conversation, accept, decline, withdraw, counter; verified students only
+- [x] Accept is atomic: listing RESERVED + 48 h hold + other pending offers declined; two simultaneous accepts → one 409
+- [x] Hold release in the hourly job; SOLD / UNDER_REVIEW / deleted / released-by-seller-or-moderator listings untouched
+- [x] Client: offer strip in the chat thread, "Make an Offer" enabled on the product page, `OFFER` notifications open the thread
+- [x] Server tests: `offers.test.js` (13)
+- [ ] Not built: live offer push, expiry of old pending offers (see DIFFS)
+
 ## Pre-deploy
 - [ ] All env vars set; secrets are not the example values
 - [ ] `prisma migrate deploy` run

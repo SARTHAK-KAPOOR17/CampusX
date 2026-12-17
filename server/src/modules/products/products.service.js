@@ -14,6 +14,7 @@ const {
 } = require('../product-images/productImages.service');
 const { recordExecutedSearch } = require('../search/search.service');
 const notifications = require('../notifications/notifications.service');
+const { closeAcceptedOffer } = require('../offers/offers.service');
 const logger = require('../../utils/logger');
 
 // Notifications must never fail the write that caused them.
@@ -438,6 +439,11 @@ const updateSellerStatus = async (productId, actorId, targetStatus) => {
 
   await invalidateProductCaches(productId);
 
+  // Leaving RESERVED by hand ends the hold; a later sweep must not free someone else's reservation.
+  if (existing.status === 'RESERVED' && targetStatus === 'ACTIVE') {
+    await closeAcceptedOffer(productId);
+  }
+
   if (targetStatus === 'SOLD') {
     await notify(notifications.triggerItemSold(productId));
   }
@@ -459,6 +465,8 @@ const updateModeratorStatus = async (productId, targetStatus) => {
   });
 
   await invalidateProductCaches(productId);
+  // Same rule as the seller path: a listing leaving RESERVED has no hold any more.
+  if (existing.status === 'RESERVED') await closeAcceptedOffer(productId);
   await notify(notifications.triggerListingStatusChange(productId, existing.status, targetStatus));
   return formatProductDetail(updated);
 };

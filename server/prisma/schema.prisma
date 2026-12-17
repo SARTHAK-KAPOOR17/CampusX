@@ -37,6 +37,20 @@ enum ListingStatus {
   UNDER_REVIEW
 }
 
+enum OfferStatus {
+  PENDING
+  COUNTERED
+  ACCEPTED
+  DECLINED
+  EXPIRED
+  WITHDRAWN
+}
+
+enum OfferProposer {
+  BUYER
+  SELLER
+}
+
 enum NotificationType {
   MESSAGE
   OFFER
@@ -77,6 +91,8 @@ model User {
   buyerConversations  Conversation[] @relation("ConversationBuyer")
   sellerConversations Conversation[] @relation("ConversationSeller")
   sentMessages        Message[]
+  offersMade          Offer[]        @relation("OfferBuyer")
+  offersReceived      Offer[]        @relation("OfferSeller")
 
   @@map("users")
 }
@@ -147,6 +163,7 @@ model Product {
   images        ProductImage[]
   wishlistItems WishlistItem[]
   conversations Conversation[]
+  offers        Offer[]
 
   @@index([sellerId])
   @@index([categoryId])
@@ -234,4 +251,26 @@ model Message {
 
   @@index([conversationId, createdAt])
   @@map("messages")
+}
+
+model Offer {
+  id            String        @id @default(uuid())
+  productId     String
+  product       Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  buyerId       String
+  buyer         User          @relation("OfferBuyer", fields: [buyerId], references: [id], onDelete: Cascade)
+  sellerId      String
+  seller        User          @relation("OfferSeller", fields: [sellerId], references: [id], onDelete: Cascade)
+  amount        Decimal       @db.Decimal(10, 2)
+  proposedBy    OfferProposer
+  status        OfferStatus   @default(PENDING)
+  parentOfferId String?
+  holdUntil     DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([productId, status])
+  @@index([buyerId, createdAt])
+  @@index([sellerId, createdAt])
+  @@map("offers")
 }

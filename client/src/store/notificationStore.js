@@ -14,7 +14,7 @@ const normalize = (n) => ({
   time: formatRelativeTime(n.createdAt),
   link:
     n.link ||
-    (n.type === 'MESSAGE' && n.data?.conversationId
+    ((n.type === 'MESSAGE' || n.type === 'OFFER') && n.data?.conversationId
       ? `/dashboard?tab=messages&c=${encodeURIComponent(n.data.conversationId)}`
       : undefined),
 });

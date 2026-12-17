@@ -7,6 +7,7 @@ import { useAuthStore, useChatStore } from '../store';
 import { Avatar } from './ui/Avatar';
 import { Button } from './ui/Button';
 import { EmptyState } from './ui/EmptyState';
+import { OfferStrip } from './OfferStrip';
 import { formatRelativeTime } from '../utils/dateUtils';
 
 const MAX_LENGTH = 2000; // same limit the server enforces
@@ -92,6 +93,8 @@ const Thread = ({ conv, onBack }) => {
           )}
         </div>
       </div>
+
+      {!conv.product.isRemoved && <OfferStrip conv={conv} onChanged={() => useChatStore.getState().refreshInbox()} />}
 
       <div className="flex-1 overflow-y-auto px-3 py-3 space-y-2" aria-live="polite">
         {thread?.nextCursor && (

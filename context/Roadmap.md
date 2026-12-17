@@ -14,6 +14,7 @@
 | 9 | Fix pass: light theme on tokens, real ESLint, README, bugs B-01…B-10 | #73, #74 |
 | 10 | Wishlist + notifications backend (models, APIs, triggers, synced stores) | #72 |
 | 11 | Real-time chat: Conversation/Message, `/api/chat`, Socket.IO push, Messages tab, header badge, Chat with Seller | #76, #77 |
+| 12 | Offers + hold: `Offer`, `/api/offers`, atomic accept, 48 h hold, offer strip in chat | #79 |
 
 ## ⏳ Pending (in order)
 | Day | Focus | Main deliverables |
@@ -21,7 +22,6 @@
 | 9 | **Fix pass** | Bugs B-01 … B-08, B-10 (see `Bugs.md`) |
 | 10 | Wishlist + Notifications backend | `WishlistItem`, `Notification` models + APIs; stores synced |
 | 11 | Real-time chat | Socket.IO, `Conversation`/`Message`, unread counts, chat UI on ProductDetail + Dashboard |
-| 12 | Offers + hold | `Offer` model (make/counter/accept/decline), RESERVED hold timer, offer UI |
 | 13 | Reviews + reports | `Review` (one per side per sale), rating recalculation, `Report` for listings/users |
 | 14 | AI v1 | FastAPI `/categorize` + `/price` via LLM API; Sell stepper suggestions; "fair price" badge |
 | 15 | Kafka events | Producer/consumer service; `listing.created`, `offer.accepted`, `message.sent`; notifications consumer; audit log |

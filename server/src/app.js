@@ -16,6 +16,7 @@ const wishlistRoutes = require('./modules/wishlist');
 const notificationRoutes = require('./modules/notifications');
 const dashboardRoutes = require('./modules/dashboard');
 const chatRoutes = require('./modules/chat');
+const offerRoutes = require('./modules/offers');
 
 const app = express();
 
@@ -38,6 +39,7 @@ app.use('/api/search', searchRoutes);
 app.use('/api/wishlist', wishlistRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/chat', chatRoutes);
+app.use('/api/offers', offerRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 
 // Root route
