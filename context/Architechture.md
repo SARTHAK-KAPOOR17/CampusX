@@ -60,7 +60,8 @@ pages/        Landing, Login, Signup, Verification, Dashboard, Profile, PublicPr
               Wishlist, Notifications, About, Privacy, Safety, Terms
 components/   Header, Navbar, Footer, MobileBottomNav, NotificationBell, ThemeToggle,
               SearchBarAutocomplete, ProductImageUploader, SmartImage, badges, ui/*
-store/        authStore (in-memory token) · wishlistStore (API, loaded on login) · notificationStore (API, polls unread count every 30 s)
+store/        authStore (in-memory token) · wishlistStore (API, loaded on login) · notificationStore (API, polls unread count every 30 s) · chatStore (inbox, threads, unread; socket started from `App.jsx` for verified students)
+chat UI:      `components/ChatPanel.jsx` (Dashboard Messages tab) · `services/chatSocket.js` · Navbar Messages link with unread badge · ProductDetail "Chat with Seller"
 services/api.js  axios instance + refresh interceptor + API wrappers
 context/ThemeContext.jsx  light / dark / system
 lib/motion.js  Framer Motion variants · styles/tokens.css  theme tokens
