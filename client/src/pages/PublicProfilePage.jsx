@@ -9,6 +9,9 @@ import { Price } from '../components/ui/Price';
 import { SmartImage } from '../components/SmartImage';
 import { EmptyState } from '../components/ui/EmptyState';
 import { productsApi } from '../services/api';
+import { ReviewsPanel } from '../components/ReviewsPanel';
+import { ReportButton } from '../components/ReportButton';
+import { useAuthStore } from '../store';
 
 export const PublicProfilePage = () => {
   const { id } = useParams();
@@ -18,6 +21,7 @@ export const PublicProfilePage = () => {
   const [listings, setListings] = useState([]);
   const [listingsLoading, setListingsLoading] = useState(false);
   const [activeTab, setActiveTab] = useState('listings'); // 'listings' | 'reviews'
+  const me = useAuthStore((s) => s.user);
 
   useEffect(() => {
     let active = true;
@@ -136,6 +140,7 @@ export const PublicProfilePage = () => {
               <p className="text-xs text-cx-text-muted">No ratings yet</p>
             )}
           </div>
+          {me && me.id !== profile.id && <ReportButton targetType="USER" targetId={profile.id} label="Report user" />}
         </div>
 
         {/* Academic Info */}
@@ -226,13 +231,7 @@ export const PublicProfilePage = () => {
             </div>
           )}
 
-          {activeTab === 'reviews' && (
-            <EmptyState
-              icon={<Star className="w-12 h-12 text-cx-text-subtle" />}
-              title="No reviews yet"
-              description={hasRatings ? 'This user has ratings but detailed reviews are not available yet.' : 'This user has not received any reviews yet.'}
-            />
-          )}
+          {activeTab === 'reviews' && <ReviewsPanel userId={profile.id} />}
         </div>
       </div>
     </div>

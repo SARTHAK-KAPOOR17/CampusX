@@ -4,6 +4,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { offersApi } from '../services/api';
 import { Button } from './ui/Button';
+import { ReviewBox } from './ReviewBox';
 import { formatDateTime } from '../utils/dateUtils';
 
 const STATUS_TEXT = {
@@ -119,6 +120,7 @@ export const OfferStrip = ({ conv, onChanged }) => {
           )}
         </div>
       )}
+      {latest?.status === 'ACCEPTED' && conv.product.status === 'SOLD' && <ReviewBox productId={conv.product.id} />}
     </div>
   );
 };
