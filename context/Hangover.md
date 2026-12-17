@@ -5,7 +5,7 @@
 ## Current state (2026-12-17, end of session)
 - Merged to `main` this session: **#71** auth security (B-15…B-18), **#72** Day 10 wishlist + notifications backend (B-01…B-04, B-12…B-14, B-19…B-22, B-25), **#73** Day 9 fix pass (B-05…B-08, B-10, B-26, B-27).
 - Also merged: **#74** light-theme accents, dev rate limits, demo images (B-28…B-31).
-- Merged: **#76** Day 11 chat server. Open: **#77** Day 11 client chat (`feature/day-11-chat-client`).
+- Merged: **#76** Day 11 chat server, **#77** Day 11 client chat (`72234d9`, all 6 CI checks green).
 - Tests: server 12/12 suites, 110/110 tests (local Postgres + Redis via `docker compose up -d postgres redis minio`). Client: `npm run build`, `npm run lint` and `npm test` (10 chat store tests, run in CI) clean. Server: `npm run lint` clean.
 - Light theme verified by eye on Marketplace, Dashboard (overview + listings) and Login. Product page, Sell, Profile and the other pages were not checked by eye (the product lightbox overlay is theme-based, so it is fine by code reading).
 - The old Day 7 stash and `backup/day7-wip` branch were deleted after #73 merged (everything useful had landed; its UI-2 screenshots were login-redirect captures).
@@ -18,9 +18,8 @@ See `Bugs.md`. Open ones worth knowing:
 - B-23, B-24: deliberately left (see plan); B-24 must be fixed before deploy.
 
 ## Next action
-1. Merge the Day 11 client PR when CI is green, then `git checkout main; git pull`.
-2. Day 12: offers + hold (`Roadmap.md`). The chat is the natural place to surface offers later; keep `MESSAGE` notifications as they are.
-3. Worth doing soon: B-36 (client logs the user out on the "just rotated, retry" refresh 401: retry once). Small items: B-35 (Messages item in `MobileBottomNav`), B-34.
+1. Day 12: offers + hold (`Roadmap.md`). The chat is the natural place to surface offers later; keep `MESSAGE` notifications as they are.
+2. Worth doing soon: B-36 (client logs the user out on the "just rotated, retry" refresh 401: retry once). Small items: B-35 (Messages item in `MobileBottomNav`), B-34.
 
 ## Open questions for Sarthak
 1. Was Day 7 skipped, or merged into 7B? (The README still has no Day 7 row.)
