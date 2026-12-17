@@ -15,6 +15,9 @@ Read this instead of `git log` or scanning files. Add one entry per merged PR (n
 
 ---
 
+### B-40 — prices showed ₹0 (PR #82, 2026-12-19)
+- Client: `Price` read `value` but every page passed `amount`, so all prices showed ₹0 since #65; it now accepts both. New `components/ui/Price.test.jsx` (2). Client 12 tests.
+
 ### Day 14 — AI v1 (PR #81, 2026-12-19)
 - ai-service: `POST /categorize` (`app/categorize.py`). Input: title (≤120), description (≤2000) and the category list `[{id,name}]` from the server, so the service needs no database. The model answers with one id through a JSON schema whose enum is that list plus "none"; the service checks the id again and answers `{categoryId: null}` for anything else. Provider: Anthropic API through the official `anthropic` SDK (D-17), model `LLM_MODEL` (default `claude-opus-5-5`), effort low, 5 s timeout, 1 retry (so up to about 11 s; the server waits 12 s). Opus 5.5 latency at low effort has not been measured: if every call returns "No suggestion" once a key is set, suspect the timeouts first. Auth: `X-Internal-Token` compared with `hmac.compare_digest`; an empty `AI_SERVICE_TOKEN` is accepted only while there is no provider key (then it answers null for free); with a key the token is always required, whatever `ENV` says, because port 8000 is published on every interface. No key = answers null without calling out.
 - Server: `modules/ai` (`POST /api/ai/categorize`: login + verified student + a 10 per minute limiter + validators) calls the ai-service with the token. Only the listing text and the category list leave the server, nothing about the user. Fails open: `ENABLE_AI` off, ai-service down, timeout (12 s), non-200, bad JSON or an unknown id all give 200 `{suggestion: null}`. The category id is checked against the database again. Production refuses to start with `ENABLE_AI=true` and an empty `AI_SERVICE_TOKEN`. Compose passes the token and key with no default value.
