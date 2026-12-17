@@ -15,6 +15,17 @@ Read this instead of `git log` or scanning files. Add one entry per merged PR (n
 
 ---
 
+### Day 12 — Offers + hold (PR #79, 2026-12-18)
+- Server: new `modules/offers` (`POST /api/offers`, `GET /api/offers?conversationId=`, `PATCH /:id/accept|decline|withdraw`, `POST /:id/counter`); verified students only, `messageLimiter` on create and counter. `products.service` calls `closeAcceptedOffer` when the seller moves a listing RESERVED → ACTIVE by hand. `jobs/expireListings.js` runs `releaseExpiredHolds` first in the hourly job.
+- Rules: one open offer per buyer per listing (checked under a `FOR UPDATE` lock on the product row); no offer on your own listing, a non-negotiable one, or above the asking price; amount 0 < x <= 99999999.99 with at most 2 decimals. Seller answers a buyer offer (accept, counter, decline); the buyer answers a counter (accept, decline). One counter round. The proposer can withdraw.
+- Accept: one transaction. Product ACTIVE → RESERVED is a conditional `updateMany` done first, then the offer PENDING → ACCEPTED with `holdUntil` = now + 48 h (constant `HOLD_HOURS`), then the other pending offers are declined. Of two simultaneous accepts exactly one wins, the other gets 409.
+- Hold release: ACCEPTED offers past `holdUntil` on a still-RESERVED listing → offer EXPIRED, listing ACTIVE. It never touches SOLD or UNDER_REVIEW. A SOLD listing keeps its ACCEPTED offer (it is the sale; Day 13 reviews need the buyer).
+- DB: migration `20261218090000_add_offers` (`Offer` table, `OfferStatus`, `OfferProposer`; hand-trimmed per B-33, both search GIN indexes verified afterwards). `proposedBy` says who made the amount; `parentOfferId` links a counter to the offer it answers (plain column, no foreign key).
+- Client: `components/OfferStrip.jsx` at the top of each chat thread (newest offer, the actions the user may take, amount form); `offersApi`; "Make an Offer" on the product page (desktop and mobile) now opens the thread; `OFFER` notifications link to the conversation. A new offer sets `lastMessageAt` so the seller's inbox lists the thread.
+- Tests: `tests/offers.test.js` (11: access, rules, duplicate offer sent twice at once, visibility, counter flow, withdraw, accept + decline others, two simultaneous accepts, hold expiry, SOLD / manually released listings untouched). Server 13 suites, 121 tests.
+- Not built on purpose: live push for offers (strip refreshes on open, after an action and on tab focus; the `OFFER` notification tells the other side), expiry of old pending offers, a separate offers page, offers inside the message list.
+- Verified in the browser: buyer makes an offer from the product page, seller counters (script), buyer accepts, listing RESERVED with the hold date shown; listing put back to ACTIVE afterwards.
+
 ### Day 11 — Real-time chat, client (PR #77, 2026-12-17)
 - Client: `services/chatSocket.js` (token in handshake `auth`, read fresh on every reconnect, at most one token refresh per rejected handshake), `store/chatStore.js` (inbox, threads, unread; duplicates dropped by id), `components/ChatPanel.jsx` (Dashboard Messages tab), Navbar Messages link with unread badge, "Chat with Seller" enabled on the product page (desktop and mobile bar), chat notifications link to the conversation (`notificationStore`). `App.jsx` connects only for verified students and disconnects on logout.
 - Tests: `store/chatStore.test.js` (10: ordering, dedupe, mark-read with a stale count, no socket for unverified, in-place inbox updates, reconnect re-sync, mark-read echo). `npm test` added and run in CI.

@@ -28,15 +28,10 @@ Indexes: sellerId, categoryId, status, price, createdAt, (status, categoryId, pr
 
 **Message** (`messages`, same migration): id, conversationId → Conversation (cascade), senderId → User (cascade), body (2000), readAt?, createdAt · idx (conversationId, createdAt)
 
+**Offer** (`offers`, migration `add_offers`): id, productId → Product (cascade), buyerId → User (cascade), sellerId → User (cascade), amount Decimal(10,2), proposedBy `OfferProposer` (BUYER | SELLER; a counter is SELLER), status `OfferStatus` (PENDING | COUNTERED | ACCEPTED | DECLINED | EXPIRED | WITHDRAWN), parentOfferId? (the offer a counter answers, no FK), holdUntil? (set on accept, 48 h), createdAt, updatedAt · idx (productId, status), (buyerId, createdAt), (sellerId, createdAt)
+
 ## Planned models (draft — confirm before migrating)
 ```prisma
-enum OfferStatus { PENDING COUNTERED ACCEPTED DECLINED EXPIRED WITHDRAWN }
-model Offer {                   // Day 12
-  id String @id @default(uuid()); productId String; buyerId String
-  amount Decimal @db.Decimal(10,2); status OfferStatus @default(PENDING)
-  parentOfferId String?         // counter chain
-  holdUntil DateTime?; createdAt DateTime @default(now()); updatedAt DateTime @updatedAt
-}
 model Review {                  // Day 13 — one per reviewer per product
   id String @id @default(uuid()); productId String; reviewerId String; revieweeId String
   rating Int; comment String? @db.VarChar(500); createdAt DateTime @default(now())
