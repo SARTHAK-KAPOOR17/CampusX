@@ -9,7 +9,7 @@ let socket = null;
  * getToken: reads the CURRENT in-memory access token, so every (re)connect uses a refreshed one.
  * Token goes in the handshake `auth`, never the URL.
  */
-export const connectChatSocket = ({ getToken, onMessage, onRead }) => {
+export const connectChatSocket = ({ getToken, onConnect, onMessage, onRead }) => {
   disconnectChatSocket();
 
   let refreshedSinceConnect = false;
@@ -22,6 +22,7 @@ export const connectChatSocket = ({ getToken, onMessage, onRead }) => {
 
   current.on('connect', () => {
     refreshedSinceConnect = false;
+    onConnect();
   });
 
   // The server rejected the handshake (expired token, no longer verified...). Socket.IO does not retry
@@ -34,7 +35,8 @@ export const connectChatSocket = ({ getToken, onMessage, onRead }) => {
       await performRefresh();
       if (current === socket) current.connect();
     } catch {
-      // refresh failed: the auth store logs the user out, which disconnects us
+      // refresh failed: stay disconnected. The user is logged out by the next failing REST call
+      // (the auth interceptor), which stops this socket via the App effect.
     }
   });
 

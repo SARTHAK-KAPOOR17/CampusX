@@ -36,22 +36,49 @@ export const useChatStore = create((set, get) => ({
 
   startRealtime: () => {
     if (!get().canChat()) return;
-    get().refreshInbox();
     connectChatSocket({
       getToken: () => useAuthStore.getState().accessToken,
+      // Runs on the first connect AND after every reconnect: pushes sent while the socket was down are
+      // never replayed, so re-sync the inbox and the open thread.
+      // shortcut: refetches only the newest page; a gap of more than one page (30 messages) is not backfilled.
+      onConnect: () => {
+        get().refreshInbox();
+        const id = get().activeId;
+        if (id) get().loadMessages(id, { refresh: true });
+      },
       onMessage: ({ conversationId, message }) => {
+        // Update the inbox in place: refetching it per message would burn the API rate limit.
+        const me = useAuthStore.getState().user?.id;
+        const mine = message.senderId === me;
         const thread = get().threads[conversationId];
         if (thread?.loaded) {
           set({ threads: { ...get().threads, [conversationId]: { ...thread, items: mergeAscending(thread.items, [message]) } } });
         }
-        const me = useAuthStore.getState().user?.id;
-        if (message.senderId !== me && get().activeId === conversationId && !document.hidden) {
-          get().markRead(conversationId).then(get().refreshInbox); // already looking at it; refresh once the server has it
-        } else {
-          get().refreshInbox();
+
+        const conv = get().conversations.find((c) => c.id === conversationId);
+        if (!conv) {
+          get().refreshInbox(); // someone just started a chat with me
+          return;
         }
+        const viewing = get().activeId === conversationId && !document.hidden;
+        const unread = !mine && !viewing ? 1 : 0;
+        const updated = {
+          ...conv,
+          lastMessage: { id: message.id, body: message.body, senderId: message.senderId, createdAt: message.createdAt },
+          lastMessageAt: message.createdAt,
+          unreadCount: conv.unreadCount + unread,
+        };
+        set({
+          conversations: [updated, ...get().conversations.filter((c) => c.id !== conversationId)],
+          unreadCount: get().unreadCount + unread,
+        });
+        if (!mine && viewing) get().markRead(conversationId); // already looking at it
       },
-      onRead: () => get().refreshInbox(), // the reader's other tab read something
+      // Our own markRead also echoes here. Only resync when this tab still shows unread, i.e. another tab read it.
+      onRead: ({ conversationId }) => {
+        const conv = get().conversations.find((c) => c.id === conversationId);
+        if (!conv || conv.unreadCount > 0) get().refreshInbox();
+      },
     });
   },
 
@@ -79,9 +106,9 @@ export const useChatStore = create((set, get) => ({
 
   closeConversation: () => set({ activeId: null }),
 
-  loadMessages: async (id, { older = false } = {}) => {
+  loadMessages: async (id, { older = false, refresh = false } = {}) => {
     const thread = get().threads[id] || emptyThread;
-    if (thread.loading || (older && !thread.nextCursor) || (!older && thread.loaded)) return;
+    if (thread.loading || (older && !thread.nextCursor) || (!older && !refresh && thread.loaded)) return;
     set({ threads: { ...get().threads, [id]: { ...thread, loading: true } } });
     try {
       const res = await chatApi.messages(id, { limit: PAGE_SIZE, ...(older ? { cursor: thread.nextCursor } : {}) });
@@ -110,8 +137,7 @@ export const useChatStore = create((set, get) => ({
     if (message && thread) {
       set({ threads: { ...get().threads, [id]: { ...thread, items: mergeAscending(thread.items, [message]) } } });
     }
-    get().refreshInbox();
-    return message;
+    return message; // the inbox row updates from the push of this same message
   },
 
   markRead: async (id) => {
