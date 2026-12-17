@@ -20,12 +20,13 @@ export const formatIndianPrice = (val) => {
 
 export const Price = ({
   value,
+  amount, // the pages pass `amount`
   originalValue = null,
   size = 'md',
   className = '',
   negotiable = false,
 }) => {
-  const formatted = formatIndianPrice(value);
+  const formatted = formatIndianPrice(value ?? amount);
   const formattedOriginal = originalValue ? formatIndianPrice(originalValue) : null;
 
   const sizeClasses = {
