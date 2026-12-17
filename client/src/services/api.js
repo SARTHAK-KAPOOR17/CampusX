@@ -158,6 +158,8 @@ export const productsApi = {
   list: (params = {}) => apiClient.get('/api/products', { params }),
   mine: (params = {}) => apiClient.get('/api/products/mine', { params }),
   getById: (id) => apiClient.get(`/api/products/${id}`),
+  priceStats: (categoryId, excludeId) =>
+    apiClient.get('/api/products/price-stats', { params: { categoryId, ...(excludeId ? { excludeId } : {}) } }),
   create: (data) => apiClient.post('/api/products', data),
   update: (id, data) => apiClient.patch(`/api/products/${id}`, data),
   publish: (id) => apiClient.post(`/api/products/${id}/publish`),
@@ -216,6 +218,10 @@ export const reviewsApi = {
   create: (productId, rating, comment) => apiClient.post('/api/reviews', { productId, rating, comment }),
   saleStatus: (productId) => apiClient.get('/api/reviews/sale', { params: { productId } }),
   forUser: (userId, params = {}) => apiClient.get('/api/reviews', { params: { userId, ...params } }),
+};
+
+export const aiApi = {
+  categorize: (title, description) => apiClient.post('/api/ai/categorize', { title, description }),
 };
 
 export const reportsApi = {

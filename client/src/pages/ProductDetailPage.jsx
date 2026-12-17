@@ -93,6 +93,18 @@ export const ProductDetailPage = () => {
     loadProduct(true);
   }, [loadProduct]);
 
+  // Only a positive hint: shown when this listing is at or under the category median.
+  const [priceStats, setPriceStats] = useState(null);
+  useEffect(() => {
+    setPriceStats(null);
+    if (!product?.categoryId || product.price === null || product.price === undefined) return;
+    productsApi
+      .priceStats(product.categoryId, product.id)
+      .then((res) => setPriceStats(res?.data?.stats || null))
+      .catch(() => {});
+  }, [product?.id, product?.categoryId, product?.price]);
+  const isFairPrice = priceStats && Number(product.price) <= priceStats.median;
+
   const images = Array.isArray(product?.images) ? product.images : [];
   const safeIndex = activeIndex < images.length ? activeIndex : 0;
   const activeImage = images[safeIndex] || null;
@@ -390,6 +402,14 @@ export const ProductDetailPage = () => {
                   <h1 className="text-2xl sm:text-3xl font-extrabold text-cx-text">{product.title}</h1>
                   <div className="mt-3 flex items-baseline gap-3 flex-wrap">
                     <Price amount={product.price} className="text-3xl font-black" />
+                    {isFairPrice && (
+                      <span
+                        title={`Median of ${priceStats.count} similar listings`}
+                        className="text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-lg"
+                      >
+                        Fair price
+                      </span>
+                    )}
                     {product.isNegotiable && (
                       <span className="text-xs font-medium text-cx-text-muted bg-cx-surface/70 px-2.5 py-1 rounded-lg border border-cx-border">
                         Price Negotiable
