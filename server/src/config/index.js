@@ -86,6 +86,13 @@ const config = {
     // Longer than the ai-service's own provider timeout, so it answers null before we give up.
     timeoutMs: parseInt(process.env.AI_TIMEOUT_MS || '12000', 10),
   },
+  kafka: {
+    // Off by default: with it off nothing here runs and the marketplace behaves exactly as before.
+    enabled: process.env.ENABLE_KAFKA === 'true',
+    brokers: (process.env.KAFKA_BROKERS || 'localhost:9092').split(',').map((b) => b.trim()).filter(Boolean),
+    clientId: process.env.KAFKA_CLIENT_ID || 'campusx-server',
+    groupId: process.env.KAFKA_GROUP_ID || 'campusx-audit',
+  },
   google: {
     clientId: process.env.GOOGLE_CLIENT_ID || '',
     autoVerifyCollege: process.env.GOOGLE_AUTO_VERIFY_COLLEGE !== 'false',

@@ -76,6 +76,41 @@ services:
       - campusx-network
 
   # ========================================================
+  # Event bus: Kafka (KRaft, single node). Optional: the server runs with ENABLE_KAFKA=false (default).
+  # Two listeners: HOST for a server running on your machine, INTERNAL for containers.
+  # ========================================================
+  kafka:
+    image: apache/kafka:3.9.0
+    container_name: campusx-kafka
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: HOST://:9092,INTERNAL://:19092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: HOST://localhost:9092,INTERNAL://kafka:19092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: HOST:PLAINTEXT,INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    ports:
+      - "127.0.0.1:9092:9092"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+    networks:
+      - campusx-network
+
+  # ========================================================
   # Backend Server: Node.js + Express (Modular Monolith)
   # ========================================================
   server:
@@ -112,6 +147,8 @@ services:
       LISTING_EXPIRY_DAYS: ${LISTING_EXPIRY_DAYS:-60}
       ENABLE_CRON: ${ENABLE_CRON:-true}
       ENABLE_AI: ${ENABLE_AI:-false}
+      ENABLE_KAFKA: ${ENABLE_KAFKA:-false}  # no depends_on kafka on purpose: the server must start without it
+      KAFKA_BROKERS: kafka:19092
       AI_SERVICE_URL: http://ai-service:8000
       AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-}  # must match the ai-service; required when ENABLE_AI=true in production
       STORAGE_ENDPOINT: http://minio:9000
@@ -214,6 +251,8 @@ volumes:
   minio_data:
     driver: local
   redis_data:
+    driver: local
+  kafka_data:
     driver: local
 
 networks:

@@ -15,6 +15,17 @@ Read this instead of `git log` or scanning files. Add one entry per merged PR (n
 
 ---
 
+### Day 15 — Kafka events + audit log (PR PR_NUM, 2026-12-17)
+- Server: new `services/events` adapter. `publish(type, {actorId, entityId, data})` returns at once, is not awaited at the call sites, never throws, and does nothing (kafkajs is not even loaded) unless `ENABLE_KAFKA=true`. After a failed send it drops events for 30 s instead of retrying on every request, and logs the failure once.
+- Events (topic = type): `listing.created` (means "first published": `createProduct` without `saveAsDraft`, and `publishProduct`; never a draft, and not a relist from EXPIRED, a released hold or a moderator restore, because those listings were already public), `offer.accepted` (emitted after the `$transaction` commits; a 409 emits nothing), `message.sent` (ids only, never the text). Payload `{eventId, type, occurredAt, actorId, entityId, data}`, message key = `entityId`, `data` holds ids only.
+- Audit: new `AuditEvent` model (`audit_events`; id = the producer's `eventId`, so a redelivered message cannot insert twice; no foreign keys, so rows outlive a deleted user or listing). Consumer `services/events/consumer.js` runs inside the server process (started from `index.js`, never `app.js`, so supertest never starts it), group id `campusx-audit`, creates the 3 topics itself, retries every 30 s if the broker is down, stops on SIGTERM. Bad JSON or a wrong shape is logged and skipped.
+- DB: migration `20261220090000_add_audit_events` (hand-trimmed per B-33; both search GIN indexes verified afterwards).
+- Compose: `kafka` service (`apache/kafka:3.9.0`, KRaft, one node, 512 MB heap, two listeners: `localhost:9092` for a server on the host, `kafka:19092` for containers, host port bound to 127.0.0.1). The server has no `depends_on: kafka` on purpose.
+- Env: `ENABLE_KAFKA` (default false), `KAFKA_BROKERS`, `KAFKA_CLIENT_ID`, `KAFKA_GROUP_ID`.
+- Tests: `tests/events.test.js` (11; kafkajs mocked, no network): off = no client built, payload shape, a dead broker or a synchronous client error never fails a request (an accept still returns 200 and still sends its notification), each call site, a draft emits nothing, a repeated accept emits nothing, no message text in the event, duplicate eventId stored once, bad input skipped. Mutation-checked: removing the draft guard fails one test, and the old `publish()` (client built outside the promise chain) fails the two sync-throw tests. Server 17 suites, 160 tests.
+- Pushed back on and not built: a notifications consumer (notifications are already created directly, so a consumer would send each one twice or make notifications depend on an optional broker); `user.registered`; any endpoint or UI to read the audit log (Day 16).
+- Known limits: delivery is at least once on the consume side but a publish while the broker is down is lost (no outbox), so the audit log can miss events; consumer recovery after a broker restart was not tested; kafkajs 2.2.4 was last released in 2023 (see D-16).
+
 ### B-40 — prices showed ₹0 (PR #82, 2026-12-19)
 - Client: `Price` read `value` but every page passed `amount`, so all prices showed ₹0 since #65; it now accepts both. New `components/ui/Price.test.jsx` (2). Client 12 tests.
 
