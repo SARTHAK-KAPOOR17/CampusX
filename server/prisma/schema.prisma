@@ -48,32 +48,35 @@ enum NotificationType {
 }
 
 model User {
-  id                String         @id @default(uuid())
-  name              String
-  email             String         @unique
-  passwordHash      String?
-  googleId          String?        @unique
-  authProvider      AuthProvider   @default(LOCAL)
-  emailVerified     Boolean        @default(false)
-  role              Role           @default(STUDENT)
-  isActive          Boolean        @default(true)
-  collegeEmail      String?        @unique
-  isVerifiedStudent Boolean        @default(false)
-  verifiedAt        DateTime?
-  avatarKey         String?
-  course            String?
-  branch            String?
-  year              Int?
-  bio               String?        @db.VarChar(300)
-  ratingAverage     Float          @default(0)
-  ratingCount       Int            @default(0)
-  createdAt         DateTime       @default(now())
-  updatedAt         DateTime       @updatedAt
-  refreshTokens     RefreshToken[]
-  emailOtps         EmailOtp[]
-  products          Product[]
-  wishlistItems     WishlistItem[]
-  notifications     Notification[]
+  id                  String         @id @default(uuid())
+  name                String
+  email               String         @unique
+  passwordHash        String?
+  googleId            String?        @unique
+  authProvider        AuthProvider   @default(LOCAL)
+  emailVerified       Boolean        @default(false)
+  role                Role           @default(STUDENT)
+  isActive            Boolean        @default(true)
+  collegeEmail        String?        @unique
+  isVerifiedStudent   Boolean        @default(false)
+  verifiedAt          DateTime?
+  avatarKey           String?
+  course              String?
+  branch              String?
+  year                Int?
+  bio                 String?        @db.VarChar(300)
+  ratingAverage       Float          @default(0)
+  ratingCount         Int            @default(0)
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+  refreshTokens       RefreshToken[]
+  emailOtps           EmailOtp[]
+  products            Product[]
+  wishlistItems       WishlistItem[]
+  notifications       Notification[]
+  buyerConversations  Conversation[] @relation("ConversationBuyer")
+  sellerConversations Conversation[] @relation("ConversationSeller")
+  sentMessages        Message[]
 
   @@map("users")
 }
@@ -121,28 +124,29 @@ model Category {
 }
 
 model Product {
-  id           String         @id @default(uuid())
-  sellerId     String
-  seller       User           @relation(fields: [sellerId], references: [id], onDelete: Cascade)
-  categoryId   String?
-  category     Category?      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  title        String         @db.VarChar(120)
-  description  String?        @db.VarChar(2000)
-  price        Decimal?       @db.Decimal(10, 2)
-  condition    Condition?
-  status       ListingStatus  @default(DRAFT)
-  isNegotiable Boolean        @default(true)
-  viewCount    Int            @default(0)
-  tags         String[]       @default([])
-  publishedAt  DateTime?
-  expiresAt    DateTime?
-  soldAt       DateTime?
-  deletedAt    DateTime?
-  searchVector Unsupported("tsvector")?
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
-  images       ProductImage[]
+  id            String                   @id @default(uuid())
+  sellerId      String
+  seller        User                     @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  categoryId    String?
+  category      Category?                @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  title         String                   @db.VarChar(120)
+  description   String?                  @db.VarChar(2000)
+  price         Decimal?                 @db.Decimal(10, 2)
+  condition     Condition?
+  status        ListingStatus            @default(DRAFT)
+  isNegotiable  Boolean                  @default(true)
+  viewCount     Int                      @default(0)
+  tags          String[]                 @default([])
+  publishedAt   DateTime?
+  expiresAt     DateTime?
+  soldAt        DateTime?
+  deletedAt     DateTime?
+  searchVector  Unsupported("tsvector")?
+  createdAt     DateTime                 @default(now())
+  updatedAt     DateTime                 @updatedAt
+  images        ProductImage[]
   wishlistItems WishlistItem[]
+  conversations Conversation[]
 
   @@index([sellerId])
   @@index([categoryId])
@@ -186,16 +190,48 @@ model WishlistItem {
 }
 
 model Notification {
-  id        String         @id @default(uuid())
+  id        String           @id @default(uuid())
   userId    String
-  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   type      NotificationType
-  title     String         @db.VarChar(120)
-  body      String         @db.VarChar(300)
+  title     String           @db.VarChar(120)
+  body      String           @db.VarChar(300)
   data      Json?
   readAt    DateTime?
-  createdAt DateTime       @default(now())
+  createdAt DateTime         @default(now())
 
   @@index([userId, readAt, createdAt])
   @@map("notifications")
+}
+
+model Conversation {
+  id            String    @id @default(uuid())
+  productId     String
+  product       Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  buyerId       String
+  buyer         User      @relation("ConversationBuyer", fields: [buyerId], references: [id], onDelete: Cascade)
+  sellerId      String
+  seller        User      @relation("ConversationSeller", fields: [sellerId], references: [id], onDelete: Cascade)
+  lastMessageAt DateTime?
+  createdAt     DateTime  @default(now())
+  messages      Message[]
+
+  @@unique([productId, buyerId])
+  @@index([buyerId, lastMessageAt])
+  @@index([sellerId, lastMessageAt])
+  @@map("conversations")
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String
+  sender         User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  body           String       @db.VarChar(2000)
+  readAt         DateTime?
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
 }
