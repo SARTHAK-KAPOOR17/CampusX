@@ -212,6 +212,16 @@ export const offersApi = {
   counter: (id, amount) => apiClient.post(`/api/offers/${id}/counter`, { amount }),
 };
 
+export const reviewsApi = {
+  create: (productId, rating, comment) => apiClient.post('/api/reviews', { productId, rating, comment }),
+  saleStatus: (productId) => apiClient.get('/api/reviews/sale', { params: { productId } }),
+  forUser: (userId, params = {}) => apiClient.get('/api/reviews', { params: { userId, ...params } }),
+};
+
+export const reportsApi = {
+  create: (targetType, targetId, reason, details) => apiClient.post('/api/reports', { targetType, targetId, reason, details }),
+};
+
 export const dashboardApi = {
   summary: () => apiClient.get('/api/dashboard/summary'),
 };

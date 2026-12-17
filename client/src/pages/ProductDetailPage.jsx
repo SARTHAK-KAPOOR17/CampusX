@@ -37,6 +37,7 @@ import { SmartImage } from '../components/SmartImage';
 import { Price } from '../components/ui/Price';
 import { Button } from '../components/ui/Button';
 import { Tooltip } from '../components/ui/Tooltip';
+import { ReportButton } from '../components/ReportButton';
 import { Dropdown, DropdownItem } from '../components/ui/Dropdown';
 import { MOTION_SPRINGS, tapFeedback, staggerItem } from '../lib/motion';
 import { toast } from 'react-hot-toast';
@@ -600,6 +601,11 @@ export const ProductDetailPage = () => {
                     <Tag className="w-4 h-4" />
                     Make an Offer
                   </Button>
+                  {user && (
+                    <div className="text-center pt-1">
+                      <ReportButton targetType="LISTING" targetId={product.id} label="Report this listing" />
+                    </div>
+                  )}
                 </div>
               )}
 
