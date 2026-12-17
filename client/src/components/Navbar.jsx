@@ -12,14 +12,16 @@ import {
   Package,
   Heart,
   Bell,
+  MessageSquare,
 } from 'lucide-react';
-import { useAuthStore } from '../store';
+import { useAuthStore, useChatStore } from '../store';
 import { VerifiedBadge } from './VerifiedBadge';
 import { SearchBarAutocomplete } from './SearchBarAutocomplete';
 import { NotificationBell } from './NotificationBell';
 
 export const Navbar = () => {
   const { isAuthenticated, user, logout } = useAuthStore();
+  const chatUnread = useChatStore((state) => state.unreadCount);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
@@ -88,6 +90,18 @@ export const Navbar = () => {
                 >
                   <Heart className="w-4 h-4 text-rose-600 dark:text-rose-400 fill-rose-500" />
                   <span className="hidden lg:inline">Wishlist</span>
+                </Link>
+                <Link
+                  to="/dashboard?tab=messages"
+                  className="relative text-xs sm:text-sm text-cx-text hover:text-cx-text hover:bg-cx-surface-raised px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5"
+                >
+                  <MessageSquare className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                  <span className="hidden lg:inline">Messages</span>
+                  {chatUnread > 0 && (
+                    <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center" aria-label={`${chatUnread} unread messages`}>
+                      {chatUnread > 9 ? '9+' : chatUnread}
+                    </span>
+                  )}
                 </Link>
                 <Link
                   to="/notifications"
