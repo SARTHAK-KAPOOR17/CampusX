@@ -79,6 +79,13 @@ const config = {
     suggestTtlSeconds: parseInt(process.env.SUGGEST_CACHE_TTL_SECONDS || '60', 10),
     productDetailTtlSeconds: parseInt(process.env.PRODUCT_DETAIL_CACHE_TTL_SECONDS || '30', 10),
   },
+  ai: {
+    enabled: process.env.ENABLE_AI === 'true',
+    serviceUrl: (process.env.AI_SERVICE_URL || 'http://localhost:8000').replace(/\/+$/, ''),
+    token: process.env.AI_SERVICE_TOKEN || '',
+    // Longer than the ai-service's own provider timeout, so it answers null before we give up.
+    timeoutMs: parseInt(process.env.AI_TIMEOUT_MS || '12000', 10),
+  },
   google: {
     clientId: process.env.GOOGLE_CLIENT_ID || '',
     autoVerifyCollege: process.env.GOOGLE_AUTO_VERIFY_COLLEGE !== 'false',
@@ -88,6 +95,11 @@ const config = {
 // A missing secret would fall back to a public dev string anyone could sign tokens with.
 if (config.env === 'production' && !process.env.JWT_ACCESS_SECRET) {
   throw new Error('JWT_ACCESS_SECRET must be set in production.');
+}
+
+// The ai-service refuses calls without the shared token outside development.
+if (config.env === 'production' && config.ai.enabled && !config.ai.token) {
+  throw new Error('AI_SERVICE_TOKEN must be set when ENABLE_AI=true in production.');
 }
 
 module.exports = config;
