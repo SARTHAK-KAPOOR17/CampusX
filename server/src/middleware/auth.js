@@ -131,6 +131,7 @@ const optionalAuthenticate = asyncHandler(async (req, res, next) => {
 });
 
 module.exports = {
+  loadAuthUser,
   authenticate,
   optionalAuthenticate,
   authorize,

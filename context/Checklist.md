@@ -30,6 +30,15 @@
 - [x] `notificationStore` loads from the API; unread count polls every 30 s (sockets come in Day 11)
 - [x] Triggers: price drop (deduped 6 h), SOLD, moderator status, expiry, verification, welcome
 
+## Day 11 — Real-time chat
+- [x] `Conversation` + `Message` models and migration `add_chat`
+- [x] `/api/chat`: start (per product + buyer), inbox, messages (cursor), send, mark read, unread count; verified students only
+- [x] Socket.IO push (`message:new`, `conversation:read`), token in handshake, per-user rooms
+- [x] Offline recipient gets one `MESSAGE` notification per conversation per 10 min
+- [x] Server tests: 13 (REST + one real socket)
+- [ ] Client: chat store + socket, Messages tab on Dashboard, header unread badge
+- [ ] Client: enable "Chat with Seller" on the product page (2 places)
+
 ## Pre-deploy
 - [ ] All env vars set; secrets are not the example values
 - [ ] `prisma migrate deploy` run

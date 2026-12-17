@@ -47,6 +47,9 @@ Rule: routes → controller → service → Prisma. Business logic lives in the 
 | `/api/wishlist` | wishlist | GET `/` `/ids` · POST `/:productId` · DELETE `/:productId` |
 | `/api/notifications` | notifications | GET `/` `/unread-count` · PATCH `/:id/read` · POST `/read-all` · DELETE `/:id` |
 | `/api/dashboard` | dashboard | GET `/summary` |
+| `/api/chat` | chat | POST `/conversations` (get or create for a product) · GET `/conversations` `/unread-count` `/conversations/:id/messages` · POST `/conversations/:id/messages` · PATCH `/conversations/:id/read` |
+
+Sockets: Socket.IO on the same port (`modules/chat/chat.socket.js`), events `message:new`, `conversation:read`. Sockets reuse `CORS_ORIGIN`.
 | `/api/admin` | admin | GET `/users` · PATCH `/users/:id/role` `/users/:id/status` `/products/:id/status` |
 
 ## Client layout (`client/src`)
@@ -64,7 +67,7 @@ lib/motion.js  Framer Motion variants · styles/tokens.css  theme tokens
 ```
 
 ## Planned additions (see Roadmap.md)
-- `modules/chat` (Socket.IO), `modules/offers`, `modules/reviews`, `modules/reports`, `modules/payments` (+ invoice PDF)
+- `modules/offers`, `modules/reviews`, `modules/reports`, `modules/payments` (+ invoice PDF)
 - `services/events` (Kafka producer/consumer), `services/ai` (HTTP client to ai-service)
 - `ai-service/app/routers/` for categorize, price and moderation
 - `/metrics` (prom-client) + Prometheus + Grafana in docker-compose
