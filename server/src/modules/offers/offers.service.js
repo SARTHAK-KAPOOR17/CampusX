@@ -1,5 +1,6 @@
 const { prisma } = require('../../config/db');
 const cache = require('../../services/cache');
+const events = require('../../services/events');
 const AppError = require('../../utils/AppError');
 const logger = require('../../utils/logger');
 const chatService = require('../chat/chat.service');
@@ -130,6 +131,12 @@ const accept = async (user, offerId) => {
   });
 
   await bustProductCaches(offer.productId);
+  // After the commit: a rolled-back or 409 accept never reaches this line.
+  events.publish('offer.accepted', {
+    actorId: user.id,
+    entityId: offerId,
+    data: { productId: offer.productId, buyerId: offer.buyerId, sellerId: offer.sellerId },
+  });
   const acceptedByBuyer = user.id === offer.buyerId; // the buyer accepts a counter; otherwise the seller accepts an offer
   await tell(
     offer,

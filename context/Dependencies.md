@@ -49,7 +49,7 @@ postgres · redis · minio · server · client · ai-service
 | Day | Package / service | Why |
 |---|---|---|
 | later | @socket.io/redis-adapter | only when running more than one server instance; add re-auth + fail-open handling with it |
-| 15 | kafkajs + kafka (KRaft) container | event bus |
+| 15 | `kafkajs` 2.2.4 (exact; last release 2023-02-27, watch it) + `apache/kafka:3.9.0` (KRaft) container | event bus |
 | 17 | gateway SDK (D-18), pdfkit | payments + invoice PDF |
 | 18 | prom-client; prometheus + grafana containers | metrics |
 | 19 | qdrant container, CLIP model (optional) | visual search |

@@ -9,7 +9,8 @@
 | `postgres` | PostgreSQL (tsvector + pg_trgm) | 5432 | Live |
 | `redis` | Redis (cache, rate limit) | 6379 | Live |
 | `minio` | S3-compatible storage | 9000 | Live |
-| kafka, qdrant, prometheus, grafana | — | — | **Not added yet** |
+| `kafka` | Kafka KRaft, apache/kafka:3.9.0 | 9092 (host, 127.0.0.1) / 19092 (containers) | Optional, `ENABLE_KAFKA` |
+| qdrant, prometheus, grafana | — | — | **Not added yet** |
 
 ```
 client ──HTTP/axios (+401 refresh interceptor)──> server ──Prisma──> postgres
@@ -69,6 +70,5 @@ lib/motion.js  Framer Motion variants · styles/tokens.css  theme tokens
 
 ## Planned additions (see Roadmap.md)
 - `modules/offers`, `modules/reviews`, `modules/reports`, `modules/payments` (+ invoice PDF)
-- `services/events` (Kafka producer/consumer)
 - `ai-service` moderation (Day 16); categorize is built (`app/categorize.py`, server `modules/ai`)
 - `/metrics` (prom-client) + Prometheus + Grafana in docker-compose

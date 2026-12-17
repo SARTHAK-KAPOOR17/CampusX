@@ -1,5 +1,6 @@
 const { prisma } = require('../../config/db');
 const cache = require('../../services/cache');
+const events = require('../../services/events');
 const storage = require('../../services/storage');
 const { resolveVariantUrls } = require('../../services/images');
 const { sanitizePlainText } = require('../../utils/sanitize');
@@ -170,6 +171,9 @@ const sendMessage = async (user, conversationId, rawBody) => {
 
   const sender = conv.buyerId === user.id ? conv.buyer : conv.seller;
   const recipientId = conv.buyerId === user.id ? conv.sellerId : conv.buyerId;
+
+  // Ids only: never the message text.
+  events.publish('message.sent', { actorId: user.id, entityId: message.id, data: { conversationId, recipientId } });
 
   // Both users get it (the sender's other tabs too); the client drops duplicates by message id.
   emitToUsers([conv.buyerId, conv.sellerId], 'message:new', { conversationId, message });

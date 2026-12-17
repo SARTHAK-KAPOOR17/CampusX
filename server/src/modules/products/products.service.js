@@ -4,6 +4,7 @@ const { Prisma } = require('@prisma/client');
 const config = require('../../config');
 const { prisma } = require('../../config/db');
 const cache = require('../../services/cache');
+const events = require('../../services/events');
 const AppError = require('../../utils/AppError');
 const { sanitizePlainText } = require('../../utils/sanitize');
 const { formatUserWithAvatar } = require('../../utils/userFormatter');
@@ -276,6 +277,8 @@ const createProduct = async (sellerId, payload) => {
   });
 
   await invalidateProductCaches(created.id);
+  // listing.created means "became public": a draft is announced when it is published instead.
+  if (!saveAsDraft) events.publish('listing.created', { actorId: sellerId, entityId: created.id, data: { sellerId } });
   return formatProductDetail(created);
 };
 
@@ -396,6 +399,7 @@ const publishProduct = async (productId, actorId) => {
   });
 
   await invalidateProductCaches(productId);
+  events.publish('listing.created', { actorId, entityId: productId, data: { sellerId: existing.sellerId } });
   return formatProductDetail(updated);
 };
 

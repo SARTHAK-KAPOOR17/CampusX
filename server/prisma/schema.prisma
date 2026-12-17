@@ -333,3 +333,18 @@ model Report {
   @@index([targetType, targetId])
   @@map("reports")
 }
+
+// Append-only record of domain events (listing.created, offer.accepted, message.sent).
+// id is the producer's eventId, so a redelivered Kafka message cannot insert twice.
+// No foreign keys on purpose: audit rows must outlive the user or listing they mention.
+model AuditEvent {
+  id        String   @id
+  type      String   @db.VarChar(60)
+  actorId   String?
+  entityId  String
+  data      Json?
+  createdAt DateTime @default(now())
+
+  @@index([type, createdAt])
+  @@map("audit_events")
+}

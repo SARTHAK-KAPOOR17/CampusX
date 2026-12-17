@@ -18,8 +18,8 @@ Right now the loop **stops after Discover**. A buyer can find an item but can't 
 ## How to think about the code
 - **Each domain is a module** (`server/src/modules/<x>`): routes → controller → service → Prisma. If you need a new thing, it's a new module, not edits across five modules.
 - **The service owns the rules.** Status changes only go through the state machine in `products.service.js`.
-- **Infra sits behind adapters**: `services/storage`, `services/cache`, and later `services/events` and `services/ai`. Modules never talk to S3, Redis or Kafka directly.
-- **Everything optional fails open**: Redis and AI now (`ENABLE_AI`); Kafka and WhatsApp later get `ENABLE_*` flags so the core marketplace runs without them.
+- **Infra sits behind adapters**: `services/storage`, `services/cache`, `services/events`, and later `services/ai`. Modules never talk to S3, Redis or Kafka directly.
+- **Everything optional fails open**: Redis, AI (`ENABLE_AI`) and Kafka (`ENABLE_KAFKA`) now; WhatsApp later gets an `ENABLE_*` flag so the core marketplace runs without them.
 - **The client mirrors the server**: one page per flow, a Zustand store per concern, and all HTTP calls through `services/api.js`.
 
 ## What "AI-powered" will mean (keep it small)

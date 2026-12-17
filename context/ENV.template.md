@@ -68,7 +68,7 @@ Real values go in `.env` (never committed). Keep `*.env.example` in sync with th
 ## Planned (add when the feature is built)
 | Var | Day | Purpose |
 |---|---|---|
-| KAFKA_BROKERS, KAFKA_CLIENT_ID, ENABLE_KAFKA | 15 | events |
+| ENABLE_KAFKA (default false), KAFKA_BROKERS (`localhost:9092`; `kafka:19092` in compose), KAFKA_CLIENT_ID, KAFKA_GROUP_ID | 15 | events + audit consumer |
 | PAYMENT_KEY_ID, PAYMENT_KEY_SECRET, PAYMENT_WEBHOOK_SECRET | 17 | gateway (D-18) |
 | METRICS_ENABLED, GRAFANA_ADMIN_PASSWORD | 18 | observability |
 | WHATSAPP_TOKEN, WHATSAPP_PHONE_ID, ENABLE_WHATSAPP | 19 | WhatsApp (D-19) |

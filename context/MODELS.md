@@ -34,6 +34,8 @@ Indexes: sellerId, categoryId, status, price, createdAt, (status, categoryId, pr
 
 **Report** (`reports`, same migration): id, reporterId → User (cascade), targetType `ReportTarget` (LISTING | USER), targetId (no FK; a product or user id), reason `ReportReason` (SPAM | PROHIBITED_ITEM | SCAM | HARASSMENT | OTHER), details? (500), status `ReportStatus` (OPEN | RESOLVED | DISMISSED), createdAt · unique (reporterId, targetType, targetId) · idx (status, createdAt), (targetType, targetId)
 
+**AuditEvent** (`audit_events`, migration `add_audit_events`): id (the producer's `eventId`, so redelivery is idempotent), type (`listing.created` / `offer.accepted` / `message.sent`), actorId?, entityId, data (Json, ids only), createdAt. Index `[type, createdAt]`. No foreign keys on purpose: rows outlive a deleted user or listing. Written only by the Kafka consumer.
+
 ## Planned models (draft — confirm before migrating)
 ```prisma
 model Payment {                 // Day 17

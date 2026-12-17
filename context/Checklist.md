@@ -58,6 +58,17 @@
 - [x] Server tests: `reviews.test.js` (12), `reports.test.js` (4); test-mode rate limit cap lifted
 - [ ] Not built: review edit/delete, review notifications, report resolve flow (Day 16), reviewing sales made without an offer (B-38)
 
+## Day 15 — Kafka events + audit log
+- [x] `services/events` adapter: off by default, never blocks or throws, drops events for 30 s after a failed send
+- [x] `listing.created` (public only), `offer.accepted` (after commit), `message.sent` (ids only) emitted
+- [x] `AuditEvent` table + in-process consumer, idempotent by `eventId`, bad messages skipped
+- [x] Kafka (KRaft) in compose, two listeners, no `depends_on`
+- [x] Tests: `events.test.js` (11), no broker needed; server 17 suites, 160 tests
+- [x] Live check: real broker + real server wrote an audit row; broker stopped: request still 201 in 46 ms, health 200
+- [x] Container listener `kafka:19092` reached from a throwaway container on the compose network
+- [ ] Not verified live: the offline-recipient chat notification during a broker outage. My script could not clear the 10-minute Redis dedupe key (its Redis client was disconnected), so the delta was 0 with Kafka on and off. The accept notification during a client failure is covered by a test.
+- [ ] Not verified: consumer recovery after a broker restart; events published while the broker is down are lost (no outbox)
+
 ## Day 14 — AI v1
 - [x] ai-service `POST /categorize`: token-protected, schema-constrained answer, fails to null, no key = off
 - [x] Server `POST /api/ai/categorize` proxy (login, verified, limiter, validators), fails open, production token check
