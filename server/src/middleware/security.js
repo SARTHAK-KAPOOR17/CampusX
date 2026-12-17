@@ -135,6 +135,17 @@ const searchLimiter = createRateLimiter({
 });
 
 /**
+ * Chat message limiter: stops one user flooding a conversation.
+ * Keyed by IP like the others; campus NAT sharing is tracked in B-24.
+ */
+const messageLimiter = createRateLimiter({
+  windowMs: 60 * 1000,
+  max: 60,
+  prefix: 'chat',
+  message: 'You are sending messages too fast. Please slow down.',
+});
+
+/**
  * CORS options with dynamic whitelist verification
  */
 const corsOptions = {
@@ -183,4 +194,5 @@ module.exports = {
   authLimiter,
   uploadLimiter,
   searchLimiter,
+  messageLimiter,
 };

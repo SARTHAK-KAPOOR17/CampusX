@@ -6,6 +6,7 @@ const { prisma, checkDbConnection } = require('./config/db');
 const { startExpiryCron } = require('./jobs/expireListings');
 const storage = require('./services/storage');
 const cache = require('./services/cache');
+const { attachSocket, closeSocket } = require('./modules/chat/chat.socket');
 
 const PORT = config.port;
 
@@ -59,6 +60,7 @@ const startServer = async () => {
       logger.info(`CampusX Server listening on port ${PORT} [${config.env}]`);
       logger.info(`Health check available at http://localhost:${PORT}/api/health`);
     });
+    attachSocket(server);
 
     // Graceful shutdown handling
     const shutdown = async (signal) => {
@@ -66,6 +68,7 @@ const startServer = async () => {
       if (expiryCronTask) {
         expiryCronTask.stop();
       }
+      closeSocket();
       server.close(async () => {
         logger.info('HTTP server closed.');
         try {
