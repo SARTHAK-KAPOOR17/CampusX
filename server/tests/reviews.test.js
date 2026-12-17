@@ -180,7 +180,7 @@ describe('Reviews Suite', () => {
       const p2 = await soldSale(buyer2, 'Review lock item 2', freshSeller);
       let release;
       const gate = new Promise((resolve) => { release = resolve; });
-      // A weaker lock than the service takes: it blocks the service but still lets a review row be inserted.
+      // The same lock mode the service takes: it queues the service but still lets a review row be inserted.
       const holder = prisma.$transaction(
         async (tx) => {
           await tx.$queryRaw`SELECT id FROM users WHERE id = ${freshSeller.user.id} FOR NO KEY UPDATE`;
@@ -199,6 +199,34 @@ describe('Reviews Suite', () => {
       expect((await pending).statusCode).toBe(201);
       // Without the explicit lock the average would be taken before the wait and would count only one review.
       expect(await rating(freshSeller)).toEqual({ avg: 3, count: 2 });
+    });
+
+    it('lets buyer and seller review each other at the same time without a deadlock', async () => {
+      const freshSeller = await createUser('both_seller');
+      const freshBuyer = await createUser('both_buyer');
+      const productId = await soldSale(freshBuyer, 'Review both sides item', freshSeller);
+      let release;
+      const gate = new Promise((resolve) => { release = resolve; });
+      // Hold both people so each review queues on its lock, then let them go together.
+      const holder = prisma.$transaction(
+        async (tx) => {
+          await tx.$queryRaw`SELECT id FROM users WHERE id IN (${freshSeller.user.id}, ${freshBuyer.user.id}) FOR NO KEY UPDATE`;
+          await gate;
+        },
+        { timeout: 15000 }
+      );
+      await new Promise((r) => setTimeout(r, 300));
+
+      const fromBuyer = review(freshBuyer, productId, 4).then((res) => res);
+      const fromSeller = review(freshSeller, productId, 5).then((res) => res);
+      await new Promise((r) => setTimeout(r, 800));
+
+      release();
+      await holder;
+      const [a, b] = await Promise.all([fromBuyer, fromSeller]);
+      expect([a.statusCode, b.statusCode]).toEqual([201, 201]);
+      expect(await rating(freshSeller)).toEqual({ avg: 4, count: 1 });
+      expect(await rating(freshBuyer)).toEqual({ avg: 5, count: 1 });
     });
 
     it('still lets a sold listing that was deleted afterwards be reviewed', async () => {

@@ -37,7 +37,9 @@ const createReview = async (user, { productId, rating, comment }) => {
   try {
     const review = await prisma.$transaction(async (tx) => {
       // Lock the reviewee so two reviews of the same person recalculate one after the other.
-      await tx.$queryRaw`SELECT id FROM users WHERE id = ${revieweeId} FOR UPDATE`;
+      // NO KEY UPDATE, not UPDATE: the review insert takes a key-share lock on both users, and a plain
+      // UPDATE lock would deadlock when buyer and seller review each other at the same time.
+      await tx.$queryRaw`SELECT id FROM users WHERE id = ${revieweeId} FOR NO KEY UPDATE`;
       const created = await tx.review.create({
         data: { productId, reviewerId: user.id, revieweeId, rating, comment: cleanComment },
       });
