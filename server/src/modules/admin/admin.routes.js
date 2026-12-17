@@ -10,6 +10,8 @@ const {
 const adminController = require('./admin.controller');
 const { moderatorStatusValidation } = require('../products/products.validators');
 const productsController = require('../products/products.controller');
+const { listReportsValidation } = require('../reports/reports.validators');
+const reportsController = require('../reports/reports.controller');
 
 const router = express.Router();
 
@@ -46,6 +48,14 @@ router.patch(
   authorize('ADMIN', 'MODERATOR'),
   validate(moderatorStatusValidation),
   productsController.updateModeratorStatus
+);
+
+// GET /api/admin/reports (ADMIN and MODERATOR, read-only until the Day 16 moderation dashboard)
+router.get(
+  '/reports',
+  authorize('ADMIN', 'MODERATOR'),
+  validate(listReportsValidation),
+  reportsController.listReports
 );
 
 module.exports = router;

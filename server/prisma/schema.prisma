@@ -93,6 +93,9 @@ model User {
   sentMessages        Message[]
   offersMade          Offer[]        @relation("OfferBuyer")
   offersReceived      Offer[]        @relation("OfferSeller")
+  reviewsGiven        Review[]       @relation("ReviewGiven")
+  reviewsReceived     Review[]       @relation("ReviewReceived")
+  reportsFiled        Report[]
 
   @@map("users")
 }
@@ -164,6 +167,7 @@ model Product {
   wishlistItems WishlistItem[]
   conversations Conversation[]
   offers        Offer[]
+  reviews       Review[]
 
   @@index([sellerId])
   @@index([categoryId])
@@ -273,4 +277,59 @@ model Offer {
   @@index([buyerId, createdAt])
   @@index([sellerId, createdAt])
   @@map("offers")
+}
+
+enum ReportTarget {
+  LISTING
+  USER
+}
+
+enum ReportReason {
+  SPAM
+  PROHIBITED_ITEM
+  SCAM
+  HARASSMENT
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+// One review per person per sale. revieweeId is derived on the server from the sale, never sent by the client.
+model Review {
+  id         String   @id @default(uuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  reviewerId String
+  reviewer   User     @relation("ReviewGiven", fields: [reviewerId], references: [id], onDelete: Cascade)
+  revieweeId String
+  reviewee   User     @relation("ReviewReceived", fields: [revieweeId], references: [id], onDelete: Cascade)
+  rating     Int
+  comment    String?  @db.VarChar(500)
+  createdAt  DateTime @default(now())
+
+  @@unique([productId, reviewerId])
+  @@index([revieweeId, createdAt])
+  @@map("reviews")
+}
+
+// targetId points at a product or a user depending on targetType, so it has no foreign key.
+model Report {
+  id         String       @id @default(uuid())
+  reporterId String
+  reporter   User         @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  targetType ReportTarget
+  targetId   String
+  reason     ReportReason
+  details    String?      @db.VarChar(500)
+  status     ReportStatus @default(OPEN)
+  createdAt  DateTime     @default(now())
+
+  @@unique([reporterId, targetType, targetId])
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
+  @@map("reports")
 }
