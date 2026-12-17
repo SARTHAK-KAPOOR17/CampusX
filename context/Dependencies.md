@@ -39,7 +39,8 @@ Don't add a package if an existing one already does the job. Note every new depe
 | eslint 9, @eslint/js, globals, eslint-plugin-react, eslint-plugin-react-hooks (dev) | lint (`eslint.config.js`); eslint 9 because eslint-plugin-react does not support 10 yet |
 
 ## AI service (`ai-service/requirements.txt`, Python 3.11)
-fastapi, uvicorn[standard], pydantic 2, pydantic-settings, python-dotenv
+fastapi, uvicorn[standard], pydantic 2, pydantic-settings, python-dotenv, anthropic (Day 14, the only LLM SDK, `requirements.txt`)
+Dev/CI only (`requirements-dev.txt`): pytest, httpx (needed by FastAPI's TestClient)
 
 ## Infrastructure (docker-compose)
 postgres · redis · minio · server · client · ai-service
@@ -48,7 +49,6 @@ postgres · redis · minio · server · client · ai-service
 | Day | Package / service | Why |
 |---|---|---|
 | later | @socket.io/redis-adapter | only when running more than one server instance; add re-auth + fail-open handling with it |
-| 14 | httpx + an LLM SDK (ai-service) | categorize / price |
 | 15 | kafkajs + kafka (KRaft) container | event bus |
 | 17 | gateway SDK (D-18), pdfkit | payments + invoice PDF |
 | 18 | prom-client; prometheus + grafana containers | metrics |
