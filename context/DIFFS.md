@@ -15,7 +15,7 @@ Read this instead of `git log` or scanning files. Add one entry per merged PR (n
 
 ---
 
-### Day 11 — Real-time chat, server (PR 1, 2026-12-17)
+### Day 11 — Real-time chat, server (PR #76, 2026-12-17)
 - Server: `modules/chat` (routes, validators, controller, service, `chat.socket.js`); `loadAuthUser` exported from `middleware/auth.js`; `messageLimiter` in `middleware/security.js`; `index.js` attaches Socket.IO and disconnects sockets on shutdown.
 - DB: `20261217120000_add_chat` (Conversation, Message). Hand-trimmed: the generated SQL also tried to drop the search GIN indexes (B-33).
 - Env: none new (sockets reuse `CORS_ORIGIN`).

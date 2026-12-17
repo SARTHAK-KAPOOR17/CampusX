@@ -55,7 +55,7 @@ Real values go in `.env` (never committed). Keep `*.env.example` in sync with th
 | PORT / HOST | 8000 / 0.0.0.0 |
 | ENV | development |
 | APP_NAME | CampusX AI Microservice |
-| CORS_ORIGINS | http://localhost:5173,http://localhost:3000,http://localhost:5000 |
+| CORS_ORIGIN | http://localhost:5173,http://localhost:3000,http://localhost:5000 (REST and Socket.IO) |
 
 ## Planned (add when the feature is built)
 | Var | Day | Purpose |
