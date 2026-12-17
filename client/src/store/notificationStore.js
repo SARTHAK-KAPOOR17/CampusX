@@ -12,6 +12,11 @@ const normalize = (n) => ({
   unread: !n.readAt,
   message: n.body,
   time: formatRelativeTime(n.createdAt),
+  link:
+    n.link ||
+    (n.type === 'MESSAGE' && n.data?.conversationId
+      ? `/dashboard?tab=messages&c=${encodeURIComponent(n.data.conversationId)}`
+      : undefined),
 });
 
 const markRead = (n) => (n.readAt ? n : normalize({ ...n, readAt: new Date().toISOString() }));
