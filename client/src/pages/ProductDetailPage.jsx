@@ -30,7 +30,7 @@ import {
 } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 import { productsApi,  resolveAssetUrl } from '../services/api';
-import { useAuthStore, useWishlistStore } from '../store';
+import { useAuthStore, useWishlistStore, useChatStore } from '../store';
 import { ConditionBadge, ListingStatusBadge } from '../components/ListingBadges';
 import { VerifiedBadge } from '../components/VerifiedBadge';
 import { SmartImage } from '../components/SmartImage';
@@ -124,6 +124,29 @@ export const ProductDetailPage = () => {
       }
     }
     touchStartRef.current = null;
+  };
+
+  const [chatBusy, setChatBusy] = useState(false);
+  const handleChat = async () => {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+    if (!user.isVerifiedStudent) {
+      toast('Verify your college email to chat with sellers');
+      navigate('/verify');
+      return;
+    }
+    if (chatBusy) return;
+    setChatBusy(true);
+    try {
+      const conversation = await useChatStore.getState().startConversation(product.id);
+      if (conversation) navigate(`/dashboard?tab=messages&c=${conversation.id}`);
+    } catch (err) {
+      toast.error(err?.message || 'Could not start the chat.');
+    } finally {
+      setChatBusy(false);
+    }
   };
 
   const handleToggleWishlist = async () => {
@@ -563,17 +586,10 @@ export const ProductDetailPage = () => {
               ) : (
                 // Visitor Actions
                 <div className="space-y-2">
-                  <Tooltip content="Coming soon - real-time chat with seller">
-                    <Button
-                      variant="secondary"
-                      className="w-full"
-                      disabled
-                      aria-disabled="true"
-                    >
-                      <MessageSquare className="w-4 h-4" />
-                      Chat with Seller
-                    </Button>
-                  </Tooltip>
+                  <Button variant="secondary" className="w-full" onClick={handleChat} disabled={chatBusy}>
+                    <MessageSquare className="w-4 h-4" />
+                    Chat with Seller
+                  </Button>
                   <Tooltip content="Coming soon - make an offer on this item">
                     <Button
                       variant="outline"
@@ -677,11 +693,9 @@ export const ProductDetailPage = () => {
             <Price amount={product.price} className="text-xl font-black text-emerald-600 dark:text-emerald-400" />
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <Tooltip content="Coming soon">
-              <Button variant="secondary" disabled className="w-10 h-10 p-0" aria-label="Chat">
-                <MessageSquare className="w-5 h-5" />
-              </Button>
-            </Tooltip>
+            <Button variant="secondary" className="w-10 h-10 p-0" aria-label="Chat with seller" onClick={handleChat} disabled={isOwner || chatBusy}>
+              <MessageSquare className="w-5 h-5" />
+            </Button>
             <Button variant="primary" className="w-10 h-10 p-0" aria-label="Make offer" disabled>
               <Tag className="w-5 h-5" />
             </Button>

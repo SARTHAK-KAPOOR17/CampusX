@@ -1,7 +1,7 @@
 // client/src/services/api.js
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 const AI_SERVICE_BASE_URL = import.meta.env.VITE_AI_SERVICE_URL || 'http://localhost:8000';
 
 export const apiClient = axios.create({
@@ -192,6 +192,15 @@ export const notificationsApi = {
   markRead: (id) => apiClient.patch(`/api/notifications/${id}/read`),
   markAllRead: () => apiClient.post('/api/notifications/read-all'),
   delete: (id) => apiClient.delete(`/api/notifications/${id}`),
+};
+
+export const chatApi = {
+  startConversation: (productId) => apiClient.post('/api/chat/conversations', { productId }),
+  conversations: () => apiClient.get('/api/chat/conversations'),
+  unreadCount: () => apiClient.get('/api/chat/unread-count'),
+  messages: (id, params = {}) => apiClient.get(`/api/chat/conversations/${id}/messages`, { params }),
+  send: (id, body) => apiClient.post(`/api/chat/conversations/${id}/messages`, { body }),
+  markRead: (id) => apiClient.patch(`/api/chat/conversations/${id}/read`),
 };
 
 export const dashboardApi = {

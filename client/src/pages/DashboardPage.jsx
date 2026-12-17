@@ -29,7 +29,8 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
-import { useAuthStore, useWishlistStore, useNotificationStore } from '../store';
+import { useAuthStore, useWishlistStore, useNotificationStore, useChatStore } from '../store';
+import { ChatPanel } from '../components/ChatPanel';
 import {  productsApi,  dashboardApi, resolveAssetUrl } from '../services/api';
 import { VerifiedBadge } from '../components/VerifiedBadge';
 import { AnimatedCounter } from '../components/AnimatedCounter';
@@ -42,6 +43,7 @@ export const DashboardPage = () => {
   const { user, logout, logoutAll } = useAuthStore();
   const { items: wishlistItems, toggle: toggleWishlist } = useWishlistStore();
   const { notifications, unreadCount, markAsRead, removeNotification } = useNotificationStore();
+  const chatUnread = useChatStore((state) => state.unreadCount);
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -129,6 +131,7 @@ export const DashboardPage = () => {
     { id: 'overview', label: 'Overview', icon: <Activity className="w-4 h-4" /> },
     { id: 'listings', label: 'My Listings', icon: <Package className="w-4 h-4" /> },
     { id: 'wishlist', label: `Wishlist (${wishlistItems.length})`, icon: <Heart className="w-4 h-4" /> },
+    { id: 'messages', label: `Messages${chatUnread > 0 ? ` (${chatUnread})` : ''}`, icon: <MessageSquare className="w-4 h-4" /> },
     { id: 'notifications', label: `Notifications ${unreadCount > 0 ? `(${unreadCount})` : ''}`, icon: <Bell className="w-4 h-4" /> },
   ];
 
@@ -707,6 +710,30 @@ export const DashboardPage = () => {
           )}
 
           {/* Notifications Tab */}
+          {activeTab === 'messages' && (
+            <m.div
+              key="messages"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+              id="panel-messages"
+              role="tabpanel"
+              aria-labelledby="tab-messages"
+            >
+              {user?.isVerifiedStudent ? (
+                <ChatPanel />
+              ) : (
+                <EmptyState
+                  icon={<MessageSquare className="w-12 h-12 text-cx-text-subtle" />}
+                  title="Verify your college email to chat"
+                  description="Only verified Chitkara students can message each other."
+                  actions={[{ label: 'Verify now', onClick: () => navigate('/verify'), variant: 'secondary' }]}
+                />
+              )}
+            </m.div>
+          )}
+
           {activeTab === 'notifications' && (
             <m.div
               key="notifications"

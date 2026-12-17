@@ -11,6 +11,9 @@
 | 6 | tsvector + pg_trgm search, filters/sort, Redis fail-open cache, Redis rate limit, autocomplete, popular searches | #43 |
 | 7B | Google Sign-In (ID token), Framer Motion animation system | #48 |
 | 8 (UI-2) | Marketplace, product page, dashboard, profile, wishlist, notifications, sell stepper UI | #65 |
+| 9 | Fix pass: light theme on tokens, real ESLint, README, bugs B-01…B-10 | #73, #74 |
+| 10 | Wishlist + notifications backend (models, APIs, triggers, synced stores) | #72 |
+| 11 | Real-time chat: Conversation/Message, `/api/chat`, Socket.IO push, Messages tab, header badge, Chat with Seller | #76, #77 |
 
 ## ⏳ Pending (in order)
 | Day | Focus | Main deliverables |
@@ -24,9 +27,6 @@
 | 15 | Kafka events | Producer/consumer service; `listing.created`, `offer.accepted`, `message.sent`; notifications consumer; audit log |
 | 16 | Moderation + admin | AI moderation before publish (prohibited items, profanity), admin moderation dashboard |
 | 17 | Payments + invoice | Gateway (D-18) test mode, webhook, `Payment`/`Invoice`, PDF invoice + email |
-| 18 | Observability | `prom-client` `/metrics`, Prometheus + Grafana in compose, pino trace IDs |
-| 19 | WhatsApp + visual search (optional) | WhatsApp notifications (D-19); Qdrant CLIP "similar items" if time allows |
-| 20 | Launch | Playwright e2e, k6 load test, OWASP pass, Swagger docs, Cloudflare deploy, demo seed data |
 
 ## Not planned unless Sarthak asks
 Kubernetes (on the 44-feature list but last priority), mobile app.

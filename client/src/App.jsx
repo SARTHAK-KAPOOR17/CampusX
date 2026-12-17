@@ -18,7 +18,7 @@ import { MarketplacePage } from './pages/MarketplacePage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { SellPage } from './pages/SellPage';
 import { MyListingsPage } from './pages/MyListingsPage';
-import { useAuthStore, useWishlistStore, useNotificationStore } from './store';
+import { useAuthStore, useWishlistStore, useNotificationStore, useChatStore } from './store';
 
 const WishlistPageLazy = lazy(() => import('./pages/WishlistPage'));
 const NotificationsPageLazy = lazy(() => import('./pages/NotificationsPage'));
@@ -26,6 +26,7 @@ const NotificationsPageLazy = lazy(() => import('./pages/NotificationsPage'));
 function AnimatedAppContent() {
   const location = useLocation();
   const userId = useAuthStore((state) => state.user?.id);
+  const isVerified = useAuthStore((state) => Boolean(state.user?.isVerifiedStudent));
 
   // Load account data on login, wipe it on logout.
   useEffect(() => {
@@ -38,6 +39,13 @@ function AnimatedAppContent() {
     useNotificationStore.getState().load();
     return useNotificationStore.getState().startPolling();
   }, [userId]);
+
+  // Chat is for verified students only (the server enforces it too); stop on logout or when unverified.
+  useEffect(() => {
+    if (!userId || !isVerified) return undefined;
+    useChatStore.getState().startRealtime();
+    return () => useChatStore.getState().stopRealtime();
+  }, [userId, isVerified]);
 
   return (
     <ToastProvider>

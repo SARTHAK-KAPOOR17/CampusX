@@ -34,7 +34,8 @@ Don't add a package if an existing one already does the job. Note every new depe
 | react-hot-toast | toasts |
 | @fontsource/inter | font |
 | tailwindcss 3, postcss, autoprefixer, vite 6, @vitejs/plugin-react (dev) | build + styling |
-| vitest, @testing-library/react, jest-dom, jsdom (dev) | client tests |
+| vitest (dev) | client unit tests (`npm test`, run in CI); @testing-library/react, jest-dom, jsdom are installed but unused so far |
+| socket.io-client 4 | chat socket (`services/chatSocket.js`) |
 | eslint 9, @eslint/js, globals, eslint-plugin-react, eslint-plugin-react-hooks (dev) | lint (`eslint.config.js`); eslint 9 because eslint-plugin-react does not support 10 yet |
 
 ## AI service (`ai-service/requirements.txt`, Python 3.11)
@@ -46,7 +47,6 @@ postgres · redis · minio · server · client · ai-service
 ## Planned (add only when the day comes)
 | Day | Package / service | Why |
 |---|---|---|
-| 11 | socket.io-client (client) | chat UI (PR 2) |
 | later | @socket.io/redis-adapter | only when running more than one server instance; add re-auth + fail-open handling with it |
 | 14 | httpx + an LLM SDK (ai-service) | categorize / price |
 | 15 | kafkajs + kafka (KRaft) container | event bus |
